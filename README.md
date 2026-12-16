@@ -12,7 +12,7 @@ Bolu'nun köklü tarihini, eşsiz doğasını, gezilecek yerlerini, 9 ilçesini,
 
 ## 🌐 Canlı Önizleme
 
-> 🔗 **Canlı Site:** [https://erendikmen46-gif.github.io/Bolu-Tanitim/](https://erendikmen46-gif.github.io/Bolu-Tanitim/)
+> 🔗 **Canlı Site:** [https://erendikm3n.github.io/Bolu-Tanitim/](https://erendikm3n.github.io/Bolu-Tanitim/)
 
 ---
 
