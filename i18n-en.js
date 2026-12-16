@@ -1,0 +1,1129 @@
+/* ==========================================================================
+   FULL ENGLISH TRANSLATION DICTIONARY FOR BOLU GUIDE
+   Attached to window.BOLU_EN so TR <-> EN switches 100% of visible UI
+   ========================================================================== */
+window.BOLU_EN = {
+  meta: {
+    title: "Heart of Nature, Capital of Green: Bolu",
+    preloaderBrand: "BOLU <span>• Heart of Nature</span>"
+  },
+
+  counters: [
+    { prefix: "", suffix: "%" },
+    { prefix: "", suffix: " Lakes" },
+    { prefix: "", suffix: ",000+" },
+    { prefix: "", suffix: "+" }
+  ],
+
+  placesData: {
+    abant: {
+      title: "Lake Abant Nature Park",
+      badge: "Nature Park",
+      coords: "40°36'N • 31°16'E",
+      bestTime: "All Four Seasons",
+      desc: "Situated 34 km from Bolu center at an altitude of 1,328 meters, Lake Abant is one of Turkey's most beloved lakeside retreats—framed by dense pine and fir forests, white water lilies along the shore, and a 7 km walking and cycling loop.",
+      highlights: [
+        "7 km lakeside walking & cycling trail",
+        "White water lilies along the shallow shoreline",
+        "Golden and crimson autumn foliage reflections",
+        "Frozen winter lake surface under fresh snow"
+      ]
+    },
+    yedigoller: {
+      title: "Yedigöller National Park",
+      badge: "National Park",
+      coords: "40°56'N • 31°44'E",
+      bestTime: "Spring & Autumn",
+      desc: "Formed by seven landslide-dammed lakes—Büyükgöl, Seringöl, Deringöl, Nazlıgöl, Küçükgöl, İncegöl, and Sazlıgöl—this park enchants campers and photographers with cascading waterfalls, wooden footbridges, and sweeping beech forests.",
+      highlights: [
+        "7 interconnected landslide-dammed lakes",
+        "Kapankaya Viewing Terrace panorama",
+        "Forest camping zones & photo safari trails",
+        "Cascading waterfalls & Laughing Rocks trail"
+      ]
+    },
+    golcuk: {
+      title: "Gölcük Nature Park",
+      badge: "Iconic Landmark",
+      coords: "40°39'N • 31°37'E",
+      bestTime: "Early Morning",
+      desc: "Just 13 km from Bolu city center, this tranquil reservoir is Bolu's postcard symbol, famed for the reflection of its charming wooden lakeside house across mirror-calm emerald water surrounded by pines.",
+      highlights: [
+        "Iconic wooden lakeside house silhouette",
+        "Easy 13 km access from Bolu center",
+        "Flat lakeside walking loop & picnic lawns",
+        "Pine-scented forest cafés beside the shore"
+      ]
+    },
+    goynuk: {
+      title: "Göynük (Cittaslow Town)",
+      badge: "Cittaslow",
+      coords: "40°24'N • 30°47'E",
+      bestTime: "Spring & Autumn",
+      desc: "Honored with the Cittaslow designation for its preserved Ottoman timber mansions and peaceful rhythm of life, Göynük captivates visitors with its hilltop Victory Tower, the Akşemseddin Mausoleum, and geographical-indication Uğut dessert.",
+      highlights: [
+        "Protected Ottoman timber civil architecture",
+        "Hilltop Victory Tower overlooking the valley",
+        "Akşemseddin Mausoleum & Gazi Süleyman Mosque",
+        "Traditional sugar-free Uğut dessert & weaving"
+      ]
+    },
+    mudurnu: {
+      title: "Mudurnu (Cittaslow Town)",
+      badge: "Cittaslow",
+      coords: "40°28'N • 31°12'E",
+      bestTime: "Year-Round",
+      desc: "Set along the historic Silk Road, Cittaslow town Mudurnu preserves living heritage through grand Armutçular and Kazanlar mansions, Yıldırım Bayezid Mosque and Bathhouse, the Blacksmiths' Bazaar, and the centuries-old Friday Tradesmen's Prayer.",
+      highlights: [
+        "Yıldırım Bayezid Mosque & Historic Clock Tower",
+        "Blacksmiths' Bazaar & Ahi guild traditions",
+        "UNESCO-listed historic wooden mansions",
+        "Renowned Mudurnu Palace Halva (Saray Helvası)"
+      ]
+    },
+    kartalkaya: {
+      title: "Kartalkaya Ski Center",
+      badge: "Winter Tourism",
+      coords: "40°35'N • 31°48'E",
+      bestTime: "December – April",
+      desc: "Perched at 2,000–2,200 meters in the Köroğlu Mountains, Kartalkaya is one of Turkey's premier winter sports hubs, offering high-grade powder snow, pine-lined ski and snowboard slopes, and alpine mountain hotels.",
+      highlights: [
+        "High-quality powder snow from December to April",
+        "Ski & snowboard slopes for every skill level",
+        "Alpine atmosphere winding through pine forests",
+        "Modern chairlifts & mountain lodge stays"
+      ]
+    },
+    akkaya: {
+      title: "Akkaya Travertines",
+      badge: "Geological Wonder",
+      coords: "40°41'N • 31°31'E",
+      bestTime: "Spring & Summer",
+      desc: "Often called 'Bolu's Pamukkale', Akkaya Travertines showcase luminous white limestone terraces and turquoise mineral pools formed by warm spring waters inside a lush green forest valley.",
+      highlights: [
+        "Bright white natural mineral travertine steps",
+        "Striking contrast with emerald forest cliffs",
+        "Natural sparkling mineral springs & picnic area",
+        "Convenient stop along the Bolu–Mudurnu road"
+      ]
+    },
+    sunnet: {
+      title: "Sünnet Lake, Highlands & Karacasu Thermal",
+      badge: "Nature & Thermal",
+      coords: "40°27'N • 30°57'E",
+      bestTime: "Year-Round",
+      desc: "Combine peaceful lakeside calm at Sünnet Lake near Göynük with cool mountain air across Sarıalan and Aladağ highlands and restorative mineral waters at Karacasu Thermal Springs.",
+      highlights: [
+        "Tranquil lakeside serenity away from crowds",
+        "Trekking across Sarıalan & Aladağ highlands",
+        "Healing thermal & physiotherapy waters in Karacasu",
+        "Camping, caravan stays & lakeside angling"
+      ]
+    }
+  },
+
+  districtsData: {
+    merkez: {
+      tag: "PROVINCIAL CAPITAL • HEART OF LIFE",
+      name: "Bolu Center",
+      subtitle: "Green valley capital uniting university life, thermal wellness, and Bolu's iconic nature routes.",
+      population: "~222,000",
+      altitude: "726 m",
+      distance: "Center",
+      identity: "Education & Thermal",
+      desc: "The administrative, academic, and commercial heart of the province, Bolu Center pairs lively strolls down İzzet Baysal Street with lakes like Abant, Gölcük, and Yedigöller just minutes away. BAİBÜ Gölköy Campus, University Hospital, and organized industrial zones keep the city vibrant year-round.",
+      places: [
+        "Gölcük Nature Park & Wooden Lakeside House",
+        "Lake Abant & Akkaya Travertines",
+        "Karacasu Thermal Springs",
+        "Bolu Museum & Historic Yukarı Taşhan"
+      ],
+      culture: "Potato Village Bread, Bolu Meatballs, Abant Kebab, and Bolu chocolate anchor local dining, complemented by highland hospitality and four-season thermal resorts."
+    },
+    gerede: {
+      tag: "INDUSTRY & HIGHLAND GATEWAY",
+      name: "Gerede",
+      subtitle: "Blending centuries-old leather craftsmanship with high-altitude pine plateaus and cross-country ski trails.",
+      population: "~35,500",
+      altitude: "1,450 m",
+      distance: "52 km (East)",
+      identity: "Industry & Winter Sports",
+      desc: "One of Turkey's leading centers of leathercraft, Gerede balances its modern Specialized Leather Industrial Zone with outdoor excellence at Esentepe Recreation Area and Arkut Mountain Cross-Country Ski Center.",
+      places: [
+        "Arkut Mountain Cross-Country Ski & Biathlon Center",
+        "Esentepe Woodland & Panoramic Overlook",
+        "Historic Keçi Castle & Yıldırım Bayezid Mosque",
+        "Centuries-Old Traditional Gerede Fair"
+      ],
+      culture: "The historic Gerede Animal & Goods Fair, roasted goose specialties, şakşak halva, and renowned Gerede leatherworking define the district's enduring heritage."
+    },
+    mengen: {
+      tag: "CULINARY CAPITAL",
+      name: "Mengen",
+      subtitle: "Homeland of royal Ottoman palace chefs and modern gastronomy academies.",
+      population: "~14,000",
+      altitude: "610 m",
+      distance: "58 km (Northeast)",
+      identity: "Gastronomy & Forests",
+      desc: "For generations, Mengen has trained master head chefs for Turkey's and the world's finest kitchens. Surrounded by lush pine valleys and oxygen-rich forests, it celebrates culinary mastery at both academic and folk levels.",
+      places: [
+        "Şirinyazı Pond & Dense Pine Forests",
+        "Gentaş & Gökçesu Highland Trails",
+        "Ağalar Lake & Soğuksu Forest Walks",
+        "Mengen Culinary Museum & Festival Grounds"
+      ],
+      culture: "The annual International Mengen Culinary & Tourism Festival, walnut-lamb Mengen Pilaf, höşmerim, and hand-rolled village pastries keep Mengen's fame alive."
+    },
+    mudurnu: {
+      tag: "CITTASLOW • SLOW CITY",
+      name: "Mudurnu",
+      subtitle: "A living Ottoman heritage town of Ahi guild culture, whitewashed mansions, and Sülüklü Lake.",
+      population: "~18,600",
+      altitude: "840 m",
+      distance: "52 km (Southwest)",
+      identity: "Slow City & Ahi Guild",
+      desc: "Listed on the UNESCO World Heritage Tentative List and part of the Cittaslow network, Mudurnu preserves whitewashed bay-window mansions, Yıldırım Bayezid Mosque and Bathhouse, and untouched Ottoman streetscapes.",
+      places: [
+        "Historic Armutçular & Keyvanlar Mansions",
+        "Yıldırım Bayezid Mosque & Historic Clock Tower",
+        "Sülüklü Lake Nature Park",
+        "Blacksmiths' Bazaar & Babas Thermal Springs"
+      ],
+      culture: "A Friday Tradesmen's Prayer recited continuously for over 700 years, geographical-indication Palace Halva, and traditional copper and ironworking form Mudurnu's cultural soul."
+    },
+    goynuk: {
+      tag: "CITTASLOW • SLOW CITY",
+      name: "Göynük",
+      subtitle: "Historic Ottoman valley town beneath the Victory Tower, home to Akşemseddin's legacy and serene lakes.",
+      population: "~14,500",
+      altitude: "720 m",
+      distance: "98 km (West)",
+      identity: "History & Spirituality",
+      desc: "Framed by two wooded valleys and crowned by the 1923 Victory Tower built in honor of the Sakarya Victory, Cittaslow town Göynük brings together Ottoman civil architecture and peaceful forest lakes.",
+      places: [
+        "Historic Victory Tower (Town Overlook)",
+        "Akşemseddin Mausoleum & Gazi Süleyman Mosque",
+        "Çubuk Lake & Iconic Windmills",
+        "Sünnet Lake Nature Park"
+      ],
+      culture: "Famous for sugar-free Göynük Uğut dessert brewed from sprouted wheat extract, heirloom beans, traditional tokalı woven headscarves, and walnut-keş noodles."
+    },
+    seben: {
+      tag: "ROCK DWELLINGS & FOSSIL FOREST",
+      name: "Seben",
+      subtitle: "Ancient rock-carved cliff dwellings, a million-year-old fossilized forest, and crisp mountain orchards.",
+      population: "~4,700",
+      altitude: "770 m",
+      distance: "55 km (South)",
+      identity: "Archaeology & Agriculture",
+      desc: "In southern Bolu, Seben illuminates millennia of human and geological history through the cliff-carved Solaklar Rock Houses and the rare Hoçaş Petrified Forest, alongside the expansive Seben Lake basin.",
+      places: [
+        "Solaklar Rock Houses (Antiquity & Byzantine Era)",
+        "Hoçaş Petrified Fossil Forest",
+        "Seben Lake & Highland Shoreline",
+        "Pavlu Thermal Springs"
+      ],
+      culture: "Microclimate orchards produce juicy Seben apples, cherries, and vineyards alongside unique archaeological rock-dwelling trails."
+    },
+    dortdivan: {
+      tag: "HOMELAND OF KÖROĞLU",
+      name: "Dörtdivan",
+      subtitle: "Expansive highlands at the foothills of the Köroğlu Mountains, alive with Anatolian folk traditions.",
+      population: "~6,500",
+      altitude: "1,120 m",
+      distance: "43 km (East)",
+      identity: "Highlands & Folk Culture",
+      desc: "Stretching along wide plateaus beneath the Köroğlu range, Dörtdivan safeguards high-altitude pine forests, authentic timber highland houses, and vibrant pastoral festivals.",
+      places: [
+        "Köroğlu Mountains & Scenic Plateaus",
+        "Sorkun & Çetikören Highland Trails",
+        "Historic Himmet Efendi Tomb",
+        "High-Altitude Trekking Routes"
+      ],
+      culture: "Köroğlu Cultural Festivals, traditional equestrian jereed games, folk wrestling, and slow-cooked highland meat dishes showcase Dörtdivan's living heritage."
+    },
+    yenicaga: {
+      tag: "BIRD SANCTUARY & LAKESIDE",
+      name: "Yeniçağa",
+      subtitle: "Peaceful wetland shores beside Lake Yeniçağa, a haven for birdwatchers and nature photographers.",
+      population: "~6,700",
+      altitude: "1,000 m",
+      distance: "38 km (East)",
+      identity: "Wetlands & Birding",
+      desc: "Drawing ornithologists and photographers to Lake Yeniçağa—home to over 180 bird species—this serene lakeside town features wooden observation towers, reed boardwalks, and a growing industrial park.",
+      places: [
+        "Lake Yeniçağa Bird Sanctuary & Observation Tower",
+        "Lakeside Reed Boardwalk Trail",
+        "Historic Yıldırım Bayezid Bathhouse Ruins",
+        "Western Black Sea Highland Pass Routes"
+      ],
+      culture: "Freshwater carp and pike traditions from the lake, wood-fired village breads, and seasonal birdwatching gatherings highlight local life."
+    },
+    kibriscik: {
+      tag: "SERENE HIGHLANDS & KARAGÖL",
+      name: "Kıbrıscık",
+      subtitle: "Untouched alpine nature behind the Köroğlu peaks, Karagöl Nature Park, and stone plateau villages.",
+      population: "~2,900",
+      altitude: "1,140 m",
+      distance: "71 km (Southeast)",
+      identity: "Ecotourism & Tranquil Nature",
+      desc: "Bolu's quietest district, tucked behind dramatic cliffs climbing toward 2,400-meter Köroğlu Peak, offers tranquil forest refuges at Karagöl Nature Park, hidden waterfalls, and traditional highland architecture.",
+      places: [
+        "Karagöl Nature Park (Bungalows & Camping)",
+        "Köroğlu Peak (2,400 m) Ascent Route",
+        "Karaköy & Bölücekkaya Canyon Valley",
+        "Traditional Timber Highlands of Kıbrıscık"
+      ],
+      culture: "Renowned local Karılgan heirloom rice, pure mountain wildflower honey, and summer highland gatherings preserve centuries-old rural traditions."
+    }
+  },
+
+  dishesData: {
+    "abant-kebabi": {
+      name: "Abant Kebab",
+      origin: "Bolu Center & Abant",
+      category: "Palace & Nature Cuisine",
+      serving: "Baked in Stone-Oven Clay Casserole",
+      desc: "Fire-roasted eggplant boats filled with tender diced lamb, forest mushrooms, peppers, and tomato sauce, crowned with melted local kaşar cheese and baked until bubbling—uniting Bolu's forests and pastures in one signature dish.",
+      features: ["Roasted Eggplant Boat", "Diced Lamb & Wild Mushrooms", "Melted Local Cheese", "Herb Tomato Glaze"]
+    },
+    "bolu-koftesi": {
+      name: "Bolu Meatballs",
+      origin: "Bolu Center",
+      category: "Wood-Fired Grill Classic",
+      serving: "With Roasted Peppers & Bean Salad",
+      desc: "Crafted from highland-grazed beef brisket and seasoned lightly to honor pure meat flavor, these juicy wood-grilled meatballs remain an essential stop across Bolu's classic grill houses.",
+      features: ["Highland Beef Brisket", "Balanced Spice Blend", "Wood-Charcoal Grill", "Tender & Juicy Texture"]
+    },
+    "mengen-pilavi": {
+      name: "Mengen Pilaf",
+      origin: "Mengen (Culinary Capital)",
+      category: "Ottoman Palace Heritage",
+      serving: "Simmered in Copper Pan with Village Butter",
+      desc: "Mengen's signature feast dish passed down from palace master chefs: aromatic rice steamed slowly over low heat with tender lamb, forest mushrooms, crushed walnuts, fresh dill, tomatoes, and rich village butter.",
+      features: ["Slow-Cooked Lamb & Mushrooms", "Coarsely Crushed Walnuts", "Fresh Dill & Village Butter", "Royal Chef Technique"]
+    },
+    "ovmac-corbasi": {
+      name: "Ovmaç Soup",
+      origin: "Bolu & Western Black Sea Villages",
+      category: "Traditional Village Soup",
+      serving: "Topped with Sizzling Mint Butter",
+      desc: "Handmade tiny dough pearls rubbed by hand from flour, egg, and water, then simmered in hearty meat broth or spiced tomato base—Bolu's beloved warming winter starter.",
+      features: ["Hand-Rubbed Dough Pearls", "Savory Broth & Tomato Base", "Sizzling Mint Butter", "Warming Winter Staple"]
+    },
+    "patatesli-ekmek": {
+      name: "Potato Village Bread",
+      origin: "Bolu Center & Kıbrıscık Villages",
+      category: "Geographical Indication Bread",
+      serving: "Warm Stone-Oven Slices",
+      desc: "Made by folding mashed Bolu highland potatoes into natural sourdough starter and baking crisp golden loaves in wood-fired stone ovens—creating a pillowy crumb that stays fresh for days.",
+      features: ["Geographical Indication", "Boiled Bolu Potatoes", "Natural Sourdough", "Stone-Oven Long Freshness"]
+    },
+    "ugut-tatlisi": {
+      name: "Göynük Uğut Dessert",
+      origin: "Göynük (Cittaslow Town)",
+      category: "GI Natural Sweet Marmalade",
+      serving: "With Walnuts & Clotted Cream",
+      desc: "A wholesome caramelized preserve crafted with zero added sugar: only sprouted wheat juice and flour stirred patiently for hours inside copper cauldrons—a treasured communal heritage of Göynük.",
+      features: ["100% No Added Sugar", "Sprouted Wheat Extract", "Copper Cauldron Slow-Cook", "Göynük Geographical Sign"]
+    },
+    "saray-helvasi": {
+      name: "Palace Halva (Saray Helvası)",
+      origin: "Mudurnu (Cittaslow Town)",
+      category: "GI Palace Confection",
+      serving: "Delicate Squares with Turkish Tea",
+      desc: "Flour toasted patiently in clarified butter and kneaded together with fine spun sugar until silky strands form, pressed into trays so each bite melts effortlessly like cotton.",
+      features: ["Mudurnu Geographical Sign", "Melt-in-Mouth Strands", "Toasted Flour & Butter", "Traditional Tray Kneading"]
+    },
+    "kasik-tatlisi": {
+      name: "Spoon Pastry (Kaşık Tatlısı)",
+      origin: "Bolu & Mengen Cuisine",
+      category: "Traditional Walnut Pasta",
+      serving: "Dressed with Crushed Walnuts & Butter",
+      desc: "Hand-rolled dough pinched into bite-sized spoon shapes, boiled tender, and generously tossed with sizzling browned village butter and crushed walnuts.",
+      features: ["Hand-Rolled Traditional Dough", "Generous Crushed Walnuts", "Sizzling Village Butter", "Classic Family Table Dish"]
+    }
+  },
+
+  mapPointsData: {
+    merkez: {
+      badge: "PROVINCIAL CENTER",
+      distance: "Starting Point",
+      title: "Bolu Center",
+      desc: "Green valley hub where routes to Abant, Gölcük, and Yedigöller converge—home to BAİBÜ Campus, Karacasu Thermal Springs, and İzzet Baysal Street.",
+      tags: ["~222,000 Pop.", "726 m Alt.", "Main Hub"],
+      actionLabel: "View in District Guide →"
+    },
+    gerede: {
+      badge: "EASTERN DISTRICT",
+      distance: "~52 km to Center",
+      title: "Gerede",
+      desc: "Highland town combining Arkut Mountain ski and training trails, Esentepe forests, and centuries of specialized leathercraft.",
+      tags: ["Arkut Mountain", "Esentepe", "Leather OSB"],
+      actionLabel: "View in District Guide →"
+    },
+    mengen: {
+      badge: "CULINARY HOMELAND",
+      distance: "~58 km to Center",
+      title: "Mengen",
+      desc: "Homeland of master palace chefs, famous for forested Şirinyazı Pond and the International Mengen Culinary Festival.",
+      tags: ["Culinary Capital", "Şirinyazı Pond", "Chef Festival"],
+      actionLabel: "View in District Guide →"
+    },
+    yenicaga: {
+      badge: "LAKESIDE",
+      distance: "~38 km to Center",
+      title: "Yeniçağa",
+      desc: "A haven for migratory birds along Lake Yeniçağa, featuring reed boardwalks and tranquil dawn photography spots.",
+      tags: ["Bird Sanctuary", "Lake Yeniçağa", "Serene Route"],
+      actionLabel: "View in District Guide →"
+    },
+    dortdivan: {
+      badge: "HIGHLAND DISTRICT",
+      distance: "~43 km to Center",
+      title: "Dörtdivan",
+      desc: "Breezy highlands at the foot of the Köroğlu Mountains, renowned for equestrian folk festivals and pastoral heritage.",
+      tags: ["Köroğlu Highlands", "1,120 m Alt.", "Folk Heritage"],
+      actionLabel: "View in District Guide →"
+    },
+    kibriscik: {
+      badge: "SOUTHERN HIGHLANDS",
+      distance: "~71 km to Center",
+      title: "Kıbrıscık",
+      desc: "Bolu's quietest nature refuge near the Köroğlu summits, featuring Karagöl Nature Park and untouched pine forests.",
+      tags: ["Karagöl Nature Park", "Köroğlu Peak", "Tranquil Nature"],
+      actionLabel: "View in District Guide →"
+    },
+    seben: {
+      badge: "HISTORY & LAKE",
+      distance: "~55 km to Center",
+      title: "Seben",
+      desc: "Southern district rich in history, anchored by cliff-carved Solaklar Rock Houses, Hoçaş Fossil Forest, and Seben Lake.",
+      tags: ["Solaklar Rock Houses", "Seben Lake", "Fossil Forest"],
+      actionLabel: "View in District Guide →"
+    },
+    mudurnu: {
+      badge: "CITTASLOW • SLOW CITY",
+      distance: "~52 km to Center",
+      title: "Mudurnu",
+      desc: "Historic Slow City famed for Ottoman timber mansions, living Ahi guild culture, and scenic Sülüklü Lake.",
+      tags: ["Ottoman Mansions", "Sülüklü Lake", "Ahi Heritage"],
+      actionLabel: "Open Place Details →"
+    },
+    goynuk: {
+      badge: "CITTASLOW • SLOW CITY",
+      distance: "~98 km to Center",
+      title: "Göynük",
+      desc: "Timeless valley town crowned by the Victory Tower, Akşemseddin Mausoleum, Çubuk Lake, and Sünnet Lake.",
+      tags: ["Victory Tower", "Sünnet & Çubuk Lakes", "Ottoman Houses"],
+      actionLabel: "Open Place Details →"
+    },
+    yedigoller: {
+      badge: "NATIONAL PARK",
+      distance: "~42 km to Center",
+      title: "Yedigöller National Park",
+      desc: "Seven landslide-dammed lakes nestled inside beech and oak forests offering breathtaking seasonal colors.",
+      tags: ["7 Lakes", "Camp & Trekking", "Photo Route"],
+      actionLabel: "Open Place Details →"
+    },
+    baibu: {
+      badge: "UNIVERSITY & HOSPITAL",
+      distance: "~10 km to Center",
+      title: "BAİBÜ Gölköy Campus",
+      desc: "Pine-surrounded Gölköy Main Campus hosting 16 faculties, University Research Hospital, and Bolu Technopark.",
+      tags: ["35,600+ Students", "University Hospital", "Gölköy"],
+      actionLabel: "Go to Education →"
+    },
+    golcuk: {
+      badge: "NATURE PARK",
+      distance: "~13 km to Center",
+      title: "Gölcük Nature Park",
+      desc: "Pine-encircled emerald lake and iconic wooden house reflection, a four-season postcard walk near the city.",
+      tags: ["~1,217 m Alt.", "Iconic Wooden House", "Lakeside Walk"],
+      actionLabel: "Open Place Details →"
+    },
+    abant: {
+      badge: "NATURE PARK",
+      distance: "~34 km to Center",
+      title: "Lake Abant",
+      desc: "1,328 m natural lake famed for white water lilies, 7 km cycling paths, and dramatic transformations across all four seasons.",
+      tags: ["1,328 m Alt.", "7 km Lake Loop", "Water Lilies"],
+      actionLabel: "Open Place Details →"
+    },
+    kartalkaya: {
+      badge: "WINTER SPORTS HUB",
+      distance: "~38 km to Center",
+      title: "Kartalkaya",
+      desc: "High-altitude ski and snowboard center reaching 2,200 m on the Köroğlu ridges with crisp powder snow all winter.",
+      tags: ["1,850–2,200 m", "Ski & Snowboard", "Köroğlu Peak"],
+      actionLabel: "Open Place Details →"
+    }
+  },
+
+  compareScenes: {
+    golcuk: {
+      leftLabel: "Summer • Gölcük",
+      rightLabel: "Winter • Gölcük",
+      leftAlt: "Lush green summer lakeside house at Gölcük Nature Park",
+      rightAlt: "Snow-covered winter lakeside house at Gölcük Nature Park"
+    },
+    abant: {
+      leftLabel: "Summer • Lake Abant",
+      rightLabel: "Winter • Lake Abant",
+      leftAlt: "Sunny summer shoreline and wooded ridge at Lake Abant",
+      rightAlt: "Snowy icy winter shoreline and ridge at Lake Abant"
+    },
+    yedigoller: {
+      leftLabel: "Summer • Yedigöller",
+      rightLabel: "Autumn • Yedigöller",
+      leftAlt: "Emerald green forest lake in Yedigöller National Park",
+      rightAlt: "Golden-brown autumn leaves carpeting the lakeshore in Yedigöller"
+    }
+  },
+
+  seasonsData: {
+    ilkbahar: {
+      title: "Spring: Emerald Awakening & Waterfalls",
+      desc: "Flowing waterfalls in Yedigöller as mountain snow melts, water lilies along Abant's shores, and Bolu's freshest oxygen-rich pine forests.",
+      tags: ["Yedigöller Trekking", "Lake Abant Cycling", "Akkaya Travertines"],
+      badge: "April – June",
+      spot: "Suggested Stop: Abant & Gölcük",
+      tip: "Catch the morning mist rising gently over the lake surface."
+    },
+    yaz: {
+      title: "Summer: Cool Highlands & Forest Lakes",
+      desc: "A refreshing mountain climate across Sarıalan and Aladağ plateaus under dense pine canopies, ideal for camping and cycling.",
+      tags: ["Aladağ & Sarıalan Plateaus", "Sünnet Lake Camping", "Göynük & Mudurnu Heritage"],
+      badge: "July – August",
+      spot: "Suggested Stop: Highlands & Sünnet Lake",
+      tip: "Evenings turn brisk on the highlands—bring a light jacket."
+    },
+    sonbahar: {
+      title: "Autumn: Symphony of Colors in Yedigöller",
+      desc: "Shades of green, gold, amber, and crimson reflected across seven landslide lakes—Turkey's iconic autumn photography route.",
+      tags: ["Yedigöller Photo Safari", "Gölcük Reflections", "Mengen Culinary Route"],
+      badge: "September – November",
+      spot: "Suggested Stop: Yedigöller National Park",
+      tip: "Start early in the morning for peaceful winding forest drives."
+    },
+    kis: {
+      title: "Winter: Kartalkaya Snow & Karacasu Thermal",
+      desc: "Powder snow skiing through pine slopes in Kartalkaya paired with relaxing natural mineral thermal baths in Karacasu.",
+      tags: ["Kartalkaya Ski & Snowboard", "Karacasu Thermal Springs", "Snowy Abant Scenery"],
+      badge: "December – March",
+      spot: "Suggested Stop: Kartalkaya & Karacasu",
+      tip: "Carry winter tires and chains when ascending mountain roads."
+    }
+  },
+
+  eduSlides: [
+    {
+      alt: "Aerial view of Bolu Abant İzzet Baysal University Gölköy Main Campus",
+      label: "BAİBÜ Gölköy Main Campus"
+    },
+    {
+      alt: "BAİBÜ Faculty of Law Building at Gölköy Campus",
+      label: "BAİBÜ Faculty of Law • Gölköy"
+    },
+    {
+      alt: "BAİBÜ Faculty of Medicine Morphology and Deanery Building",
+      label: "Faculty of Medicine & Morphology"
+    },
+    {
+      alt: "Bolu Abant İzzet Baysal University Research and Training Hospital",
+      label: "İzzet Baysal Research Hospital"
+    },
+    {
+      alt: "İzzet Baysal Physical Therapy and Rehabilitation Hospital",
+      label: "Physical Therapy & Rehab Hospital"
+    }
+  ],
+
+  eduTabsData: {
+    egitim: {
+      alt: "BAİBÜ Faculty of Medicine Morphology and Deanery Building",
+      caption: "BAİBÜ Faculty of Medicine Morphology & Deanery",
+      kicker: "ACADEMIC QUALITY & RESEARCH",
+      title: "Accredited Programs, Strong Faculty & 24/7 Library",
+      desc: "Delivers education across 16 faculties, 8 vocational schools, and 1 institute with 1,482 faculty members, backed by 5-year YÖKAK Full Accreditation.",
+      bullets: [
+        "Fuat Sezgin Library: 14,100 m² complex, 1,000+ seats & 24/7 access during exams",
+        "120,000+ print books, 800,000+ e-books & 70+ international research databases",
+        "Erasmus+ exchanges and direct R&D/internship pathways with Bolu Technopark"
+      ],
+      metrics: [
+        { val: "14,100 m²", label: "Fuat Sezgin Library" },
+        { val: "800,000+", label: "Electronic Books" },
+        { val: "16 Faculties", label: "8 Schools & 1 Institute" },
+        { val: "YÖKAK 5-Yr", label: "Full Accreditation" }
+      ]
+    },
+    hastane: {
+      alt: "Bolu AİBÜ İzzet Baysal Training and Research Hospital building",
+      caption: "İzzet Baysal Training and Research Hospital",
+      kicker: "TERTIARY HEALTHCARE HUB & CLINICAL TRAINING",
+      title: "İzzet Baysal Research Hospital & Medical Complex",
+      desc: "With ~420 beds (plus a planned 300-bed annex) and 50+ outpatient clinics, it serves as the Western Black Sea's tertiary healthcare hub.",
+      bullets: [
+        "Tertiary ICUs, Nuclear Medicine, interventional radiology, chemo & IVF centers",
+        "8-department Faculty of Dentistry teaching clinics on Gölköy Campus",
+        "Physical Therapy & Rehab Hospital in Karacasu with robotic gait therapy"
+      ],
+      metrics: [
+        { val: "~420 Beds", label: "Research Hospital (+300 Annex)" },
+        { val: "50+ Clinics", label: "Tertiary Medical Care" },
+        { val: "8 Depts.", label: "Dentistry Teaching Clinics" },
+        { val: "Robotic Rehab", label: "Physical Therapy Hospital" }
+      ]
+    },
+    konum: {
+      alt: "Aerial view of BAİBÜ Gölköy Forest Campus",
+      caption: "BAİBÜ Gölköy Main Campus (Aerial View)",
+      kicker: "LOCATION & FOREST ECOSYSTEM",
+      title: "3,926-Decare Forest Campus in Gölköy & District Network",
+      desc: "Set ~8 km from Bolu center across 3,926 decares of pine woodland, Gölköy Campus ranks 70th in Turkey in UI GreenMetric.",
+      bullets: [
+        "15–20 min frequent bus & minibus commute from downtown with student fare",
+        "Crisp pine air and Blue Water Efficiency certified green campus infrastructure",
+        "6-district academic network spanning Gerede, Mengen, Mudurnu, Seben & Yeniçağa"
+      ],
+      metrics: [
+        { val: "~8 km", label: "From City Center" },
+        { val: "3,926 Decares", label: "Forest Main Campus" },
+        { val: "6 Districts", label: "Province-Wide Network" },
+        { val: "GreenMetric #70", label: "Turkey Green Ranking" }
+      ]
+    },
+    yasam: {
+      alt: "İzzet Baysal Street and student city life in Bolu",
+      caption: "İzzet Baysal Street, Bolu",
+      kicker: "CAMPUS CULTURE, HOUSING & SPORTS",
+      title: "100+ Student Clubs, KYK Dorms & Four-Season Student Life",
+      desc: "Calm, safe student living with ~11,907 public dorm beds, modern sports facilities, and 100+ active student societies.",
+      bullets: [
+        "100+ student clubs and year-round shows at the 10,350 m² Cultural Center",
+        "Indoor swimming pool, fitness center, tennis courts & pine running trails",
+        "On-campus KYK dorms with easy weekend trips to Gölcük, Abant & Yedigöller"
+      ],
+      metrics: [
+        { val: "~11,907", label: "Public Dorm Capacity" },
+        { val: "100+", label: "Active Student Clubs" },
+        { val: "10,350 m²", label: "Cultural Center" },
+        { val: "Pool & Fitness", label: "Campus Sports Complex" }
+      ]
+    }
+  },
+
+  eduPhotosData: {
+    hukuk: {
+      title: "BAİBÜ Faculty of Law — Gölköy Campus",
+      badge: "Gölköy Campus",
+      coords: "40°42'N • 31°31'E",
+      bestTime: "İzzet Baysal Foundation Gift",
+      desc: "With its foundation laid in 2019 and handed over to the university in 2023, the Faculty of Law is among the newest academic buildings on the 3,926,500 m² forest-surrounded Gölköy Campus.",
+      highlights: [
+        "3,926-decare pine forest Gölköy Main Campus",
+        "Modern lecture theaters, seminar halls & indoor parking",
+        "Walking distance to Prof. Dr. Fuat Sezgin Library",
+        "Donated to BAİBÜ by the İzzet Baysal Foundation"
+      ]
+    },
+    tip: {
+      title: "BAİBÜ Faculty of Medicine Morphology & Deanery",
+      badge: "Medicine & Academia",
+      coords: "40°42'N • 31°31'E",
+      bestTime: "Gölköy Campus",
+      desc: "Holding TEPDAD national medical accreditation, the Morphology complex houses anatomy labs, classrooms, and the Dean's office in direct clinical integration with the neighboring Research Hospital.",
+      highlights: [
+        "TEPDAD-accredited medical degree curriculum",
+        "Dedicated anatomy & basic medical science labs",
+        "Direct clinical integration with Research Hospital",
+        "Constructed in 1998–2002 with Foundation support"
+      ]
+    },
+    hastane: {
+      title: "BAİBÜ İzzet Baysal Training & Research Hospital",
+      badge: "University Hospital",
+      coords: "40°42'N • 31°31'E",
+      bestTime: "Tertiary Healthcare Hub",
+      desc: "Serving the region since 2003 with ~420 beds and 50+ (~57) outpatient clinics, the Research Hospital provides tertiary intensive care, Nuclear Medicine, sleep lab, chemotherapy, and IVF units.",
+      highlights: [
+        "~420-bed capacity plus planned 300-bed annex",
+        "50+ outpatient clinics & tertiary ICU departments",
+        "Nuclear Medicine, dialysis, chemo & IVF center",
+        "Hands-on clinical hub for Medicine & Health students"
+      ]
+    },
+    ftr: {
+      title: "İzzet Baysal Physical Therapy & Rehabilitation Hospital",
+      badge: "Rehabilitation Hub",
+      coords: "40°40'N • 31°36'E",
+      bestTime: "Karacasu • Bolu",
+      desc: "Opened in 2012 in Karacasu, this specialized hospital delivers robotic gait rehabilitation, occupational therapy, speech therapy, and lymphedema care while training future physiotherapists.",
+      highlights: [
+        "Robotic gait & neurological rehabilitation suite",
+        "Occupational, speech & lymphedema clinics",
+        "Integrated with Karacasu's natural thermal springs",
+        "Clinical training ground for Health Sciences students"
+      ]
+    }
+  },
+
+  sectorsData: {
+    osb: {
+      kicker: "MANUFACTURING & EXPORT POWER",
+      title: "Bolu Mixed OIZ & Major Industrial Plants",
+      desc: "Bolu Mixed & Textile OIZ, Gerede OIZ, and Yeniçağa OIZ operate near full capacity alongside ongoing 2nd OIZ expansions. Flagship plants such as the Arçelik Cooking Appliances Facility provide employment for thousands.",
+      bullets: [
+        "Arçelik Cooking Appliances Plant (ovens and cooktops)",
+        "Bolu Mixed & Textile, Gerede, and Yeniçağa OIZ zones",
+        "Seamless freight logistics along D-100 & TEM Highway"
+      ],
+      meters: [
+        { label: "Employment Contribution", val: 92 },
+        { label: "Export & Market Reach", val: 88 },
+        { label: "Green & Sustainable Infra", val: 85 }
+      ]
+    },
+    deri: {
+      kicker: "SPECIALIZED INDUSTRIAL HUB",
+      title: "Gerede Specialized Leather Organized Industrial Zone",
+      desc: "Established across 1,315,000 m² along the D-100 corridor in Gerede, this eco-compliant specialized zone unites central wastewater treatment with centuries of Turkish tanning mastery.",
+      bullets: [
+        "1,315,000 m² purpose-built specialized industrial park",
+        "Central modern wastewater treatment & green compliance",
+        "Centuries-old Gerede leathercraft & international exports"
+      ],
+      meters: [
+        { label: "Sector Specialization", val: 95 },
+        { label: "Environmental Treatment", val: 90 },
+        { label: "Export Capacity", val: 86 }
+      ]
+    },
+    tarim: {
+      kicker: "FOOD SECURITY & MODERN AGRICULTURE",
+      title: "Turkey's Poultry Hub & Integrated Agribusiness",
+      desc: "Bolu hosts Turkey's leading integrated poultry and egg production plants, prized seed-grade and culinary potatoes, sugar beets, plus new Livestock OIZ and Geothermal Greenhouse OIZ projects in Seben and Mudurnu.",
+      bullets: [
+        "Major integrated poultry, feed, and food processing plants",
+        "Highland Bolu potatoes, sugar beets & fertile plains",
+        "Seben-Mudurnu Livestock & Geothermal Greenhouse OIZ vision"
+      ],
+      meters: [
+        { label: "National Production Share", val: 96 },
+        { label: "Integrated Plant Infra", val: 91 },
+        { label: "Geothermal Agro Vision", val: 84 }
+      ]
+    },
+    orman: {
+      kicker: "GREEN ECONOMY & TIMBER INDUSTRY",
+      title: "Forestry Products, Timber & Furniture",
+      desc: "With forests covering 65% of its territory—4th highest in Turkey—Bolu guides sustainable timber harvesting into high-value furniture, particleboard, lumber, and wooden packaging exports.",
+      bullets: [
+        "Sustainable raw material base from 65% forest cover",
+        "Furniture, engineered wood, timber & packaging plants",
+        "Planned sustainable forestry balancing nature & industry"
+      ],
+      meters: [
+        { label: "Natural Resource Wealth", val: 98 },
+        { label: "Value-Added Wood Output", val: 87 },
+        { label: "Sustainability Balance", val: 93 }
+      ]
+    },
+    teknokent: {
+      kicker: "SCIENCE, SOFTWARE & INNOVATION",
+      title: "Bolu Technopark & R&D Ecosystem",
+      desc: "Located beside BAİBÜ Gölköy Campus, Bolu Technology Development Zone (Bolu Technopark) brings together researchers, engineering firms, and student founders working on software, automation, and green tech.",
+      bullets: [
+        "Direct university–industry collaboration with BAİBÜ",
+        "Software, informatics, engineering & R&D startups",
+        "Focused nature-side campus R&D and incubation spaces"
+      ],
+      meters: [
+        { label: "University–Industry Synergy", val: 90 },
+        { label: "R&D & Innovation Pace", val: 85 },
+        { label: "Founder Support", val: 88 }
+      ]
+    },
+    turizm: {
+      kicker: "YEAR-ROUND HOSPITALITY & JOBS",
+      title: "Nature, Ski, Thermal & Gastronomy Tourism",
+      desc: "Abant, Yedigöller, Gölcük, Kartalkaya, Karacasu thermal resorts, and Cittaslow towns Göynük and Mudurnu welcome millions year-round, fueling jobs in hospitality, guiding, and Mengen culinary arts.",
+      bullets: [
+        "12-month ecotourism, camping, caravan & winter ski season",
+        "Growing wellness & thermal tourism in Karacasu",
+        "Culinary economy driven by Mengen chef heritage"
+      ],
+      meters: [
+        { label: "4-Season Visitor Demand", val: 94 },
+        { label: "Gastronomy Brand Value", val: 95 },
+        { label: "Service Sector Employment", val: 89 }
+      ]
+    }
+  },
+
+  searchFestivals: [
+    { title: "İzzet Baysal Appreciation Days", sub: "May • Bolu Center", kwEn: "izzet baysal appreciation days may bolu" },
+    { title: "Akşemseddin Commemoration Day", sub: "May • Göynük", kwEn: "aksemseddin commemoration may goynuk" },
+    { title: "International Köroğlu Festival", sub: "August • Dörtdivan & Center", kwEn: "koroglu festival august dortdivan summer" },
+    { title: "International Mengen Culinary Festival", sub: "September • Mengen", kwEn: "mengen culinary chef festival september autumn" },
+    { title: "Centuries-Old Gerede Fair", sub: "September • Gerede", kwEn: "gerede fair panayir september autumn" },
+    { title: "Kartalkaya & Arkut Winter Season", sub: "Dec – Mar • Köroğlu", kwEn: "kartalkaya arkut ski snow winter season" }
+  ],
+
+  searchSections: [
+    { title: "BAİBÜ & University Hospital", sub: "Gölköy Campus • Education", kwEn: "education baibu university hospital library campus medicine" },
+    { title: "Interactive Emerald Map of Bolu", sub: "14 Pins & Route Line", kwEn: "map interactive emerald districts nature pins" },
+    { title: "Same-Angle Seasonal Comparison", sub: "Live Slider", kwEn: "season comparison slider summer winter autumn" },
+    { title: "Outdoor Sports & Nature Trails", sub: "Camping, Ski, Thermal, Cycling", kwEn: "outdoor sports nature hiking trekking camp ski cycling thermal birding" },
+    { title: "Industry & Bolu Technopark", sub: "OIZ • Production & R&D", kwEn: "economy industry oiz technopark employment poultry timber leather" }
+  ],
+
+  staticDom: {
+    brandSubtitles: ["Capital of Green", "City Breathing with Nature"],
+    navLinks: ["Discover", "History", "Places", "Festivals", "Districts & Cuisine", "Education", "Economy"],
+    navCta: "Plan Route",
+    mobileDrawerTitle: "Quick Shortcuts",
+    mobileLinks: [
+      "🏔️ Discover",
+      "📊 Numbers",
+      "🏛️ Bolu History",
+      "🌲 Places to Visit",
+      "🗺️ Bolu Map",
+      "🌦️ 4-Season Slider",
+      "🎉 Festivals",
+      "📍 9 Districts",
+      "🍽️ Bolu Cuisine",
+      "🏕️ Outdoor Sports",
+      "🎓 BAİBÜ Education",
+      "🏭 Industry & Economy"
+    ],
+    dotLabels: [
+      "Discover",
+      "Numbers",
+      "History",
+      "Nature & Travel",
+      "Festivals",
+      "Districts & Food",
+      "Education",
+      "Economy"
+    ],
+    heroBadge: "Bolu, Heart of Nature",
+    heroTitleHtml: `<span class="line-mask"><span class="line-inner delay-1">Heart of Nature,</span></span>
+<span class="line-mask"><span class="line-inner delay-2">Capital of <em class="emerald-serif">Green:</em></span></span>
+<span class="line-mask"><span class="line-inner delay-3">Bolu</span></span>`,
+    heroSubtitle: "Surrounded 65% by pine and beech forests, lakes shifting colors through four seasons, heritage from Claudiopolis to Köroğlu, İzzet Baysal's educational legacy, and nature-conscious industry.",
+    heroCtas: ["Explore Bolu", "Explore 9 Districts"],
+    heroStatStrong: ["65% Forest Cover", "326,409 Population", "146+ Landmarks"],
+    heroStatSmall: ["4th Greenest Province", "9 Distinct Districts", "İzzet Baysal Foundation Legacy"],
+    heroSlideMeta: [
+      `<em class="mono-text">01</em> Gölcük`,
+      `<em class="mono-text">02</em> Abant`,
+      `<em class="mono-text">03</em> Yedigöller`,
+      `<em class="mono-text">04</em> Göynük`
+    ],
+    heroScrollCue: "Scroll to Explore",
+
+    metricKickers: ["NATURAL WEALTH", "NATIONAL PARK", "ACADEMIC LIFE", "PHILANTHROPY"],
+    metricTitles: ["Forest Coverage", "Yedigöller Lakes", "BAİBÜ Students", "İzzet Baysal Works"],
+    metricDescs: [
+      "According to Forestry Directorate data, 65% of Bolu's territory is forested—4th highest in Turkey.",
+      "Seven landslide lakes stretching from Büyükgöl to Sazlıgöl, waterfalls, and vibrant seasonal palettes.",
+      "Over 35,600 students studying across the 3,926-decare forest campus in Gölköy and district units.",
+      "Over 146 permanent schools, hospitals, dormitories, and university buildings shaping modern Bolu."
+    ],
+
+    kineticItems: [
+      "#OneBreathBolu",
+      "65% Forest Cover",
+      "Abant & Yedigöller",
+      "2 Cittaslow Towns",
+      "Culinary Capital Mengen",
+      "Land of Köroğlu",
+      "9 Distinct Districts",
+      "BAİBÜ & İzzet Baysal Legacy",
+      "#OneBreathBolu",
+      "65% Forest Cover",
+      "Abant & Yedigöller",
+      "2 Cittaslow Towns",
+      "Culinary Capital Mengen",
+      "Land of Köroğlu",
+      "9 Distinct Districts",
+      "BAİBÜ & İzzet Baysal Legacy"
+    ],
+
+    historyTag: "ANCIENT CIVILIZATION HERITAGE",
+    historyTitleHtml: "Iconic Traces of <em>Bolu</em>",
+    historyDesc: "Key milestones from ancient Claudiopolis and Mengen's royal palace chefs to Köroğlu's legend and İzzet Baysal's enduring philanthropy.",
+    timelineEras: ["Antiquity – 11th Century", "Ottoman Palace Heritage", "Folk Epic", "Republic & Modern Bolu"],
+    timelineTitles: [
+      "From Claudiopolis to Bolu",
+      "Culinary Capital Mengen",
+      "Land of Köroğlu",
+      "Father of Bolu: İzzet Baysal"
+    ],
+    timelineDescsHtml: [
+      "Founded in the Bithynian and Roman era as <strong>Claudiopolis</strong>, the settlement became a Turkmen heartland in the 11th century and evolved into today's <strong>Bolu</strong>.",
+      "<strong>Mengen</strong>, which trained head chefs for the Ottoman Imperial Palace kitchens for centuries, remains the living heart of Turkish gastronomy today.",
+      "Immortalized by the verse <em>“Greetings from me to the Bey of Bolu”</em>, folk hero <strong>Köroğlu</strong> stands across Bolu's mountains as a timeless symbol of courage, justice, and freedom.",
+      "Having gifted over <strong>146 permanent landmarks</strong> in education, healthcare, and higher learning, beloved philanthropist İzzet Baysal is the architect of modern Bolu."
+    ],
+
+    placesTag: "UNIQUE ROUTES & NATURAL WONDERS",
+    placesTitleHtml: "Places to Visit in <em>Bolu</em>",
+    placesDesc: "8 unforgettable stops spanning emerald lakes, Cittaslow Ottoman towns, luminous white travertines, and snowy Köroğlu summits. Click any card for details.",
+    placeFilters: ["All (8)", "Lakes & Nature", "Slow Cities", "Winter & Highlands", "Thermal & Travertines"],
+    placeBadges: ["Nature Park", "National Park", "Iconic Landmark", "Cittaslow", "Cittaslow", "Winter Tourism", "Geological Wonder", "Nature & Thermal"],
+    placeSeasonTags: ["4 Seasons", "Autumn Icon", "Morning Mist", "Ottoman Heritage", "Ahi Culture", "Dec – April", "Mineral Waters", "Peace & Wellness"],
+    placeCardTitles: [
+      "Lake Abant Nature Park",
+      "Yedigöller National Park",
+      "Gölcük Nature Park",
+      "Göynük (Cittaslow)",
+      "Mudurnu (Cittaslow)",
+      "Kartalkaya Ski Center",
+      "Akkaya Travertines",
+      "Sünnet Lake & Karacasu Thermal"
+    ],
+    placeCardDescs: [
+      "Bolu's world-renowned lakeside paradise featuring a 7 km walking and cycling path, white water lilies, and surrounding pine woods.",
+      "A camping and landscape photography haven where seven forested lakes from Büyükgöl to Sazlıgöl meet cascading waterfalls.",
+      "Just 13 km from the center, a postcard sanctuary famous for its iconic wooden lakeside house and pine-scented shoreline loop.",
+      "A living open-air museum of bay-window Ottoman mansions, hilltop Victory Tower, Akşemseddin Tomb, and famous Uğut dessert.",
+      "An oasis of calm shaped by historic mansions, Yıldırım Bayezid Mosque, the Blacksmiths' Bazaar, and Friday guild prayers.",
+      "Top-grade powder snow from December to April and scenic ski and snowboard runs winding through high Köroğlu pine forests.",
+      "Known as 'Bolu's Pamukkale', luminous white travertine terraces formed by mineral spring waters deep inside a green forest valley.",
+      "Peaceful Sünnet Lake along the Göynük border paired with Sarıalan–Aladağ plateaus and Karacasu's healing thermal springs."
+    ],
+    placeCardLocs: [
+      "📍 34 km to Center",
+      "📍 7 Landslide Lakes",
+      "📍 13 km to Center",
+      "📍 Cittaslow Designated",
+      "📍 Historic Silk Road",
+      "📍 2,200 m Altitude",
+      "📍 Mudurnu Road",
+      "📍 Highland & Spa"
+    ],
+    placeTriggers: Array(8).fill("View Details →"),
+
+    mapKicker: "INTERACTIVE PROVINCE MAP",
+    mapTitle: "Emerald Routes: 9 Districts & Nature Spots",
+    mapFilters: ["All", "9 Districts", "Nature & Campus"],
+    mapLegendsHtml: [
+      `<i class="legend-dot ilce"></i> District Center`,
+      `<i class="legend-dot nokta"></i> Nature & Campus`
+    ],
+    mapCompassLetter: "N",
+    mapMerkezPinLabel: "Center",
+
+    compareKicker: "4 SEASONS LIVE COMPARISON",
+    compareTitle: "4 Seasons of Bolu From the Same Angle",
+    compareSub: "Drag the handle left and right to see the exact same location transform across seasons.",
+    compareBtns: ["Gölcük (Summer ↔ Winter)", "Abant (Summer ↔ Winter)", "Yedigöller (Summer ↔ Autumn)"],
+
+    seasonsKicker: "BOLU IN 4 SEASONS",
+    seasonsTitle: "When Should You Visit?",
+    seasonBtns: ["🌱 Spring", "☀️ Summer", "🍂 Autumn", "❄️ Winter"],
+
+    festivalsTag: "CULTURAL AGENDA & TRADITIONS",
+    festivalsTitleHtml: "Year-Round Bolu: <em>Festivals & Traditions</em>",
+    festivalsDesc: "From İzzet Baysal Appreciation Days to the Mengen Culinary Festival and centuries-old Gerede Fair, every season brings a gathering in Bolu.",
+    festivalFilters: ["All (6)", "🌱 Spring", "☀️ Summer", "🍂 Autumn", "❄️ Winter"],
+    festivalMonths: ["May • Annual", "Late May", "August", "September • 1st Week", "Mid & Late September", "December – March"],
+    festivalSeasonPills: ["Spring", "Spring", "Summer", "Autumn", "Autumn", "Winter"],
+    festivalLocs: [
+      "📍 Bolu Center & BAİBÜ",
+      "📍 Göynük • Cittaslow",
+      "📍 Bolu Center & Dörtdivan",
+      "📍 Mengen",
+      "📍 Gerede",
+      "📍 Kartalkaya & Gerede Arkut"
+    ],
+    festivalTitles: [
+      "İzzet Baysal Appreciation Days",
+      "Akşemseddin Commemoration Day",
+      "International Köroğlu Festival",
+      "International Mengen Culinary Festival",
+      "Centuries-Old Gerede Fair",
+      "Kartalkaya & Arkut Winter Season"
+    ],
+    festivalDescs: [
+      "Bolu's most heartfelt city tradition honoring philanthropist İzzet Baysal with exhibitions, concerts, and academic-cultural programs.",
+      "Honoring Göynük's spiritual heritage beside historic mansions with Sufi music recitals, traditional treats, and handicraft fairs.",
+      "Lively summer celebration reviving folk hero Köroğlu's epic through equestrian jereed games, highland folk dances, and open-air concerts.",
+      "A vibrant culinary gathering uniting world-famous master chefs, giant cauldron dishes, cooking contests, and Mengen Pilaf tastings.",
+      "One of the Western Black Sea's oldest living open-air fairs featuring traditional commerce, crafts, roasted goose, and regional markets.",
+      "Winter celebration combining alpine skiing and snowboarding on Köroğlu peaks with cross-country ski races at Gerede Arkut Mountain."
+    ],
+    festivalTags: [
+      "Town Square", "Science & Culture",
+      "Spiritual Heritage", "Historic Streets",
+      "Jereed Riding", "Highland Fest",
+      "Gastronomy", "Competitions",
+      "Historic Fair", "Local Market",
+      "Ski & Biathlon", "Snow Festival"
+    ],
+
+    discoverTag: "CULTURE, CUISINE & DISCOVERY GUIDE",
+    discoverTitleHtml: "9 Districts of Bolu & <em>Palace-Worthy Cuisine</em>",
+    discoverDesc: "Every district tells its own story; every table preserves a centuries-old feast. Explore Bolu's nine districts and culinary heritage.",
+    districtsKicker: "EXPLORE 9 DISTRICTS THROUGH PHOTOS",
+    districtsTitle: "Click Any District to Open Full Story",
+    districtsHint: "Select a district photo for highlights, altitude, must-see spots, and local culture",
+    districtTags: [
+      "PROVINCIAL CAPITAL",
+      "INDUSTRY & HIGHLAND",
+      "CULINARY CAPITAL",
+      "CITTASLOW • SLOW CITY",
+      "CITTASLOW • SLOW CITY",
+      "ROCK HOUSES & LAKE",
+      "KÖROĞLU HIGHLANDS",
+      "BIRD HAVEN & LAKE",
+      "SERENE HIGHLANDS"
+    ],
+    districtTitles: ["Bolu Center", "Gerede", "Mengen", "Mudurnu", "Göynük", "Seben", "Dörtdivan", "Yeniçağa", "Kıbrıscık"],
+    districtMetas: [
+      "~222,000 Pop. • 726 m Alt.",
+      "Arkut Mt. • Leather OIZ",
+      "Palace Cuisine • Şirinyazı Pond",
+      "Ottoman Mansions • Sülüklü Lake",
+      "Victory Tower • Çubuk & Sünnet",
+      "Solaklar Cliffs • Fossil Forest",
+      "1,120 m Alt. • Folk Festivals",
+      "Lake Yeniçağa • Bird Sanctuary",
+      "Karagöl Park • Summit Trail"
+    ],
+    districtCtas: Array(9).fill("Open Details →"),
+
+    gastronomyTitle: "From Ottoman Palaces to Your Table: Bolu & Mengen Cuisine",
+    gastronomyHint: "Continuous flow; drag, use arrows, or click any dish to inspect its story",
+    gastronomyBadge: "Culinary Capital",
+    dishChipNames: [
+      "Abant Kebab", "Bolu Meatballs", "Mengen Pilaf", "Ovmaç Soup",
+      "Potato Village Bread", "Göynük Uğut Dessert", "Palace Halva", "Spoon Pastry",
+      "Abant Kebab", "Bolu Meatballs", "Mengen Pilaf", "Ovmaç Soup",
+      "Potato Village Bread", "Göynük Uğut Dessert", "Palace Halva", "Spoon Pastry"
+    ],
+
+    outdoorKicker: "OUTDOOR & ACTIVITY GUIDE",
+    outdoorTitle: "Bolu Outdoor Sports & Nature Trails",
+    outdoorSub: "Filter by activity type and click any card for gear notes and trail tips.",
+    outdoorFilters: ["All (6)", "Trekking & Highlands", "Camping & Cycling", "Winter & Skiing", "Thermal & Birding"],
+    outdoorDiffs: ["Moderate", "Easy – Mod", "Easy", "All Levels", "Relaxing", "Mod – Adv"],
+    outdoorSeasons: ["May – Oct", "Apr – Nov", "All 4 Seasons", "Dec – April", "Year-Round", "Spring & Autumn"],
+    outdoorLocs: [
+      "Aladağ & Sarıalan Highlands",
+      "Yedigöller & Sünnet Lake",
+      "Lake Abant Nature Park",
+      "Kartalkaya & Arkut Mountain",
+      "Karacasu Thermal Springs",
+      "Lake Yeniçağa & Seben–Kıbrıscık"
+    ],
+    outdoorTitles: [
+      "Highland Hiking & Trekking",
+      "Forest Camping & Caravanning",
+      "Lakeside Cycling & Running",
+      "Skiing, Snowboard & Cross-Country",
+      "Thermal Healing & Recovery",
+      "Birdwatching & Canyon Trails"
+    ],
+    outdoorDescs: [
+      "Day hikes and staged alpine trails across pine-and-fir highlands in crisp mountain air.",
+      "Back-to-nature tent and caravan stays along forested shorelines accompanied by reflections and waterfalls.",
+      "Wide, flat pine-scented 7 km loop hugging Lake Abant for scenic morning rides and jogs.",
+      "Alpine skiing and snowboarding across Köroğlu slopes paired with forest cross-country ski tracks on Arkut Mountain.",
+      "Year-round recovery fueled by high-flow warm mineral springs and İzzet Baysal Rehabilitation Hospital.",
+      "Wooden bird observation towers overlooking Lake Yeniçağa's wetlands plus rocky valleys in Seben and Kıbrıscık."
+    ],
+    outdoorFacts: [
+      "1,450 m Avg. Alt.", "Marked Highland Trails",
+      "Designated Camp Zones", "Photo Safari & Stargazing",
+      "~7 km Flat Trail", "Lakeside Bike Rentals",
+      "2,200 m Summit Alt.", "Alpine & Cross-Country",
+      "42–44°C Mineral Spring", "5 km to Center",
+      "Wooden Bird Towers", "Natural Canyon Valleys"
+    ],
+    outdoorTipCues: Array(6).fill("Practical Tip ▾"),
+    outdoorTips: [
+      "Pack waterproof hiking boots and a light windbreaker; plateau weather cools quickly in the afternoon.",
+      "Camping in Yedigöller is allowed only in designated areas; night temperatures can drop below 10°C even in summer.",
+      "The lake road is quietest between 08:00 and 10:00 AM; hourly bike rentals are available right at the entrance.",
+      "Gerede Arkut Mountain is a premier cross-country ski venue; carry winter tires and snow chains in winter.",
+      "For muscle recovery after trekking or skiing, stick to 15–20 minute thermal sessions and stay well hydrated.",
+      "Sunrise hours offer the richest birdwatching activity at Lake Yeniçağa—bring binoculars or a telephoto lens."
+    ],
+
+    eduTag: "EDUCATION, CAMPUS & STUDENT LIFE",
+    eduTitleHtml: "In the Heart of the Forests: <em>Bolu Abant İzzet Baysal University</em>",
+    eduLeadHtml: "Founded in 1992 with backing from philanthropist <strong>İzzet Baysal</strong>'s foundation, <strong>BAİBÜ</strong> teaches <strong>35,691 students</strong> across its <strong>3,926-decare</strong> Gölköy forest campus. Backed by 5-year <strong>YÖKAK Full Accreditation</strong> and university hospitals, it anchors regional education and healthcare.",
+    eduFloatingStrong: "July 3, 1992",
+    eduFloatingSpan: "Turkey's First Foundation-Supported Public University",
+    eduQuickStrong: ["35,691", "1,482", "3,926 Decares", "5-Year"],
+    eduQuickSpan: [
+      "Total Students",
+      "Academic Faculty",
+      "Gölköy Forest Campus",
+      "YÖKAK Full Accreditation"
+    ],
+    eduHubKicker: "DATA-BACKED UNIVERSITY GUIDE",
+    eduHubHeading: "Education, University Hospital, Location & Student Life",
+    eduTabs: [
+      "🎓 Education & Academia",
+      "🏥 University Hospital",
+      "📍 Location & Campuses",
+      "🏕️ Student Life"
+    ],
+    eduGalleryStrong: [
+      "Faculty of Law Building",
+      "Faculty of Medicine & Morphology",
+      "İzzet Baysal Research Hospital",
+      "Physical Therapy & Rehab"
+    ],
+    eduGallerySmall: [
+      "Gölköy Campus",
+      "Gölköy Campus",
+      "~420 Beds • 50+ Clinics",
+      "Specialized Medical Center"
+    ],
+    spotlightTitles: [
+      "University Hospitals",
+      "KYK Dorms & Scholarships",
+      "Culture, Gastronomy & R&D"
+    ],
+    spotlightDescs: [
+      "The ~420-bed Research Hospital, 50+ clinics, Dentistry Clinics, and Physical Therapy Hospital deliver regional care and strong clinical training.",
+      "Calm, affordable student life powered by ~11,907 public KYK dorm beds on campus/downtown and İzzet Baysal Foundation scholarships.",
+      "Hands-on experience before graduation via the 10,350 m² Cultural Center, Mengen culinary heritage, and Bolu Technopark."
+    ],
+
+    econTag: "STRATEGIC LOCATION • PRODUCTION & JOBS",
+    econTitleHtml: "Nature-Conscious <em>Industry & Workplaces</em>",
+    econDesc: "Positioned directly along the Western Black Sea logistics corridor on the D-100 and TEM Highway, Bolu thrives through eco-compliant organized industrial zones, poultry and timber industries, specialized leathercraft, and Bolu Technopark.",
+    sectorTabsHtml: [
+      "<span>🏭</span> Organized Industry & Mfg.",
+      "<span>🧥</span> Gerede Leather OIZ",
+      "<span>🌾</span> Poultry & Agribusiness",
+      "<span>🪵</span> Timber & Furniture",
+      "<span>💻</span> Bolu Technopark & R&D",
+      "<span>🏕️</span> Tourism & Gastronomy"
+    ],
+    sectorMetersHeading: "Sector Performance Profile",
+
+    footerDesc: "With forests spanning every shade of green and a culture uniting science, industry, and nature, Bolu leaves a lasting mark on every heart.",
+    footerCoords: "40°44'08\"N • 31°36'27\"E • Western Black Sea",
+    footerLinksTitle: "Quick Explore",
+    footerLinks: ["Bolu History", "Places to Visit", "Festivals & Calendar", "9 Districts & Cuisine", "BAİBÜ & Education", "Industry & Economy"],
+    footerQuoteTitle: "From Köroğlu to İzzet Baysal",
+    footerQuoteText: "“Where nature's generosity meets the grace of human effort, that place is called Bolu.”",
+    footerQuoteSmall: "Turkey's 4th Greenest Province • 65% Forest Cover",
+    footerBottom: ["City Breathing with Nature — Bolu Discovery Guide", "Turkey • Western Black Sea"],
+
+    placeModalHighlightsTitle: "Featured Experiences",
+    districtStatLabels: ["Population", "Altitude", "Distance to Center", "Identity"],
+    districtHighlightsTitle: "Must-See Highlights",
+    districtCultureLabel: "LOCAL CULTURE, FLAVORS & PRODUCTION",
+    districtPrevBtn: "← Previous District",
+    districtNextBtn: "Next District →"
+  }
+};
