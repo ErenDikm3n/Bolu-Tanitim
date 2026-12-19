@@ -868,6 +868,12 @@ window.BOLU_EN = {
       "Immortalized by the verse <em>“Greetings from me to the Bey of Bolu”</em>, folk hero <strong>Köroğlu</strong> stands across Bolu's mountains as a timeless symbol of courage, justice, and freedom.",
       "Having gifted over <strong>146 permanent landmarks</strong> in education, healthcare, and higher learning, beloved philanthropist İzzet Baysal is the architect of modern Bolu."
     ],
+    timelineShowcaseCaptions: [
+      "Claudiopolis • Ancient Heritage",
+      "Mengen • Chef Monument",
+      "Bolu • Köroğlu Statue",
+      "Bolu • İzzet Baysal Monument"
+    ],
 
     placesTag: "UNIQUE ROUTES & NATURAL WONDERS",
     placesTitleHtml: "Places to Visit in <em>Bolu</em>",

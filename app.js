@@ -583,6 +583,26 @@
 
   revealEls.forEach((el) => revealObserver.observe(el));
 
+  const monumentEls = document.querySelectorAll(".timeline-showcase");
+  if (monumentEls.length) {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      monumentEls.forEach((el) => el.classList.add("is-entered"));
+    } else {
+      const monumentObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-entered");
+              monumentObs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2, rootMargin: "0px 0px -35px 0px" }
+      );
+      monumentEls.forEach((el) => monumentObs.observe(el));
+    }
+  }
+
   const counters = document.querySelectorAll(".counter");
   const counterRafs = new WeakMap();
   function animateCounter(el) {
@@ -3211,6 +3231,7 @@
     applyPairMap("#tarih .timeline-card .era-badge", d.timelineEras);
     applyPairMap("#tarih .timeline-card h3", d.timelineTitles);
     applyPairMap("#tarih .timeline-card p", d.timelineDescsHtml, true);
+    applyPairMap("#tarih .timeline-showcase-caption", d.timelineShowcaseCaptions);
 
     // Places Section & Cards
     setTextCached(document.querySelector("#gezilecek-yerler .section-tag"), d.placesTag);
