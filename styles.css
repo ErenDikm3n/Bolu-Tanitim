@@ -867,7 +867,6 @@ a {
 .hero-slide.is-active {
   opacity: 1;
   transform: scale3d(1.01, 1.01, 1);
-  will-change: opacity, transform;
 }
 
 .hero-vignette {
@@ -921,7 +920,6 @@ a {
   inset: 0;
   border-radius: 50%;
   background: var(--emerald-400);
-  will-change: transform, opacity;
   animation: pulseRing 2s ease-out infinite;
 }
 
@@ -1234,7 +1232,6 @@ body.hero-ready .float-4 {
   left: 0;
   width: 105%;
   height: 100%;
-  will-change: transform;
 }
 
 .hero-wave-divider {
@@ -1249,10 +1246,9 @@ body.hero-ready .float-4 {
 .mist-back { animation: mistDrift 14s ease-in-out infinite; }
 .mist-mid { animation: mistDrift 10s ease-in-out infinite reverse; }
 
-.hero-section.is-offscreen .mist-back,
-.hero-section.is-offscreen .mist-mid,
-.hero-section.is-offscreen .pulse-dot::after,
-.hero-section.is-offscreen .stat-pill {
+.hero-section.is-offscreen *,
+.hero-section.is-offscreen *::before,
+.hero-section.is-offscreen *::after {
   animation-play-state: paused !important;
 }
 
@@ -1781,8 +1777,7 @@ body.hero-ready .float-4 {
    4. GEZİLECEK YERLER & 4 MEVSİM BOLU (MISTY SAGE LIGHT SECTION)
    ========================================================================== */
 .places-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
+  contain: layout style;
   background: linear-gradient(
     180deg,
     #061810 0px,
@@ -2141,8 +2136,7 @@ body.hero-ready .float-4 {
    5. EĞİTİM ŞEHRİ BOLU (FOREST DEEP SECTION)
    ========================================================================== */
 .education-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 760px;
+  contain: layout style;
   background: radial-gradient(circle at 18% 45%, rgba(16, 185, 129, 0.08), transparent 48%),
     linear-gradient(180deg, #0b261b 0%, #092016 32%, #061810 100%);
   padding: 2.5rem 0 3.25rem;
@@ -2649,8 +2643,7 @@ body.hero-ready .float-4 {
    6. ÇALIŞMA ALANLARI, SANAYİ & EKONOMİ
    ========================================================================== */
 .economy-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 760px;
+  contain: layout style;
   background: radial-gradient(circle at 82% 45%, rgba(16, 185, 129, 0.08), transparent 46%), var(--forest-950);
   padding: 2.75rem 0 2.5rem;
 }
@@ -2675,7 +2668,6 @@ body.hero-ready .float-4 {
   height: 112%;
   object-fit: cover;
   opacity: 0.62;
-  will-change: transform;
   transform: translate3d(0, 0, 0) scale(1.04);
 }
 
@@ -3015,8 +3007,7 @@ body.hero-ready .float-4 {
    YIL BOYU BOLU: FESTİVALLER & KÜLTÜR TAKVİMİ (#festivaller)
    ========================================================================== */
 .festivals-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 760px;
+  contain: layout style;
   background: linear-gradient(180deg, #e8f4ec 0%, #eff8f2 50%, #e8f4ec 100%);
   color: var(--text-dark);
   padding: 2rem 0 2.5rem;
@@ -4020,6 +4011,11 @@ body.hero-ready .float-4 {
   border-radius: 999px;
   background: linear-gradient(180deg, rgba(167, 243, 208, 0.65), transparent);
   animation: steamRise 2.4s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.dish-drawer.is-open .dish-steam span {
+  animation-play-state: running;
 }
 
 .dish-steam span:nth-child(2) {
@@ -4824,6 +4820,23 @@ body.hero-ready .float-4 {
   .timeline-row {
     gap: 1.25rem;
   }
+
+  .forest-canvas {
+    display: none;
+  }
+
+  .bolu-map-box,
+  .season-compare-box,
+  .districts-gallery-wrap,
+  .outdoor-box,
+  .edu-hub,
+  .economy-explorer,
+  .seasons-panel,
+  .place-card,
+  .timeline-card,
+  .timeline-showcase-frame {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  }
 }
 
 @media (max-width: 600px) {
@@ -5180,6 +5193,11 @@ body.hero-ready .float-4 {
     min-height: 158px;
     aspect-ratio: auto;
     border-radius: 56px 56px 16px 16px;
+  }
+
+  .timeline-showcase-stage::after,
+  .timeline-showcase-glow {
+    display: none;
   }
 
   .timeline-showcase-caption {

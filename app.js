@@ -176,7 +176,7 @@
      Pre-rendered sprites + ~30fps cap + visibility/hidden pause
      ------------------------------------------------------------------------ */
   const canvas = document.getElementById("forest-canvas");
-  if (canvas && !prefersReducedMotion) {
+  if (canvas && !prefersReducedMotion && !isTouchPointer && window.innerWidth > 768) {
     const ctx = canvas.getContext("2d", { alpha: true });
     const heroEl = document.getElementById("hero");
     let width = 0;
@@ -308,6 +308,7 @@
       const heroObserver = new IntersectionObserver(
         (entries) => {
           heroVisible = entries[0].isIntersecting;
+          heroEl.classList.toggle("is-offscreen", !heroVisible);
           if (heroVisible && !document.hidden && !rafId) {
             lastFrame = 0;
             rafId = requestAnimationFrame(drawParticles);
@@ -317,6 +318,14 @@
       );
       heroObserver.observe(heroEl);
     }
+  } else if (heroSectionEl && "IntersectionObserver" in window) {
+    const heroOffscreenObs = new IntersectionObserver(
+      (entries) => {
+        heroSectionEl.classList.toggle("is-offscreen", !entries[0].isIntersecting);
+      },
+      { threshold: 0.02 }
+    );
+    heroOffscreenObs.observe(heroSectionEl);
   }
 
   /* ------------------------------------------------------------------------
@@ -388,6 +397,7 @@
   let scrollVelocity = 0;
   let scrollTicking = false;
   let econInView = false;
+  let timelineInView = false;
   let lastScrolledState = null;
   let lastBackToTopState = null;
   let lastHeroPy = "";
@@ -402,6 +412,16 @@
       { rootMargin: "150px 0px", threshold: 0 }
     );
     econObs.observe(economyBanner);
+  }
+
+  if (timelineWrapper && "IntersectionObserver" in window) {
+    const tlObs = new IntersectionObserver(
+      (entries) => {
+        timelineInView = entries[0].isIntersecting;
+      },
+      { rootMargin: "160px 0px", threshold: 0 }
+    );
+    tlObs.observe(timelineWrapper);
   }
 
   function cacheLayoutMetrics() {
@@ -444,7 +464,7 @@
       backToTopBtn.classList.toggle("is-visible-btn", showBackToTop);
     }
 
-    if (!prefersReducedMotion) {
+    if (!prefersReducedMotion && !isTouchPointer) {
       if (heroBgWrap && scrollY <= cachedHeroHeight + 120) {
         const py = Math.min(90, scrollY * 0.16).toFixed(1);
         if (py !== lastHeroPy) {
@@ -465,7 +485,7 @@
       }
     }
 
-    if (timelineLine) {
+    if (timelineLine && timelineInView && window.innerWidth > 768) {
       const progress = Math.min(1, Math.max(0, (scrollY + cachedViewMid - cachedTimelineTop) / cachedTimelineHeight)).toFixed(4);
       if (progress !== lastTimelineProgress) {
         lastTimelineProgress = progress;
