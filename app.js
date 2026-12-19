@@ -130,7 +130,7 @@
   function applyWeatherFallback() {
     if (!weatherIconEl || !weatherTempEl || !weatherDescEl) return;
     weatherIconEl.textContent = "🌿";
-    weatherTempEl.textContent = currentLang === "en" ? "2 Cittaslow Towns" : "2 Cittaslow Şehri";
+    weatherTempEl.textContent = currentLang === "en" ? "2 Cittaslow Towns" : "2 Sakin Şehir";
     weatherDescEl.textContent = currentLang === "en" ? "Göynük & Mudurnu • 4 Seasons" : "Göynük & Mudurnu • 4 Mevsim";
   }
 
@@ -873,12 +873,12 @@
       ]
     },
     goynuk: {
-      title: "Göynük (Cittaslow / Sakin Şehir)",
-      badge: "Cittaslow",
+      title: "Göynük (Sakin Şehir)",
+      badge: "Sakin Şehir",
       coords: "40°24'K • 30°47'D",
       bestTime: "İlkbahar & Sonbahar",
       img: "assets/images/goynuk-mudurnu.jpg",
-      desc: "Tarihi Osmanlı evleri, cumbalı ahşap konakları ve dingin sokak yaşamıyla 'Sakin Şehir' (Cittaslow) unvanını taşıyan Göynük; Kurtuluş Savaşı anısına dikilen Zafer Kulesi, Akşemseddin Hazretleri Türbesi ve yöresel Uğut tatlısıyla kültür tutkunlarını büyüler.",
+      desc: "Tarihi Osmanlı evleri, cumbalı ahşap konakları ve dingin sokak yaşamıyla 'Sakin Şehir' unvanını taşıyan Göynük; Kurtuluş Savaşı anısına dikilen Zafer Kulesi, Akşemseddin Hazretleri Türbesi ve yöresel Uğut tatlısıyla kültür tutkunlarını büyüler.",
       highlights: [
         "Tescilli Osmanlı ahşap sivil mimarisi",
         "Tepeye hakim tarihi Zafer Kulesi",
@@ -887,8 +887,8 @@
       ]
     },
     mudurnu: {
-      title: "Mudurnu (Cittaslow / Sakin Şehir)",
-      badge: "Cittaslow",
+      title: "Mudurnu (Sakin Şehir)",
+      badge: "Sakin Şehir",
       coords: "40°28'K • 31°12'D",
       bestTime: "Tüm Yıl",
       img: "assets/images/mudurnu-konaklar.jpg",
@@ -1858,7 +1858,7 @@
     },
     mudurnu: {
       kind: "ilce",
-      badge: "CITTASLOW • SAKİN ŞEHİR",
+      badge: "SAKİN ŞEHİR",
       distance: "Merkeze ~52 km",
       title: "Mudurnu",
       desc: "Osmanlı dönemi konakları, ahşap mimarisi, asırlık Ahilik geleneği ve heykelsi doğasıyla Sülüklü Göl'e ev sahipliği yapan sakin şehir.",
@@ -1868,7 +1868,7 @@
     },
     goynuk: {
       kind: "ilce",
-      badge: "CITTASLOW • SAKİN ŞEHİR",
+      badge: "SAKİN ŞEHİR",
       distance: "Merkeze ~98 km",
       title: "Göynük",
       desc: "Zafer Kulesi, Akşemseddin Türbesi, koruma altındaki tarihi konakları ve Çubuk ile Sünnet gölleriyle zamanın durduğu tarihi ilçe.",
@@ -2154,14 +2154,14 @@
     mudurnu: {
       img: "https://commons.wikimedia.org/wiki/Special:FilePath/Mudurnu_in_2019_2834.jpg?width=960",
       fallback: "assets/images/mudurnu-konaklar.jpg",
-      tag: "CITTASLOW • SAKİN ŞEHİR",
+      tag: "SAKİN ŞEHİR",
       name: "Mudurnu",
       subtitle: "Ahilik geleneği, korunmuş Osmanlı konakları ve Sülüklü Göl ile yaşayan tarih kasabası.",
       population: "~18.600",
       altitude: "840 m",
       distance: "52 km (Güneybatı)",
       identity: "Sakin Şehir & Ahilik",
-      desc: "UNESCO Dünya Mirası Geçici Listesi ve Cittaslow (Sakin Şehir) ağı içinde yer alan Mudurnu; beyaz badanalı cumbalı evleri, Yıldırım Bayezid Camii ve Hamamı ile ziyaretçilerine bozulmamış bir Osmanlı şehir dokusu sunar.",
+      desc: "UNESCO Dünya Mirası Geçici Listesi ve Sakin Şehir ağı içinde yer alan Mudurnu; beyaz badanalı cumbalı evleri, Yıldırım Bayezid Camii ve Hamamı ile ziyaretçilerine bozulmamış bir Osmanlı şehir dokusu sunar.",
       places: [
         "Tarihi Armutçular & Keyvanlar Konakları",
         "Yıldırım Bayezid Camii & Tarihi Saat Kulesi",
@@ -2173,14 +2173,14 @@
     goynuk: {
       img: "https://commons.wikimedia.org/wiki/Special:FilePath/Zafer_Kulesi-14.jpg?width=960",
       fallback: "assets/images/goynuk-mudurnu.jpg",
-      tag: "CITTASLOW • SAKİN ŞEHİR",
+      tag: "SAKİN ŞEHİR",
       name: "Göynük",
       subtitle: "Zafer Kulesi’nin gölgesinde Akşemseddin mirası ve sakin göllerle çevrili tarih ilçesi.",
       population: "~14.500",
       altitude: "720 m",
       distance: "98 km (Batı)",
       identity: "Tarih & Maneviyat",
-      desc: "İki vadi arasına kurulu tarihi evleri ve 1923’te Sakarya Zaferi anısına inşa edilen Zafer Kulesi ile tanınan Göynük; Cittaslow unvanını koruyan sokaklarında hem Osmanlı sivil mimarisini hem de doğa göllerini bir arada sunar.",
+      desc: "İki vadi arasına kurulu tarihi evleri ve 1923’te Sakarya Zaferi anısına inşa edilen Zafer Kulesi ile tanınan Göynük; Sakin Şehir unvanını koruyan sokaklarında hem Osmanlı sivil mimarisini hem de doğa göllerini bir arada sunar.",
       places: [
         "Tarihi Zafer Kulesi (Şehir Seyir Tepesi)",
         "Akşemseddin Hz. Türbesi & Gazi Süleyman Paşa Camii",
