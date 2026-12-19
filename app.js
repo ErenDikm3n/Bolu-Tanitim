@@ -1345,7 +1345,7 @@
       label: "BAİBÜ Gölköy Ana Yerleşkesi"
     },
     {
-      src: "https://izzetbaysalvakfi.org.tr/app/files/8016_8689_9179-DSC_2840-copy.jpg",
+      src: "assets/images/baibu-hukuk-fakultesi.jpg",
       fallback: "assets/images/baibu-campus-bolu.jpg",
       alt: "BAİBÜ Gölköy Kampüsü Hukuk Fakültesi binası",
       label: "BAİBÜ Hukuk Fakültesi • Gölköy"
@@ -1545,7 +1545,7 @@
       badge: "Gölköy Kampüsü",
       coords: "40°42'K • 31°31'D",
       bestTime: "İzzet Baysal Vakfı Eseri",
-      img: "https://izzetbaysalvakfi.org.tr/app/files/8016_8689_9179-DSC_2840-copy.jpg",
+      img: "assets/images/baibu-hukuk-fakultesi.jpg",
       fallback: "assets/images/baibu-campus-bolu.jpg",
       referrerPolicy: "no-referrer",
       desc: "Temeli 2019’da atılıp 2023’te BAİBÜ Rektörlüğüne teslim edilen Hukuk Fakültesi binası; 3.926.500 m²’lik orman içi Gölköy Kampüsü’nün en yeni akademik yapılarından biridir.",
@@ -2124,7 +2124,7 @@
 
   const DISTRICTS_DATA = {
     merkez: {
-      img: "https://commons.wikimedia.org/wiki/Special:FilePath/TR_Bolu_asv2021-10_img25_Municipality_Square.jpg?width=960",
+      img: "assets/images/bolu-industry-green.jpg",
       fallback: "assets/images/hero-golcuk.jpg",
       tag: "İL MERKEZİ • YAŞAM KALBİ",
       name: "Bolu Merkez",
@@ -2181,7 +2181,7 @@
       culture: "Her yıl düzenlenen Uluslararası Mengen Aşçılık ve Turizm Festivali, kuzu etli ve cevizli Mengen Pilavı, höşmerim ve el açması yöresel börekler ilçenin adını gastronomi dünyasında zirvede tutar."
     },
     mudurnu: {
-      img: "https://commons.wikimedia.org/wiki/Special:FilePath/Mudurnu_in_2019_2834.jpg?width=960",
+      img: "assets/images/mudurnu-konaklar.jpg",
       fallback: "assets/images/mudurnu-konaklar.jpg",
       tag: "SAKİN ŞEHİR",
       name: "Mudurnu",
@@ -2200,7 +2200,7 @@
       culture: "Yedi yüz yılı aşkın süredir her cuma sabahı tekrarlanan geleneksel Esnaf Duası, coğrafi işaretli Saray Helvası ve bakırcılık–demircilik zanaatları Mudurnu kimliğinin temelidir."
     },
     goynuk: {
-      img: "https://commons.wikimedia.org/wiki/Special:FilePath/Zafer_Kulesi-14.jpg?width=960",
+      img: "assets/images/goynuk-mudurnu.jpg",
       fallback: "assets/images/goynuk-mudurnu.jpg",
       tag: "SAKİN ŞEHİR",
       name: "Göynük",
