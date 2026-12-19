@@ -597,7 +597,7 @@
             }
           });
         },
-        { threshold: 0.2, rootMargin: "0px 0px -35px 0px" }
+        { threshold: 0.28, rootMargin: "0px 0px -65px 0px" }
       );
       monumentEls.forEach((el) => monumentObs.observe(el));
     }
@@ -2005,18 +2005,7 @@
     if (mapTagsEl) {
       mapTagsEl.innerHTML = data.tags.map((tag) => `<span>${tag}</span>`).join("");
     }
-    const boluMapBox = document.getElementById("bolu-harita");
-  if (boluMapBox && "IntersectionObserver" in window) {
-    const mapVisObs = new IntersectionObserver(
-      (entries) => {
-        boluMapBox.classList.toggle("is-offscreen", !entries[0].isIntersecting);
-      },
-      { rootMargin: "80px 0px", threshold: 0 }
-    );
-    mapVisObs.observe(boluMapBox);
-  }
-
-  if (mapActionBtn) {
+    if (mapActionBtn) {
       mapActionBtn.textContent = data.actionLabel;
     }
 

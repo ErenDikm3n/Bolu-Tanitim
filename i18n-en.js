@@ -872,7 +872,7 @@ window.BOLU_EN = {
       "Claudiopolis • Ancient Heritage",
       "Mengen • Chef Monument",
       "Bolu • Köroğlu Statue",
-      "Bolu • İzzet Baysal Monument"
+      "Father of Bolu • İzzet Baysal"
     ],
 
     placesTag: "UNIQUE ROUTES & NATURAL WONDERS",
