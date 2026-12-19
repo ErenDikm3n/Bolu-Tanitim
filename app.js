@@ -891,7 +891,7 @@
       badge: "Cittaslow",
       coords: "40°28'K • 31°12'D",
       bestTime: "Tüm Yıl",
-      img: "assets/images/goynuk-mudurnu.jpg",
+      img: "assets/images/mudurnu-konaklar.jpg",
       desc: "Tarihi İpek Yolu güzergahında yer alan bir diğer Sakin Şehir Mudurnu; görkemli Armutçular ve Kazanlar konakları, Yıldırım Bayezid Camii ve Hamamı, asırlık Demirciler Çarşısı ve yüzlerce yıllık Esnaf Duası geleneğiyle yaşayan bir tarihtir.",
       highlights: [
         "Yıldırım Bayezid Camii & Saat Kulesi",
@@ -933,7 +933,7 @@
       badge: "Doğa & Termal",
       coords: "40°27'K • 30°57'D",
       bestTime: "Tüm Yıl",
-      img: "assets/images/abant-lake.jpg",
+      img: "assets/images/sunnet-golu.jpg",
       desc: "Göynük sınırlarında sık çam ormanlarının kucağındaki sakin Sünnet Gölü, Aladağ ve Sarıalan yaylalarının temiz havası ve merkeze yakın Karacasu Kaplıcaları’nın şifalı termal suları; hem dinlenmek hem sağlık bulmak isteyenlerin gözdesidir.",
       highlights: [
         "Kalabalıktan uzak huzurlu Sünnet Gölü",
@@ -1938,6 +1938,10 @@
   const mapDescEl = document.getElementById("map-desc");
   const mapTagsEl = document.getElementById("map-tags");
   const mapActionBtn = document.getElementById("map-action-btn");
+  const mapScrollStage = document.getElementById("map-scroll-stage");
+  if (mapScrollStage && mapScrollStage.scrollWidth > mapScrollStage.clientWidth) {
+    mapScrollStage.scrollLeft = Math.round((mapScrollStage.scrollWidth - mapScrollStage.clientWidth) / 2);
+  }
 
   const MERKEZ_POS = { x: 392, y: 166 };
   let activeMapKey = "merkez";
@@ -2153,7 +2157,7 @@
     },
     mudurnu: {
       img: "https://commons.wikimedia.org/wiki/Special:FilePath/Mudurnu_in_2019_2834.jpg?width=960",
-      fallback: "assets/images/goynuk-mudurnu.jpg",
+      fallback: "assets/images/mudurnu-konaklar.jpg",
       tag: "CITTASLOW • SAKİN ŞEHİR",
       name: "Mudurnu",
       subtitle: "Ahilik geleneği, korunmuş Osmanlı konakları ve Sülüklü Göl ile yaşayan tarih kasabası.",
@@ -3231,6 +3235,7 @@
     applyPairMap(".map-legend span", d.mapLegendsHtml, true);
     setTextCached(document.querySelector("#bolu-harita .map-compass text"), d.mapCompassLetter);
     setTextCached(document.querySelector('#bolu-harita .map-pin[data-pin="merkez"] .pin-label'), d.mapMerkezPinLabel);
+    setTextCached(document.querySelector(".map-pan-hint"), d.mapPanHint);
 
     // Before/After Compare & 4 Seasons
     setTextCached(document.querySelector("#mevsim-karsilastir .mini-label"), d.compareKicker);
@@ -3308,7 +3313,6 @@
 
     // Footer & Static Modal Headings
     setTextCached(document.querySelector(".footer-brand p"), d.footerDesc);
-    setTextCached(document.querySelector(".footer-coords"), d.footerCoords);
     setTextCached(document.querySelector(".footer-links h4"), d.footerLinksTitle);
     applyPairMap(".footer-links a", d.footerLinks);
     setTextCached(document.querySelector(".footer-quote h4"), d.footerQuoteTitle);

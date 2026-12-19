@@ -916,6 +916,7 @@ window.BOLU_EN = {
     ],
     mapCompassLetter: "N",
     mapMerkezPinLabel: "Center",
+    mapPanHint: "↔ Swipe to explore map",
 
     compareKicker: "4 SEASONS LIVE COMPARISON",
     compareTitle: "4 Seasons of Bolu From the Same Angle",
@@ -1029,12 +1030,12 @@ window.BOLU_EN = {
       "Birdwatching & Canyon Trails"
     ],
     outdoorDescs: [
-      "Day hikes and staged alpine trails across pine-and-fir highlands in crisp mountain air.",
-      "Back-to-nature tent and caravan stays along forested shorelines accompanied by reflections and waterfalls.",
-      "Wide, flat pine-scented 7 km loop hugging Lake Abant for scenic morning rides and jogs.",
-      "Alpine skiing and snowboarding across Köroğlu slopes paired with forest cross-country ski tracks on Arkut Mountain.",
-      "Year-round recovery fueled by high-flow warm mineral springs and İzzet Baysal Rehabilitation Hospital.",
-      "Wooden bird observation towers overlooking Lake Yeniçağa's wetlands plus rocky valleys in Seben and Kıbrıscık."
+      "Hike along marked forest trails through pine-and-fir highlands to discover scenic plateaus and waterfall edges. Refreshing mountain air and photo stops make these routes welcoming for hikers of every level.",
+      "Pitch a tent in designated forest campsites or stay by the lakeside in a caravan surrounded by reflections and waterfalls. Stargaze at night and capture misty lakes at sunrise.",
+      "Rent a bike to ride the wide, flat ~7 km loop around Lake Abant, or enjoy a brisk morning jog or walk. Stop along wooden piers and lily-lined shores to unwind.",
+      "Hit ski, snowboard, and sledding runs for all skill levels across the Köroğlu Mountains. At Gerede Arkut Mountain, enjoy cross-country ski trails winding through pine forests.",
+      "Unwind in natural mineral-rich warm thermal pools and benefit from physical therapy and rehabilitation facilities. A year-round favorite for relaxing sore muscles after hiking or skiing.",
+      "Watch migratory birds and shoot wildlife photography from wooden observation towers at Lake Yeniçağa. In Seben Solaklar and Kıbrıscık valleys, explore rock-cut houses and walk canyon trails."
     ],
     outdoorFacts: [
       "1,450 m Avg. Alt.", "Marked Highland Trails",
@@ -1111,7 +1112,6 @@ window.BOLU_EN = {
     sectorMetersHeading: "Sector Performance Profile",
 
     footerDesc: "With forests spanning every shade of green and a culture uniting science, industry, and nature, Bolu leaves a lasting mark on every heart.",
-    footerCoords: "40°44'08\"N • 31°36'27\"E • Western Black Sea",
     footerLinksTitle: "Quick Explore",
     footerLinks: ["Bolu History", "Places to Visit", "Festivals & Calendar", "9 Districts & Cuisine", "BAİBÜ & Education", "Industry & Economy"],
     footerQuoteTitle: "From Köroğlu to İzzet Baysal",
