@@ -208,20 +208,19 @@
     function resizeCanvas() {
       const rawW = heroEl ? heroEl.clientWidth : window.innerWidth;
       const rawH = heroEl ? heroEl.clientHeight : window.innerHeight;
-      width = canvas.width = Math.min(rawW, 1280);
+      width = canvas.width = Math.min(rawW, 640);
       height = canvas.height = Math.round(rawH * (width / Math.max(1, rawW)));
-      if (heroEl) heroRect = heroEl.getBoundingClientRect();
     }
 
     function createParticles() {
-      const count = Math.min(24, Math.max(14, Math.floor(width / 54)));
+      const count = Math.min(12, Math.max(8, Math.floor(width / 56)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        size: 10 + Math.random() * 14,
+        size: 10 + Math.random() * 12,
         vx: (Math.random() - 0.5) * 0.45,
-        vy: -0.25 - Math.random() * 0.45,
-        alpha: 0.28 + Math.random() * 0.5,
+        vy: -0.25 - Math.random() * 0.42,
+        alpha: 0.28 + Math.random() * 0.48,
         phase: Math.random() * Math.PI * 2,
         sprite: Math.random() > 0.2 ? emeraldSprite : amberSprite
       }));
@@ -232,7 +231,7 @@
         rafId = null;
         return;
       }
-      if (time - lastFrame < 33) {
+      if (isScrollingNow || time - lastFrame < 42) {
         rafId = requestAnimationFrame(drawParticles);
         return;
       }
@@ -241,18 +240,8 @@
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.x += p.vx + Math.sin(time * 0.0008 + p.phase) * 0.28;
+        p.x += p.vx + Math.sin(time * 0.0008 + p.phase) * 0.24;
         p.y += p.vy;
-
-        const dx = p.x - pointer.x;
-        const dy = p.y - pointer.y;
-        const distSq = dx * dx + dy * dy;
-        if (distSq > 0 && distSq < 12100) {
-          const dist = Math.sqrt(distSq);
-          const force = (110 - dist) / 110;
-          p.x += (dx / dist) * force * 1.1;
-          p.y += (dy / dist) * force * 1.1;
-        }
 
         if (p.y < -20) {
           p.y = height + 20;
@@ -261,7 +250,7 @@
         if (p.x < -20) p.x = width + 20;
         if (p.x > width + 20) p.x = -20;
 
-        ctx.globalAlpha = p.alpha * (0.65 + 0.35 * Math.sin(time * 0.002 + p.phase));
+        ctx.globalAlpha = p.alpha * (0.68 + 0.32 * Math.sin(time * 0.002 + p.phase));
         const half = p.size * 0.5;
         ctx.drawImage(p.sprite, p.x - half, p.y - half, p.size, p.size);
       }
@@ -291,20 +280,6 @@
     });
 
     if (heroEl) {
-      heroEl.addEventListener("mouseenter", () => {
-        heroRect = heroEl.getBoundingClientRect();
-      });
-      heroEl.addEventListener("mousemove", (e) => {
-        const scaleX = width / Math.max(1, heroRect.width);
-        const scaleY = height / Math.max(1, heroRect.height);
-        pointer.x = (e.clientX - heroRect.left) * scaleX;
-        pointer.y = (e.clientY - heroRect.top) * scaleY;
-      });
-      heroEl.addEventListener("mouseleave", () => {
-        pointer.x = -9999;
-        pointer.y = -9999;
-      });
-
       const heroObserver = new IntersectionObserver(
         (entries) => {
           heroVisible = entries[0].isIntersecting;
@@ -396,6 +371,8 @@
   let lastScrollY = window.scrollY;
   let scrollVelocity = 0;
   let scrollTicking = false;
+  let isScrollingNow = false;
+  let scrollIdleTimer = null;
   let econInView = false;
   let timelineInView = false;
   let lastScrolledState = null;
@@ -464,27 +441,6 @@
       backToTopBtn.classList.toggle("is-visible-btn", showBackToTop);
     }
 
-    if (!prefersReducedMotion && !isTouchPointer) {
-      if (heroBgWrap && scrollY <= cachedHeroHeight + 120) {
-        const py = Math.min(90, scrollY * 0.16).toFixed(1);
-        if (py !== lastHeroPy) {
-          lastHeroPy = py;
-          heroBgWrap.style.transform = `translate3d(0, ${py}px, 0)`;
-        }
-      }
-
-      if (economyBannerImg && econInView) {
-        const rel = (scrollY + cachedWinHeight * 0.5 - (cachedEconTop + cachedEconHeight * 0.5)) / cachedWinHeight;
-        if (Math.abs(rel) < 1.2) {
-          const ePy = Math.max(-28, Math.min(28, rel * 24)).toFixed(1);
-          if (ePy !== lastEconPy) {
-            lastEconPy = ePy;
-            economyBannerImg.style.transform = `translate3d(0, ${ePy}px, 0) scale(1.04)`;
-          }
-        }
-      }
-    }
-
     if (timelineLine && timelineInView && window.innerWidth > 768) {
       const progress = Math.min(1, Math.max(0, (scrollY + cachedViewMid - cachedTimelineTop) / cachedTimelineHeight)).toFixed(4);
       if (progress !== lastTimelineProgress) {
@@ -495,6 +451,11 @@
   }
 
   function onScroll() {
+    isScrollingNow = true;
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(() => {
+      isScrollingNow = false;
+    }, 160);
     if (!scrollTicking) {
       scrollTicking = true;
       requestAnimationFrame(updateScrollUI);
@@ -684,136 +645,8 @@
   counters.forEach((c) => counterObserver.observe(c));
 
   /* ------------------------------------------------------------------------
-     5. 3D PERSPECTIVE TILT & POINTER SPOTLIGHT ON PLACE CARDS (rAF + cached rect)
+     5. CARD HOVER EFFECTS HANDLED IN PURE GPU CSS (ZERO MOUSEMOVE REPAINTS)
      ------------------------------------------------------------------------ */
-  if (!isTouchPointer && !prefersReducedMotion) {
-    document.querySelectorAll(".tilt-card").forEach((card) => {
-      let rect = null;
-      let tiltRaf = null;
-      let latestEvent = null;
-
-      card.addEventListener("mouseenter", () => {
-        rect = card.getBoundingClientRect();
-      });
-
-      card.addEventListener("mousemove", (e) => {
-        latestEvent = e;
-        if (tiltRaf) return;
-        tiltRaf = requestAnimationFrame(() => {
-          tiltRaf = null;
-          if (!rect || !latestEvent) return;
-          const x = latestEvent.clientX - rect.left;
-          const y = latestEvent.clientY - rect.top;
-          const px = (x / rect.width - 0.5) * 2;
-          const py = (y / rect.height - 0.5) * 2;
-
-          card.style.setProperty("--mx", `${x}px`);
-          card.style.setProperty("--my", `${y}px`);
-          card.style.transform = `perspective(900px) rotateX(${(-py * 4).toFixed(2)}deg) rotateY(${(px * 4).toFixed(2)}deg) translate3d(0, -4px, 0)`;
-        });
-      });
-
-      card.addEventListener("mouseleave", () => {
-        rect = null;
-        latestEvent = null;
-        card.style.transform = "";
-      });
-    });
-
-    // Subtle 3D tilt + spotlight on district gallery photo cards
-    document.querySelectorAll(".district-photo-card").forEach((card) => {
-      let rect = null;
-      let dRaf = null;
-      let lastEv = null;
-
-      card.addEventListener("mouseenter", () => {
-        rect = card.getBoundingClientRect();
-      });
-
-      card.addEventListener("mousemove", (e) => {
-        lastEv = e;
-        if (dRaf) return;
-        dRaf = requestAnimationFrame(() => {
-          dRaf = null;
-          if (!rect || !lastEv) return;
-          const x = lastEv.clientX - rect.left;
-          const y = lastEv.clientY - rect.top;
-          const px = (x / rect.width - 0.5) * 2;
-          const py = (y / rect.height - 0.5) * 2;
-
-          card.style.setProperty("--mx", `${x}px`);
-          card.style.setProperty("--my", `${y}px`);
-          card.style.transform = `perspective(900px) rotateX(${(-py * 3).toFixed(2)}deg) rotateY(${(px * 3).toFixed(2)}deg) translate3d(0, -4px, 0)`;
-        });
-      });
-
-      card.addEventListener("mouseleave", () => {
-        rect = null;
-        lastEv = null;
-        card.style.transform = "";
-      });
-    });
-
-    // Tactile magnetic spring pull on CTA buttons
-    document.querySelectorAll(".magnetic-btn").forEach((btn) => {
-      let bRect = null;
-      let bRaf = null;
-      let bEv = null;
-
-      btn.addEventListener("mouseenter", () => {
-        bRect = btn.getBoundingClientRect();
-      });
-
-      btn.addEventListener("mousemove", (e) => {
-        bEv = e;
-        if (bRaf) return;
-        bRaf = requestAnimationFrame(() => {
-          bRaf = null;
-          if (!bRect || !bEv) return;
-          const nx = (bEv.clientX - bRect.left) / bRect.width - 0.5;
-          const ny = (bEv.clientY - bRect.top) / bRect.height - 0.5;
-          btn.style.transform = `translate3d(${(nx * 14).toFixed(1)}px, ${(ny * 10 - 2).toFixed(1)}px, 0)`;
-        });
-      });
-
-      btn.addEventListener("mouseleave", () => {
-        bRect = null;
-        bEv = null;
-        btn.style.transform = "";
-      });
-    });
-
-    // Subtle pointer-follow emerald spotlight across site cards
-    document
-      .querySelectorAll(
-        ".metric-card, .timeline-card, .outdoor-card, .edu-gallery-card, .spotlight-card, .sector-detail-panel, .festival-card"
-      )
-      .forEach((card) => {
-        let sRect = null;
-        let sRaf = null;
-        let sEv = null;
-
-        card.addEventListener("mouseenter", () => {
-          sRect = card.getBoundingClientRect();
-        });
-
-        card.addEventListener("mousemove", (e) => {
-          sEv = e;
-          if (sRaf) return;
-          sRaf = requestAnimationFrame(() => {
-            sRaf = null;
-            if (!sRect || !sEv) return;
-            card.style.setProperty("--mx", `${sEv.clientX - sRect.left}px`);
-            card.style.setProperty("--my", `${sEv.clientY - sRect.top}px`);
-          });
-        });
-
-        card.addEventListener("mouseleave", () => {
-          sRect = null;
-          sEv = null;
-        });
-      });
-  }
 
   /* ------------------------------------------------------------------------
      6. PLACE CATEGORY FILTER WITH SLIDING EMERALD PILL
