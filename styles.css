@@ -2990,6 +2990,7 @@ body.hero-ready .float-4 {
   box-shadow: 0 24px 56px rgba(6, 24, 16, 0.16);
   color: var(--text-light);
   margin-bottom: 1.5rem;
+  overflow-x: clip;
 }
 
 .map-header {
@@ -3057,15 +3058,8 @@ body.hero-ready .float-4 {
   padding: 0.85rem;
   background: rgba(6, 24, 16, 0.65);
   border: 1px solid rgba(110, 231, 183, 0.14);
-}
-
-.map-scroll-stage {
-  width: 100%;
-  border-radius: 14px;
-}
-
-.map-pan-hint {
-  display: none;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .bolu-svg-map {
@@ -3238,6 +3232,8 @@ body.hero-ready .float-4 {
   justify-content: space-between;
   padding: 1.65rem;
   border-radius: 20px;
+  min-width: 0;
+  max-width: 100%;
   background: rgba(6, 24, 16, 0.72);
   border: 1px solid rgba(110, 231, 183, 0.22);
 }
@@ -4650,27 +4646,6 @@ body.hero-ready .float-4 {
     padding: 8.2rem 0 3.75rem;
     min-height: auto;
   }
-
-  .map-scroll-stage {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-  }
-
-  .bolu-svg-map {
-    min-width: 600px;
-    width: 100%;
-    height: auto;
-  }
-
-  .map-pan-hint {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    color: var(--emerald-300);
-    font-weight: 600;
-    margin-left: auto;
-  }
 }
 
 @media (max-width: 600px) {
@@ -5114,36 +5089,36 @@ body.hero-ready .float-4 {
   }
 
   .dish-strip-shell {
-    padding: 0.58rem 0.5rem;
-    gap: 0.45rem;
-    border-radius: 20px;
+    padding: 0.42rem 0.42rem;
+    gap: 0.35rem;
+    border-radius: 17px;
   }
 
   .strip-arrow {
-    width: 34px;
-    height: 34px;
-    font-size: 1.15rem;
+    width: 30px;
+    height: 30px;
+    font-size: 1.05rem;
   }
 
   .dish-strip-viewport {
-    padding: 0.26rem 0.12rem;
+    padding: 0.18rem 0.1rem;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
     mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
   }
 
   .dish-strip-track {
-    gap: 0.6rem;
+    gap: 0.48rem;
   }
 
   .dish-chip {
-    padding: 0.44rem 0.92rem 0.44rem 0.44rem;
-    gap: 0.55rem;
-    font-size: 0.88rem;
+    padding: 0.3rem 0.72rem 0.3rem 0.3rem;
+    gap: 0.44rem;
+    font-size: 0.79rem;
   }
 
   .dish-chip-thumb {
-    width: 38px;
-    height: 38px;
+    width: 29px;
+    height: 29px;
   }
 
   .outdoor-card {
@@ -5311,17 +5286,22 @@ body.hero-ready .float-4 {
   }
 
   .bolu-map-box {
-    padding: 0.9rem 0.5rem;
+    padding: 0.85rem 0.35rem;
+  }
+
+  .map-header {
+    padding: 0 0.35rem;
   }
 
   .map-canvas-wrap {
-    padding: 0.45rem 0.3rem;
+    padding: 0.38rem 0.15rem 0.5rem;
     border-radius: 16px;
   }
 
   .bolu-svg-map {
-    min-width: 580px;
-    width: 580px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     height: auto;
   }
 
@@ -5336,7 +5316,7 @@ body.hero-ready .float-4 {
   .map-legend {
     font-size: 0.72rem;
     gap: 0.65rem;
-    padding: 0 0.25rem;
+    padding: 0 0.35rem;
   }
 }
 

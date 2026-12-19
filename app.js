@@ -1938,10 +1938,6 @@
   const mapDescEl = document.getElementById("map-desc");
   const mapTagsEl = document.getElementById("map-tags");
   const mapActionBtn = document.getElementById("map-action-btn");
-  const mapScrollStage = document.getElementById("map-scroll-stage");
-  if (mapScrollStage && mapScrollStage.scrollWidth > mapScrollStage.clientWidth) {
-    mapScrollStage.scrollLeft = Math.round((mapScrollStage.scrollWidth - mapScrollStage.clientWidth) / 2);
-  }
 
   const MERKEZ_POS = { x: 392, y: 166 };
   let activeMapKey = "merkez";
@@ -3235,7 +3231,6 @@
     applyPairMap(".map-legend span", d.mapLegendsHtml, true);
     setTextCached(document.querySelector("#bolu-harita .map-compass text"), d.mapCompassLetter);
     setTextCached(document.querySelector('#bolu-harita .map-pin[data-pin="merkez"] .pin-label'), d.mapMerkezPinLabel);
-    setTextCached(document.querySelector(".map-pan-hint"), d.mapPanHint);
 
     // Before/After Compare & 4 Seasons
     setTextCached(document.querySelector("#mevsim-karsilastir .mini-label"), d.compareKicker);

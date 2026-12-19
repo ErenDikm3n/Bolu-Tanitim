@@ -745,27 +745,26 @@
 
           <div class="map-layout">
             <div class="map-canvas-wrap">
-              <div class="map-scroll-stage" id="map-scroll-stage">
-                <svg
-                  class="bolu-svg-map"
-                  viewBox="48 22 686 350"
-                  role="img"
-                  aria-label="Bolu ili etkileşimli ilçe ve doğa rotaları haritası"
-                >
-                  <defs>
-                    <linearGradient id="boluLandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#144530" />
-                      <stop offset="55%" stop-color="#0d3122" />
-                      <stop offset="100%" stop-color="#082016" />
-                    </linearGradient>
-                    <radialGradient id="mapSpotGlow" cx="52%" cy="46%" r="55%">
-                      <stop offset="0%" stop-color="rgba(52, 211, 153, 0.22)" />
-                      <stop offset="100%" stop-color="rgba(52, 211, 153, 0)" />
-                    </radialGradient>
-                  </defs>
+              <svg
+                class="bolu-svg-map"
+                viewBox="56 26 672 346"
+                role="img"
+                aria-label="Bolu ili etkileşimli ilçe ve doğa rotaları haritası"
+              >
+                <defs>
+                  <linearGradient id="boluLandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#144530" />
+                    <stop offset="55%" stop-color="#0d3122" />
+                    <stop offset="100%" stop-color="#082016" />
+                  </linearGradient>
+                  <radialGradient id="mapSpotGlow" cx="52%" cy="46%" r="55%">
+                    <stop offset="0%" stop-color="rgba(52, 211, 153, 0.22)" />
+                    <stop offset="100%" stop-color="rgba(52, 211, 153, 0)" />
+                  </radialGradient>
+                </defs>
 
-                  <!-- Soft ambient backdrop glow -->
-                  <rect x="48" y="22" width="686" height="350" rx="18" fill="url(#mapSpotGlow)" />
+                <!-- Soft ambient backdrop glow -->
+                <rect x="56" y="26" width="672" height="346" rx="18" fill="url(#mapSpotGlow)" />
 
                 <!-- Stylized clean silhouette of Bolu province -->
                 <path
@@ -1010,13 +1009,11 @@
                   <circle class="pin-dot" cx="650" cy="152" r="5.5" />
                   <text class="pin-label" x="650" y="134" text-anchor="middle">Gerede</text>
                 </g>
-                </svg>
-              </div>
+              </svg>
 
               <div class="map-legend">
                 <span><i class="legend-dot ilce"></i> İlçe Merkezi</span>
                 <span><i class="legend-dot nokta"></i> Doğa &amp; Kampüs</span>
-                <span class="map-pan-hint">↔ Haritayı kaydırabilirsiniz</span>
               </div>
             </div>
 

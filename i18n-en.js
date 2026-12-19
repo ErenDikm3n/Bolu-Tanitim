@@ -916,7 +916,6 @@ window.BOLU_EN = {
     ],
     mapCompassLetter: "N",
     mapMerkezPinLabel: "Center",
-    mapPanHint: "↔ Swipe to explore map",
 
     compareKicker: "4 SEASONS LIVE COMPARISON",
     compareTitle: "4 Seasons of Bolu From the Same Angle",
