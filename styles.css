@@ -2593,7 +2593,7 @@ body.hero-ready .float-4 {
 
 .edu-spotlights {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.15rem;
 }
 
@@ -4946,7 +4946,6 @@ body.hero-ready .float-4 {
   .hero-stat-pills,
   .metrics-grid,
   .places-grid,
-  .festivals-grid,
   .districts-photo-grid,
   .outdoor-grid,
   .edu-quick-stats,
@@ -4965,7 +4964,6 @@ body.hero-ready .float-4 {
   .hero-stat-pills > *,
   .metrics-grid > *,
   .places-grid > *,
-  .festivals-grid > *,
   .districts-photo-grid > *,
   .outdoor-grid > *,
   .edu-quick-stats > *,
@@ -4977,9 +4975,7 @@ body.hero-ready .float-4 {
     min-width: 0;
   }
 
-  .edu-spotlights > :last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
+  /* 4 balanced spotlight cards — no odd orphan needed */
 
   .section-header {
     margin-bottom: 1rem;
@@ -5099,55 +5095,61 @@ body.hero-ready .float-4 {
   }
 
   .timeline-card {
-    padding: 0.8rem;
-    border-radius: 15px;
+    padding: 1.08rem 1.12rem;
+    border-radius: 16px;
+    position: relative;
+    z-index: 2;
   }
 
   .timeline-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 1.2rem;
   }
 
-  .timeline-row.row-odd {
-    grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.62fr);
-    gap: 0.55rem;
-    align-items: stretch;
-  }
-
+  .timeline-row.row-odd,
   .timeline-row.row-even {
-    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
-    gap: 0.55rem;
+    grid-template-columns: 1fr;
+    gap: 0.72rem;
     align-items: stretch;
+  }
+
+  .timeline-row .timeline-showcase {
+    order: 1;
+  }
+
+  .timeline-row .timeline-item {
+    order: 2;
   }
 
   .timeline-showcase-stage {
-    max-width: none;
-    height: 100%;
+    max-width: 252px;
+    margin: 0 auto;
+    height: auto;
     transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, opacity 1.45s ease-out 0.12s;
   }
 
   .timeline-showcase.from-right .timeline-showcase-stage {
-    transform: perspective(760px) translate3d(70px, 14px, 0) rotateY(-22deg) rotateX(5deg) scale(0.84);
+    transform: perspective(760px) translate3d(58px, 14px, 0) rotateY(-18deg) rotateX(4deg) scale(0.86);
   }
 
   .timeline-showcase.from-left .timeline-showcase-stage {
-    transform: perspective(760px) translate3d(-70px, 14px, 0) rotateY(22deg) rotateX(5deg) scale(0.84);
+    transform: perspective(760px) translate3d(-58px, 14px, 0) rotateY(18deg) rotateX(4deg) scale(0.86);
   }
 
   .timeline-showcase.from-right.is-entered .timeline-showcase-stage {
-    transform: perspective(760px) translate3d(0, 0, 0) rotateY(-5deg) rotateX(1deg) scale(1);
+    transform: perspective(760px) translate3d(0, 0, 0) rotateY(-4deg) rotateX(1deg) scale(1);
   }
 
   .timeline-showcase.from-left.is-entered .timeline-showcase-stage {
-    transform: perspective(760px) translate3d(0, 0, 0) rotateY(5deg) rotateX(1deg) scale(1);
+    transform: perspective(760px) translate3d(0, 0, 0) rotateY(4deg) rotateX(1deg) scale(1);
   }
 
   .timeline-showcase-frame {
-    height: 100%;
-    min-height: 158px;
-    aspect-ratio: auto;
-    border-radius: 56px 56px 16px 16px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3.2;
+    border-radius: 22px;
   }
 
   .timeline-showcase-stage::after,
@@ -5156,36 +5158,39 @@ body.hero-ready .float-4 {
   }
 
   .timeline-showcase-caption {
-    bottom: 0.38rem;
-    padding: 0.18rem 0.42rem;
-    font-size: 0.55rem;
-    max-width: calc(100% - 0.5rem);
+    bottom: 0.48rem;
+    padding: 0.22rem 0.62rem;
+    font-size: 0.66rem;
+    max-width: calc(100% - 1rem);
     overflow: hidden;
     text-overflow: ellipsis;
     transform: translateX(-50%);
   }
 
   .timeline-dot {
-    width: 24px;
-    height: 24px;
-    font-size: 0.62rem;
-    top: 0.6rem;
-    right: 0.6rem !important;
+    width: 28px;
+    height: 28px;
+    font-size: 0.68rem;
+    top: 0.85rem;
+    right: 0.85rem !important;
   }
 
   .era-badge {
-    font-size: 0.62rem;
-    padding: 0.16rem 0.45rem;
-    margin-right: 1.75rem;
+    font-size: 0.7rem;
+    padding: 0.22rem 0.6rem;
+    margin-right: 2.2rem;
+    margin-bottom: 0.5rem;
   }
 
   .timeline-card h3 {
-    font-size: 0.9rem;
+    font-size: 1.08rem;
+    line-height: 1.28;
+    margin-bottom: 0.45rem;
   }
 
   .timeline-card p {
-    font-size: 0.74rem;
-    line-height: 1.42;
+    font-size: 0.91rem;
+    line-height: 1.62;
   }
 
   .place-card {
@@ -5236,22 +5241,32 @@ body.hero-ready .float-4 {
     padding: 0.22rem 0.52rem;
   }
 
+  .festivals-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
   .festival-card {
-    padding: 0.72rem;
-    border-radius: 14px;
+    padding: 1.05rem 1.1rem;
+    border-radius: 16px;
   }
 
   .festival-card h3 {
-    font-size: 0.88rem;
+    font-size: 1.06rem;
+    line-height: 1.28;
+    margin-bottom: 0.42rem;
   }
 
   .festival-card > p {
-    font-size: 0.73rem;
-    line-height: 1.38;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    display: block;
+    -webkit-line-clamp: unset;
+    -webkit-box-orient: initial;
+    overflow: visible;
+    flex: 0 0 auto;
+    font-size: 0.89rem;
+    line-height: 1.56;
+    color: #214032;
+    margin-bottom: 0.85rem;
   }
 
   .district-photo-card {
@@ -5525,14 +5540,14 @@ body.hero-ready .float-4 {
 }
 
 @media (max-width: 360px) {
-  .timeline-row.row-odd {
-    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
-    gap: 0.42rem;
+  .timeline-row.row-odd,
+  .timeline-row.row-even {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
   }
 
-  .timeline-row.row-even {
-    grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
-    gap: 0.42rem;
+  .timeline-showcase-stage {
+    max-width: 224px;
   }
 }
 
@@ -5552,5 +5567,446 @@ body.hero-ready .float-4 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================================
+   NATURAL FOREST-GREEN & CRISP WHITE EDITORIAL LAYER
+   - Alternating green/white section rhythm with faint pine-tree silhouettes
+   - Calm, handcrafted typography (reduced neon/AI SaaS effects)
+   - High-contrast white cards on pine-green sections for effortless reading
+   - Zero extra DOM nodes, zero filters/blur, steady 60 FPS
+   ========================================================================== */
+:root {
+  --glow-emerald: 0 10px 24px rgba(17, 59, 41, 0.14);
+  --pine-bg-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='160' viewBox='0 0 180 160'%3E%3Cg fill='%23145338' fill-opacity='0.06'%3E%3Cpath d='M36 22l-10 18h6l-8 16h9v8h6v-8h9l-8-16h6z'/%3E%3Cpath d='M132 14l-7 13h4l-6 12h6v6h5v-6h6l-6-12h4z'/%3E%3Cpath d='M88 86l-9 16h5l-7 14h8v7h5v-7h8l-7-14h5z'/%3E%3Cpath d='M154 98l-11 19h6l-9 17h10v8h7v-8h10l-9-17h6z'/%3E%3Cpath d='M22 108l-7 12h4l-6 11h6v6h5v-6h6l-6-11h4z'/%3E%3C/g%3E%3C/svg%3E");
+  --pine-bg-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='160' viewBox='0 0 180 160'%3E%3Cg fill='%23ffffff' fill-opacity='0.055'%3E%3Cpath d='M36 22l-10 18h6l-8 16h9v8h6v-8h9l-8-16h6z'/%3E%3Cpath d='M132 14l-7 13h4l-6 12h6v6h5v-6h6l-6-12h4z'/%3E%3Cpath d='M88 86l-9 16h5l-7 14h8v7h5v-7h8l-7-14h5z'/%3E%3Cpath d='M154 98l-11 19h6l-9 17h10v8h7v-8h10l-9-17h6z'/%3E%3Cpath d='M22 108l-7 12h4l-6 11h6v6h5v-6h6l-6-11h4z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Calm Editorial Hero Details (no pulsing radar dot, no glossy sheen, no bobbing pills) */
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8fd3b3;
+  flex-shrink: 0;
+}
+
+.hero-badge {
+  background: rgba(11, 41, 28, 0.78);
+  border-color: rgba(212, 240, 226, 0.34);
+  color: #e6f5ed;
+  font-weight: 600;
+}
+
+.emerald-serif {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: #9ee0be;
+}
+
+.btn-primary {
+  background: #1b6b47;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(7, 29, 20, 0.28);
+}
+
+.btn-primary::before {
+  display: none;
+}
+
+.btn-primary:hover {
+  background: #145437;
+  box-shadow: 0 10px 22px rgba(7, 29, 20, 0.34);
+}
+
+body.hero-ready .stat-pill {
+  animation: none;
+}
+
+.stat-pill .pill-icon:empty {
+  display: none;
+}
+
+/* Refined editorial section kickers */
+.section-tag {
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: #c5ead7;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 0.32rem 0.82rem;
+}
+
+.section-tag.dark-tag {
+  color: #16593b;
+  background: rgba(22, 89, 59, 0.08);
+  border: 1px solid rgba(22, 89, 59, 0.2);
+}
+
+/* Clean numeric index badge for #egitim spotlights */
+.spot-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: #d6f1e2;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+/* 2. METRICS SECTION — Crisp White & Soft Mint with Faint Pine Trees */
+.metrics-section {
+  background-color: #f6faf7;
+  background-image: var(--pine-bg-light), linear-gradient(180deg, #f6faf7 0%, #ffffff 52%, #eef6f0 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 180px 160px, 100% 100%;
+  color: var(--text-dark);
+  padding: 3rem 0 3.25rem;
+}
+
+.metric-card {
+  background: #ffffff;
+  border: 1px solid rgba(21, 84, 56, 0.15);
+  box-shadow: 0 10px 24px rgba(13, 46, 32, 0.06);
+}
+
+.metric-card::after {
+  display: none;
+}
+
+.metric-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(21, 84, 56, 0.36);
+  box-shadow: 0 14px 28px rgba(13, 46, 32, 0.1);
+}
+
+.metric-kicker {
+  color: #1f6b48;
+  letter-spacing: 0.13em;
+}
+
+.metric-value {
+  color: #0e3b27;
+}
+
+.metric-card h3 {
+  color: #143f2b;
+}
+
+.metric-card p {
+  color: #365647;
+}
+
+/* Kinetic ribbon bridges white metrics -> pine-green history cleanly */
+.bolu-kinetic-ribbon {
+  background: #103826;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bolu-kinetic-ribbon::before {
+  background: linear-gradient(90deg, #103826, transparent);
+}
+
+.bolu-kinetic-ribbon::after {
+  background: linear-gradient(270deg, #103826, transparent);
+}
+
+.kinetic-sep {
+  color: rgba(196, 232, 213, 0.55);
+}
+
+/* 3. HISTORY SECTION — Pine Green with White Pine Trees & Crisp White Cards */
+.history-section {
+  background-color: #113b29;
+  background-image: var(--pine-bg-dark),
+    linear-gradient(180deg, #103826 0%, #144530 52%, #113b29 calc(100% - 120px), #2d624a calc(100% - 76px), #80ae97 calc(100% - 36px), #f6faf7 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 180px 160px, 100% 100%;
+  padding: 3.2rem 0 4.8rem;
+}
+
+.history-section .section-header h2 {
+  color: #ffffff;
+}
+
+.history-section .section-header h2 em {
+  color: #a9e4c5;
+}
+
+.history-section .section-header p {
+  color: #d6ece0;
+}
+
+.timeline-track {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.timeline-progress {
+  background: linear-gradient(180deg, #a8e2c3, #d8f3e5);
+}
+
+.timeline-card {
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 26px rgba(5, 24, 15, 0.22);
+}
+
+.timeline-card:hover {
+  border-color: #96d8b6;
+  box-shadow: 0 16px 32px rgba(5, 24, 15, 0.28);
+}
+
+.timeline-dot {
+  background: #eef6f1;
+  border-color: #1f6b48;
+  color: #145338;
+}
+
+.era-badge {
+  color: #145338;
+  background: #e5f3eb;
+  border: 1px solid rgba(20, 83, 56, 0.16);
+}
+
+.timeline-card h3 {
+  color: #0d2b1d;
+}
+
+.timeline-card p {
+  color: #244535;
+}
+
+.timeline-card strong {
+  color: #14593b;
+}
+
+/* 4. PLACES SECTION — Crisp White & Pale Mint with Faint Pine Trees */
+.places-section {
+  background-color: #f6faf7;
+  background-image: var(--pine-bg-light),
+    linear-gradient(180deg, #f6faf7 0%, #ffffff 48%, #f1f7f3 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 180px 160px, 100% 100%;
+  padding: 2.75rem 0 4.5rem;
+}
+
+/* 5. FESTIVALS SECTION — Natural Pine Green Band with White Cards */
+.festivals-section {
+  background-color: #113b29;
+  background-image: var(--pine-bg-dark),
+    linear-gradient(180deg, #f1f7f3 0%, #98bfa9 34px, #32664e 76px, #113b29 124px, #144631 calc(100% - 124px), #32664e calc(100% - 76px), #98bfa9 calc(100% - 34px), #f6faf7 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 180px 160px, 100% 100%;
+  color: #f2faf5;
+  padding: 5.5rem 0 5.5rem;
+}
+
+.festivals-section .section-tag.dark-tag {
+  color: #d0eedf;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.festivals-section .section-header.light h2 {
+  color: #ffffff;
+}
+
+.festivals-section .section-header.light h2 em {
+  color: #a9e4c5;
+}
+
+.festivals-section .section-header.light p {
+  color: #d8ece1;
+}
+
+.festival-filter-btn {
+  color: #1c4a35;
+  background: #ffffff;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.festival-filter-btn.active {
+  background: #0b261b;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.festival-card {
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 24px rgba(5, 22, 14, 0.2);
+}
+
+/* 6. DISCOVER SECTION — Crisp White & Pale Mint with Faint Pine Trees */
+.discover-section {
+  background-color: #f6faf7;
+  background-image: var(--pine-bg-light),
+    linear-gradient(180deg, #f6faf7 0%, #ffffff 36%, #f4f9f6 calc(100% - 140px), #bfd8ca calc(100% - 88px), #4c8067 calc(100% - 42px), #113b29 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 180px 160px, 100% 100%;
+  padding: 2.75rem 0 5.6rem;
+}
+
+/* 7. EDUCATION SECTION — Pine Green with Faint White Pine Trees */
+.education-section {
+  background-color: #113b29;
+  background-image: var(--pine-bg-dark),
+    linear-gradient(180deg, #113b29 0%, #144530 55%, #113b29 calc(100% - 120px), #31644d calc(100% - 76px), #97bea9 calc(100% - 34px), #f6faf7 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 180px 160px, 100% 100%;
+  padding: 2.75rem 0 5.2rem;
+}
+
+.spotlight-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.spotlight-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(185, 232, 208, 0.5);
+}
+
+.spotlight-card strong {
+  color: #bcebd2;
+}
+
+/* 8. ECONOMY SECTION — Crisp White & Soft Mint with Faint Pine Trees */
+.economy-section {
+  background-color: #f6faf7;
+  background-image: var(--pine-bg-light),
+    linear-gradient(180deg, #f6faf7 0%, #ffffff 55%, #edf5f0 calc(100% - 108px), #8bb6a0 calc(100% - 52px), #103524 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 180px 160px, 100% 100%;
+  color: var(--text-dark);
+  padding: 2.75rem 0 5.2rem;
+}
+
+.economy-explorer {
+  background: #ffffff;
+  border: 1px solid rgba(21, 84, 56, 0.16);
+  box-shadow: 0 12px 26px rgba(13, 46, 32, 0.08);
+}
+
+.sector-tab {
+  color: #1f4d38;
+  background: #f4f9f6;
+  border: 1px solid rgba(21, 84, 56, 0.16);
+}
+
+.sector-tab:hover {
+  color: #0f3624;
+  border-color: rgba(21, 84, 56, 0.42);
+  background: #e9f3ed;
+}
+
+.sector-tab.active {
+  background: #144d34;
+  color: #ffffff;
+  border-color: #144d34;
+  box-shadow: 0 8px 18px rgba(20, 77, 52, 0.22);
+}
+
+.sector-detail-panel {
+  background: #f8fbf9;
+  border: 1px solid rgba(21, 84, 56, 0.14);
+}
+
+.sector-kicker {
+  color: #1b6543;
+}
+
+.sector-main h3 {
+  color: #0e2e1f;
+}
+
+.sector-main p {
+  color: #325243;
+}
+
+.sector-bullets li {
+  color: #1f4031;
+}
+
+.sector-bullets li::before {
+  color: #1b6b47;
+}
+
+.sector-meters {
+  background: #ffffff;
+  border: 1px solid rgba(21, 84, 56, 0.14);
+}
+
+.sector-meters h4 {
+  color: #144d34;
+}
+
+.meter-head {
+  color: #214534;
+}
+
+.meter-head strong {
+  color: #145338;
+}
+
+.meter-bar {
+  background: #e4efe8;
+}
+
+.meter-fill {
+  background: linear-gradient(90deg, #1b6b47, #3a8f67);
+}
+
+/* 9. FOOTER — Deep Pine Green with Faint White Pine Trees */
+.site-footer {
+  background-color: #103524;
+  background-image: var(--pine-bg-dark), linear-gradient(180deg, #103524 0%, #0b261a 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 180px 160px, 100% 100%;
+}
+
+/* Ensure mobile compact padding still lets smooth green/white bands breathe nicely */
+@media (max-width: 600px) {
+  .metrics-section {
+    padding: 2rem 0 2.2rem;
+  }
+
+  .history-section {
+    padding: 2.4rem 0 3.8rem;
+  }
+
+  .places-section {
+    padding: 2rem 0 3.2rem;
+  }
+
+  .festivals-section {
+    padding: 4.5rem 0 4.5rem;
+  }
+
+  .discover-section {
+    padding: 2rem 0 4.4rem;
+  }
+
+  .education-section {
+    padding: 2rem 0 4rem;
+  }
+
+  .economy-section {
+    padding: 2rem 0 4rem;
+  }
+
+  .edu-spotlights {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
   }
 }

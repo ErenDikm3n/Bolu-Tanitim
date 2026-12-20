@@ -56,11 +56,11 @@ window.BOLU_EN = {
       ]
     },
     goynuk: {
-      title: "Göynük (Cittaslow Town)",
-      badge: "Cittaslow",
+      title: "Göynük",
+      badge: "Historic Town",
       coords: "40°24'N • 30°47'E",
       bestTime: "Spring & Autumn",
-      desc: "Honored with the Cittaslow designation for its preserved Ottoman timber mansions and peaceful rhythm of life, Göynük captivates visitors with its hilltop Victory Tower, the Akşemseddin Mausoleum, and geographical-indication Uğut dessert.",
+      desc: "Famed for its preserved Ottoman timber mansions and calm rhythm of life, Göynük features its hilltop Victory Tower, the Akşemseddin Mausoleum, and geographical-indication Uğut dessert.",
       highlights: [
         "Protected Ottoman timber civil architecture",
         "Hilltop Victory Tower overlooking the valley",
@@ -69,11 +69,11 @@ window.BOLU_EN = {
       ]
     },
     mudurnu: {
-      title: "Mudurnu (Cittaslow Town)",
-      badge: "Cittaslow",
+      title: "Mudurnu",
+      badge: "Historic Town",
       coords: "40°28'N • 31°12'E",
       bestTime: "Year-Round",
-      desc: "Set along the historic Silk Road, Cittaslow town Mudurnu preserves living heritage through grand Armutçular and Kazanlar mansions, Yıldırım Bayezid Mosque and Bathhouse, the Blacksmiths' Bazaar, and the centuries-old Friday Tradesmen's Prayer.",
+      desc: "Set along the historic Silk Road, Mudurnu preserves living heritage through Armutçular and Kazanlar mansions, Yıldırım Bayezid Mosque and Bathhouse, the Blacksmiths' Bazaar, and the centuries-old Friday Tradesmen's Prayer.",
       highlights: [
         "Yıldırım Bayezid Mosque & Historic Clock Tower",
         "Blacksmiths' Bazaar & Ahi guild traditions",
@@ -128,7 +128,7 @@ window.BOLU_EN = {
       name: "Bolu Center",
       subtitle: "Green valley capital uniting university life, thermal wellness, and Bolu's iconic nature routes.",
       population: "~222,000",
-      altitude: "726 m",
+      altitude: "",
       distance: "Center",
       identity: "Education & Thermal",
       desc: "The administrative, academic, and commercial heart of the province, Bolu Center pairs lively strolls down İzzet Baysal Street with lakes like Abant, Gölcük, and Yedigöller just minutes away. BAİBÜ Gölköy Campus, University Hospital, and organized industrial zones keep the city vibrant year-round.",
@@ -175,14 +175,14 @@ window.BOLU_EN = {
       culture: "The annual International Mengen Culinary & Tourism Festival, walnut-lamb Mengen Pilaf, höşmerim, and hand-rolled village pastries keep Mengen's fame alive."
     },
     mudurnu: {
-      tag: "CITTASLOW • SLOW CITY",
+      tag: "HISTORIC MANSIONS",
       name: "Mudurnu",
       subtitle: "A living Ottoman heritage town of Ahi guild culture, whitewashed mansions, and Sülüklü Lake.",
       population: "~18,600",
       altitude: "840 m",
       distance: "52 km (Southwest)",
-      identity: "Slow City & Ahi Guild",
-      desc: "Listed on the UNESCO World Heritage Tentative List and part of the Cittaslow network, Mudurnu preserves whitewashed bay-window mansions, Yıldırım Bayezid Mosque and Bathhouse, and untouched Ottoman streetscapes.",
+      identity: "Historic Mansions & Ahi Guild",
+      desc: "Listed on the UNESCO World Heritage Tentative List, historic Mudurnu preserves whitewashed bay-window mansions, Yıldırım Bayezid Mosque and Bathhouse, and untouched Ottoman streetscapes.",
       places: [
         "Historic Armutçular & Keyvanlar Mansions",
         "Yıldırım Bayezid Mosque & Historic Clock Tower",
@@ -192,14 +192,14 @@ window.BOLU_EN = {
       culture: "A Friday Tradesmen's Prayer recited continuously for over 700 years, geographical-indication Palace Halva, and traditional copper and ironworking form Mudurnu's cultural soul."
     },
     goynuk: {
-      tag: "CITTASLOW • SLOW CITY",
+      tag: "OTTOMAN HERITAGE",
       name: "Göynük",
       subtitle: "Historic Ottoman valley town beneath the Victory Tower, home to Akşemseddin's legacy and serene lakes.",
       population: "~14,500",
       altitude: "720 m",
       distance: "98 km (West)",
       identity: "History & Spirituality",
-      desc: "Framed by two wooded valleys and crowned by the 1923 Victory Tower built in honor of the Sakarya Victory, Cittaslow town Göynük brings together Ottoman civil architecture and peaceful forest lakes.",
+      desc: "Framed by two wooded valleys and crowned by the 1923 Victory Tower built in honor of the Sakarya Victory, Göynük brings together Ottoman civil architecture and peaceful forest lakes.",
       places: [
         "Historic Victory Tower (Town Overlook)",
         "Akşemseddin Mausoleum & Gazi Süleyman Mosque",
@@ -321,7 +321,7 @@ window.BOLU_EN = {
     },
     "ugut-tatlisi": {
       name: "Göynük Uğut Dessert",
-      origin: "Göynük (Cittaslow Town)",
+      origin: "Göynük",
       category: "GI Natural Sweet Marmalade",
       serving: "With Walnuts & Clotted Cream",
       desc: "A wholesome caramelized preserve crafted with zero added sugar: only sprouted wheat juice and flour stirred patiently for hours inside copper cauldrons—a treasured communal heritage of Göynük.",
@@ -329,7 +329,7 @@ window.BOLU_EN = {
     },
     "saray-helvasi": {
       name: "Palace Halva (Saray Helvası)",
-      origin: "Mudurnu (Cittaslow Town)",
+      origin: "Mudurnu",
       category: "GI Palace Confection",
       serving: "Delicate Squares with Turkish Tea",
       desc: "Flour toasted patiently in clarified butter and kneaded together with fine spun sugar until silky strands form, pressed into trays so each bite melts effortlessly like cotton.",
@@ -351,7 +351,7 @@ window.BOLU_EN = {
       distance: "Starting Point",
       title: "Bolu Center",
       desc: "Green valley hub where routes to Abant, Gölcük, and Yedigöller converge—home to BAİBÜ Campus, Karacasu Thermal Springs, and İzzet Baysal Street.",
-      tags: ["~222,000 Pop.", "726 m Alt.", "Main Hub"],
+      tags: ["~222,000 Pop.", "Abant & Gölcük Gateway", "Main Hub"],
       actionLabel: "View in District Guide →"
     },
     gerede: {
@@ -403,15 +403,15 @@ window.BOLU_EN = {
       actionLabel: "View in District Guide →"
     },
     mudurnu: {
-      badge: "CITTASLOW • SLOW CITY",
+      badge: "HISTORIC MANSIONS",
       distance: "~52 km to Center",
       title: "Mudurnu",
-      desc: "Historic Slow City famed for Ottoman timber mansions, living Ahi guild culture, and scenic Sülüklü Lake.",
+      desc: "Historic Ottoman town famed for timber mansions, living Ahi guild culture, and Sülüklü Lake.",
       tags: ["Ottoman Mansions", "Sülüklü Lake", "Ahi Heritage"],
       actionLabel: "Open Place Details →"
     },
     goynuk: {
-      badge: "CITTASLOW • SLOW CITY",
+      badge: "OTTOMAN HERITAGE",
       distance: "~98 km to Center",
       title: "Göynük",
       desc: "Timeless valley town crowned by the Victory Tower, Akşemseddin Mausoleum, Çubuk Lake, and Sünnet Lake.",
@@ -748,7 +748,7 @@ window.BOLU_EN = {
     turizm: {
       kicker: "YEAR-ROUND HOSPITALITY & JOBS",
       title: "Nature, Ski, Thermal & Gastronomy Tourism",
-      desc: "Abant, Yedigöller, Gölcük, Kartalkaya, Karacasu thermal resorts, and Cittaslow towns Göynük and Mudurnu welcome millions year-round, fueling jobs in hospitality, guiding, and Mengen culinary arts.",
+      desc: "Abant, Yedigöller, Gölcük, Kartalkaya, Karacasu thermal resorts, and historic Ottoman towns Göynük and Mudurnu welcome millions year-round, fueling jobs in hospitality, guiding, and Mengen culinary arts.",
       bullets: [
         "12-month ecotourism, camping, caravan & winter ski season",
         "Growing wellness & thermal tourism in Karacasu",
@@ -773,7 +773,8 @@ window.BOLU_EN = {
 
   searchSections: [
     { title: "BAİBÜ & University Hospital", sub: "Gölköy Campus • Education", kwEn: "education baibu university hospital library campus medicine" },
-    { title: "Interactive Emerald Map of Bolu", sub: "14 Pins & Route Line", kwEn: "map interactive emerald districts nature pins" },
+    { title: "Mengen Culinary High School (1985)", sub: "Mengen • Turkey's First Culinary High School", kwEn: "mengen culinary high school 1985 gastronomy chef" },
+    { title: "Bolu District & Nature Map", sub: "14 Pins & Route Line", kwEn: "map interactive districts nature pins" },
     { title: "Same-Angle Seasonal Comparison", sub: "Live Slider", kwEn: "season comparison slider summer winter autumn" },
     { title: "Outdoor Sports & Nature Trails", sub: "Camping, Ski, Thermal, Cycling", kwEn: "outdoor sports nature hiking trekking camp ski cycling thermal birding" },
     { title: "Industry & Bolu Technopark", sub: "OIZ • Production & R&D", kwEn: "economy industry oiz technopark employment poultry timber leather" }
@@ -785,18 +786,18 @@ window.BOLU_EN = {
     navCta: "Plan Route",
     mobileDrawerTitle: "Quick Shortcuts",
     mobileLinks: [
-      "🏔️ Discover",
-      "📊 Numbers",
-      "🏛️ Bolu History",
-      "🌲 Places to Visit",
-      "🗺️ Bolu Map",
-      "🌦️ 4-Season Slider",
-      "🎉 Festivals",
-      "📍 9 Districts",
-      "🍽️ Bolu Cuisine",
-      "🏕️ Outdoor Sports",
-      "🎓 BAİBÜ Education",
-      "🏭 Industry & Economy"
+      "Discover",
+      "Numbers",
+      "Bolu History",
+      "Places to Visit",
+      "Bolu Map",
+      "4-Season Slider",
+      "Festivals",
+      "9 Districts",
+      "Bolu Cuisine",
+      "Outdoor Sports",
+      "BAİBÜ & Education",
+      "Industry & Economy"
     ],
     dotLabels: [
       "Discover",
@@ -837,7 +838,7 @@ window.BOLU_EN = {
       "#OneBreathBolu",
       "65% Forest Cover",
       "Abant & Yedigöller",
-      "2 Cittaslow Towns",
+      "Historic Towns",
       "Culinary Capital Mengen",
       "Land of Köroğlu",
       "9 Distinct Districts",
@@ -845,15 +846,15 @@ window.BOLU_EN = {
       "#OneBreathBolu",
       "65% Forest Cover",
       "Abant & Yedigöller",
-      "2 Cittaslow Towns",
+      "Historic Towns",
       "Culinary Capital Mengen",
       "Land of Köroğlu",
       "9 Distinct Districts",
       "BAİBÜ & İzzet Baysal Legacy"
     ],
 
-    historyTag: "ANCIENT CIVILIZATION HERITAGE",
-    historyTitleHtml: "Iconic Traces of <em>Bolu</em>",
+    historyTag: "HISTORY",
+    historyTitleHtml: "Four Milestones in <em>Bolu History</em>",
     historyDesc: "Key milestones from ancient Claudiopolis and Mengen's royal palace chefs to Köroğlu's legend and İzzet Baysal's enduring philanthropy.",
     timelineEras: ["Antiquity – 11th Century", "Ottoman Palace Heritage", "Folk Epic", "Republic & Modern Bolu"],
     timelineTitles: [
@@ -877,16 +878,16 @@ window.BOLU_EN = {
 
     placesTag: "UNIQUE ROUTES & NATURAL WONDERS",
     placesTitleHtml: "Places to Visit in <em>Bolu</em>",
-    placesDesc: "8 unforgettable stops spanning emerald lakes, Cittaslow Ottoman towns, luminous white travertines, and snowy Köroğlu summits. Click any card for details.",
-    placeFilters: ["All (8)", "Lakes & Nature", "Slow Cities", "Winter & Highlands", "Thermal & Travertines"],
-    placeBadges: ["Nature Park", "National Park", "Iconic Landmark", "Cittaslow", "Cittaslow", "Winter Tourism", "Geological Wonder", "Nature & Thermal"],
+    placesDesc: "8 stops spanning forested lakes, historic Ottoman towns, white travertines, and snowy Köroğlu summits. Click any card for details.",
+    placeFilters: ["All (8)", "Lakes & Nature", "Historic Towns", "Winter & Highlands", "Thermal & Travertines"],
+    placeBadges: ["Nature Park", "National Park", "Iconic Landmark", "Historic Town", "Historic Town", "Winter Tourism", "Geological Wonder", "Nature & Thermal"],
     placeSeasonTags: ["4 Seasons", "Autumn Icon", "Morning Mist", "Ottoman Heritage", "Ahi Culture", "Dec – April", "Mineral Waters", "Peace & Wellness"],
     placeCardTitles: [
       "Lake Abant Nature Park",
       "Yedigöller National Park",
       "Gölcük Nature Park",
-      "Göynük (Cittaslow)",
-      "Mudurnu (Cittaslow)",
+      "Göynük",
+      "Mudurnu",
       "Kartalkaya Ski Center",
       "Akkaya Travertines",
       "Sünnet Lake & Karacasu Thermal"
@@ -902,19 +903,19 @@ window.BOLU_EN = {
       "Peaceful Sünnet Lake along the Göynük border paired with Sarıalan–Aladağ plateaus and Karacasu's healing thermal springs."
     ],
     placeCardLocs: [
-      "📍 34 km to Center",
-      "📍 7 Landslide Lakes",
-      "📍 13 km to Center",
-      "📍 Cittaslow Designated",
-      "📍 Historic Silk Road",
-      "📍 2,200 m Altitude",
-      "📍 Mudurnu Road",
-      "📍 Highland & Spa"
+      "34 km to Center",
+      "7 Landslide Lakes",
+      "13 km to Center",
+      "Historic Ottoman Town",
+      "Historic Silk Road",
+      "2,200 m Altitude",
+      "Mudurnu Road",
+      "Highland & Spa"
     ],
     placeTriggers: Array(8).fill("View Details →"),
 
     mapKicker: "INTERACTIVE PROVINCE MAP",
-    mapTitle: "Emerald Routes: 9 Districts & Nature Spots",
+    mapTitle: "Bolu District & Nature Map",
     mapFilters: ["All", "9 Districts", "Nature & Campus"],
     mapLegendsHtml: [
       `<i class="legend-dot ilce"></i> District Center`,
@@ -930,21 +931,21 @@ window.BOLU_EN = {
 
     seasonsKicker: "BOLU IN 4 SEASONS",
     seasonsTitle: "When Should You Visit?",
-    seasonBtns: ["🌱 Spring", "☀️ Summer", "🍂 Autumn", "❄️ Winter"],
+    seasonBtns: ["Spring", "Summer", "Autumn", "Winter"],
 
     festivalsTag: "CULTURAL AGENDA & TRADITIONS",
     festivalsTitleHtml: "Year-Round Bolu: <em>Festivals & Traditions</em>",
     festivalsDesc: "From İzzet Baysal Appreciation Days to the Mengen Culinary Festival and centuries-old Gerede Fair, every season brings a gathering in Bolu.",
-    festivalFilters: ["All (6)", "🌱 Spring", "☀️ Summer", "🍂 Autumn", "❄️ Winter"],
+    festivalFilters: ["All (6)", "Spring", "Summer", "Autumn", "Winter"],
     festivalMonths: ["May • Annual", "Late May", "August", "September • 1st Week", "Mid & Late September", "December – March"],
     festivalSeasonPills: ["Spring", "Spring", "Summer", "Autumn", "Autumn", "Winter"],
     festivalLocs: [
-      "📍 Bolu Center & BAİBÜ",
-      "📍 Göynük • Cittaslow",
-      "📍 Bolu Center & Dörtdivan",
-      "📍 Mengen",
-      "📍 Gerede",
-      "📍 Kartalkaya & Gerede Arkut"
+      "Bolu Center & BAİBÜ",
+      "Göynük • Historic Center",
+      "Bolu Center & Dörtdivan",
+      "Mengen",
+      "Gerede",
+      "Kartalkaya & Gerede Arkut"
     ],
     festivalTitles: [
       "İzzet Baysal Appreciation Days",
@@ -972,7 +973,7 @@ window.BOLU_EN = {
     ],
 
     discoverTag: "CULTURE, CUISINE & DISCOVERY GUIDE",
-    discoverTitleHtml: "9 Districts of Bolu & <em>Palace-Worthy Cuisine</em>",
+    discoverTitleHtml: "9 Districts & <em>Cuisine of Bolu</em>",
     discoverDesc: "Every district tells its own story; every table preserves a centuries-old feast. Explore Bolu's nine districts and culinary heritage.",
     districtsKicker: "EXPLORE 9 DISTRICTS THROUGH PHOTOS",
     districtsTitle: "Click Any District to Open Full Story",
@@ -981,8 +982,8 @@ window.BOLU_EN = {
       "PROVINCIAL CAPITAL",
       "INDUSTRY & HIGHLAND",
       "CULINARY CAPITAL",
-      "CITTASLOW • SLOW CITY",
-      "CITTASLOW • SLOW CITY",
+      "HISTORIC MANSIONS",
+      "OTTOMAN HERITAGE",
       "ROCK HOUSES & LAKE",
       "KÖROĞLU HIGHLANDS",
       "BIRD HAVEN & LAKE",
@@ -990,7 +991,7 @@ window.BOLU_EN = {
     ],
     districtTitles: ["Bolu Center", "Gerede", "Mengen", "Mudurnu", "Göynük", "Seben", "Dörtdivan", "Yeniçağa", "Kıbrıscık"],
     districtMetas: [
-      "~222,000 Pop. • 726 m Alt.",
+      "~222,000 Pop. • Provincial Center",
       "Arkut Mt. • Leather OIZ",
       "Palace Cuisine • Şirinyazı Pond",
       "Ottoman Mansions • Sülüklü Lake",
@@ -1062,7 +1063,7 @@ window.BOLU_EN = {
 
     eduTag: "EDUCATION, CAMPUS & STUDENT LIFE",
     eduTitleHtml: "In the Heart of the Forests: <em>Bolu Abant İzzet Baysal University</em>",
-    eduLeadHtml: "Founded in 1992 with backing from philanthropist <strong>İzzet Baysal</strong>'s foundation, <strong>BAİBÜ</strong> teaches <strong>35,691 students</strong> across its <strong>3,926-decare</strong> Gölköy forest campus. Backed by 5-year <strong>YÖKAK Full Accreditation</strong> and university hospitals, it anchors regional education and healthcare.",
+    eduLeadHtml: "Founded in 1992 with backing from philanthropist <strong>İzzet Baysal</strong>'s foundation, <strong>BAİBÜ</strong> teaches <strong>35,691 students</strong> across its <strong>3,926-decare</strong> Gölköy forest campus. Alongside it stands <strong>Mengen Culinary High School (1985)</strong>, Turkey's first and most established culinary high school.",
     eduFloatingStrong: "July 3, 1992",
     eduFloatingSpan: "Turkey's First Foundation-Supported Public University",
     eduQuickStrong: ["35,691", "1,482", "3,926 Decares", "5-Year"],
@@ -1075,10 +1076,10 @@ window.BOLU_EN = {
     eduHubKicker: "DATA-BACKED UNIVERSITY GUIDE",
     eduHubHeading: "Education, University Hospital, Location & Student Life",
     eduTabs: [
-      "🎓 Education & Academia",
-      "🏥 University Hospital",
-      "📍 Location & Campuses",
-      "🏕️ Student Life"
+      "Education & Academia",
+      "University Hospital",
+      "Location & Campuses",
+      "Student Life"
     ],
     eduGalleryStrong: [
       "Faculty of Law Building",
@@ -1093,26 +1094,28 @@ window.BOLU_EN = {
       "Specialized Medical Center"
     ],
     spotlightTitles: [
+      "Mengen Culinary High School (1985)",
       "University Hospitals",
       "KYK Dorms & Scholarships",
-      "Culture, Gastronomy & R&D"
+      "Culture, Arts & Technopark"
     ],
     spotlightDescs: [
+      "Opened in 1985 as Turkey's first culinary high school, Mengen Aşçılar Mesleki ve Teknik Anadolu Lisesi trains head chefs for kitchens worldwide.",
       "The ~420-bed Research Hospital, 50+ clinics, Dentistry Clinics, and Physical Therapy Hospital deliver regional care and strong clinical training.",
       "Calm, affordable student life powered by ~11,907 public KYK dorm beds on campus/downtown and İzzet Baysal Foundation scholarships.",
-      "Hands-on experience before graduation via the 10,350 m² Cultural Center, Mengen culinary heritage, and Bolu Technopark."
+      "Hands-on experience before graduation via the 10,350 m² Cultural Center, student clubs, and Bolu Technopark."
     ],
 
     econTag: "STRATEGIC LOCATION • PRODUCTION & JOBS",
     econTitleHtml: "Nature-Conscious <em>Industry & Workplaces</em>",
     econDesc: "Positioned directly along the Western Black Sea logistics corridor on the D-100 and TEM Highway, Bolu thrives through eco-compliant organized industrial zones, poultry and timber industries, specialized leathercraft, and Bolu Technopark.",
     sectorTabsHtml: [
-      "<span>🏭</span> Organized Industry & Mfg.",
-      "<span>🧥</span> Gerede Leather OIZ",
-      "<span>🌾</span> Poultry & Agribusiness",
-      "<span>🪵</span> Timber & Furniture",
-      "<span>💻</span> Bolu Technopark & R&D",
-      "<span>🏕️</span> Tourism & Gastronomy"
+      "Organized Industry & Mfg.",
+      "Gerede Leather OIZ",
+      "Poultry & Agribusiness",
+      "Timber & Furniture",
+      "Bolu Technopark & R&D",
+      "Tourism & Gastronomy"
     ],
     sectorMetersHeading: "Sector Performance Profile",
 

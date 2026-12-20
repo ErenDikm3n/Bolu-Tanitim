@@ -129,8 +129,8 @@
 
   function applyWeatherFallback() {
     if (!weatherIconEl || !weatherTempEl || !weatherDescEl) return;
-    weatherIconEl.textContent = "🌿";
-    weatherTempEl.textContent = currentLang === "en" ? "2 Cittaslow Towns" : "2 Sakin Şehir";
+    weatherIconEl.textContent = "";
+    weatherTempEl.textContent = currentLang === "en" ? "Historic Towns" : "Tarihi Kasabalar";
     weatherDescEl.textContent = currentLang === "en" ? "Göynük & Mudurnu • 4 Seasons" : "Göynük & Mudurnu • 4 Mevsim";
   }
 
@@ -746,12 +746,12 @@
       ]
     },
     goynuk: {
-      title: "Göynük (Sakin Şehir)",
-      badge: "Sakin Şehir",
+      title: "Göynük",
+      badge: "Tarihi Kasaba",
       coords: "40°24'K • 30°47'D",
       bestTime: "İlkbahar & Sonbahar",
       img: "assets/images/goynuk-mudurnu.jpg",
-      desc: "Tarihi Osmanlı evleri, cumbalı ahşap konakları ve dingin sokak yaşamıyla 'Sakin Şehir' unvanını taşıyan Göynük; Kurtuluş Savaşı anısına dikilen Zafer Kulesi, Akşemseddin Hazretleri Türbesi ve yöresel Uğut tatlısıyla kültür tutkunlarını büyüler.",
+      desc: "Tarihi Osmanlı evleri, cumbalı ahşap konakları ve dingin sokak yaşamıyla öne çıkan Göynük; Kurtuluş Savaşı anısına dikilen Zafer Kulesi, Akşemseddin Hazretleri Türbesi ve yöresel Uğut tatlısıyla tanınır.",
       highlights: [
         "Tescilli Osmanlı ahşap sivil mimarisi",
         "Tepeye hakim tarihi Zafer Kulesi",
@@ -760,12 +760,12 @@
       ]
     },
     mudurnu: {
-      title: "Mudurnu (Sakin Şehir)",
-      badge: "Sakin Şehir",
+      title: "Mudurnu",
+      badge: "Tarihi Kasaba",
       coords: "40°28'K • 31°12'D",
       bestTime: "Tüm Yıl",
       img: "assets/images/mudurnu-konaklar.jpg",
-      desc: "Tarihi İpek Yolu güzergahında yer alan bir diğer Sakin Şehir Mudurnu; görkemli Armutçular ve Kazanlar konakları, Yıldırım Bayezid Camii ve Hamamı, asırlık Demirciler Çarşısı ve yüzlerce yıllık Esnaf Duası geleneğiyle yaşayan bir tarihtir.",
+      desc: "Tarihi İpek Yolu güzergahında yer alan Mudurnu; Armutçular ve Kazanlar konakları, Yıldırım Bayezid Camii ve Hamamı, asırlık Demirciler Çarşısı ve yüzlerce yıllık Esnaf Duası geleneğiyle yaşayan bir tarihtir.",
       highlights: [
         "Yıldırım Bayezid Camii & Saat Kulesi",
         "Tarihi Demirciler Çarşısı & Ahi duası",
@@ -903,7 +903,7 @@
      ------------------------------------------------------------------------ */
   const SEASONS_DATA = {
     ilkbahar: {
-      title: "İlkbahar: Zümrüt Uyanış & Şelale Mevsimi",
+      title: "İlkbahar: Şelaleler & Çam Kokusu",
       desc: "Karların erimesiyle coşan Yedigöller şelaleleri, Abant kıyısında açan nilüferler ve taze çam filizleriyle Bolu’nun en taze, oksijeni en yüksek dönemi.",
       tags: ["Yedigöller Doğa Yürüyüşü", "Abant Çevresi Bisiklet", "Akkaya Travertenleri"],
       badge: "Nisan – Haziran",
@@ -1151,6 +1151,7 @@
       card.classList.remove("is-filtering-in");
       if (match) {
         card.classList.remove("is-hidden-card");
+        card.classList.add("is-visible");
         card.style.setProperty("--stagger-i", String(visibleIdx % 3));
         visibleIdx++;
         void card.offsetWidth;
@@ -1598,7 +1599,7 @@
     turizm: {
       kicker: "DÖRT MEVSİM HİZMET & İSTİHDAM",
       title: "Doğa, Kış, Sağlık ve Gastronomi Turizmi",
-      desc: "Abant, Yedigöller, Gölcük, Kartalkaya, Karacasu termal tesisleri ve Sakin Şehirler Göynük-Mudurnu; dört mevsim Türkiye’nin dört bir yanından milyonlarca ziyaretçiyi ağırlayarak konaklama, rehberlik ve gastronomi sektörlerinde güçlü istihdam yaratır.",
+      desc: "Abant, Yedigöller, Gölcük, Kartalkaya, Karacasu termal tesisleri ile tarihi Osmanlı kasabaları Göynük ve Mudurnu; dört mevsim Türkiye’nin dört bir yanından milyonlarca ziyaretçiyi ağırlayarak konaklama, rehberlik ve gastronomi sektörlerinde güçlü istihdam yaratır.",
       bullets: [
         "12 ay kesintisiz ekoturizm, kamp-karavan ve kış turizmi",
         "Karacasu kaplıcalarıyla büyüyen sağlık turizmi",
@@ -1665,7 +1666,7 @@
       distance: "Başlangıç Noktası",
       title: "Bolu Merkez",
       desc: "Abant, Gölcük ve Yedigöller rotalarının kesiştiği yeşil vadi kalbi. BAİBÜ yerleşkesi, Karacasu Termal ve İzzet Baysal Caddesi ile ilin yaşam merkezi.",
-      tags: ["~222.000 Nüfus", "726 m Rakım", "Ana Kavşak"],
+      tags: ["~222.000 Nüfus", "Abant & Gölcük Kapısı", "Ana Kavşak"],
       districtKey: "merkez",
       actionLabel: "İlçe Rehberinde Gör →"
     },
@@ -1731,17 +1732,17 @@
     },
     mudurnu: {
       kind: "ilce",
-      badge: "SAKİN ŞEHİR",
+      badge: "TARİHİ KONAKLAR",
       distance: "Merkeze ~52 km",
       title: "Mudurnu",
-      desc: "Osmanlı dönemi konakları, ahşap mimarisi, asırlık Ahilik geleneği ve heykelsi doğasıyla Sülüklü Göl'e ev sahipliği yapan sakin şehir.",
+      desc: "Osmanlı dönemi konakları, ahşap mimarisi, asırlık Ahilik geleneği ve Sülüklü Göl'e ev sahipliği yapan tarihi ilçe.",
       tags: ["Tarihi Konaklar", "Sülüklü Göl", "Ahilik Mirası"],
       modalKey: "mudurnu",
       actionLabel: "Detay Kartını Aç →"
     },
     goynuk: {
       kind: "ilce",
-      badge: "SAKİN ŞEHİR",
+      badge: "OSMANLI MİRASI",
       distance: "Merkeze ~98 km",
       title: "Göynük",
       desc: "Zafer Kulesi, Akşemseddin Türbesi, koruma altındaki tarihi konakları ve Çubuk ile Sünnet gölleriyle zamanın durduğu tarihi ilçe.",
@@ -1963,7 +1964,7 @@
       name: "Bolu Merkez",
       subtitle: "Yeşil vadide üniversite, termal şifa ve doğa rotalarının kesiştiği yönetim merkezi.",
       population: "~222.000",
-      altitude: "726 m",
+      altitude: "",
       distance: "Merkez",
       identity: "Eğitim & Termal",
       desc: "Bolu’nun yönetim, eğitim ve ticaret kalbi olan Merkez ilçe; İzzet Baysal Caddesi’nin canlı kent yaşamını sadece dakikalar uzaklıktaki Abant, Gölcük ve Yedigöller gibi tabiat harikalarıyla birleştirir. BAİBÜ Gölköy Yerleşkesi, Tıp Fakültesi Hastanesi ve Organize Sanayi Bölgesi ilçeye dört mevsim dinamizm kazandırır.",
@@ -2016,14 +2017,14 @@
     mudurnu: {
       img: "assets/images/mudurnu-konaklar.jpg",
       fallback: "assets/images/mudurnu-konaklar.jpg",
-      tag: "SAKİN ŞEHİR",
+      tag: "TARİHİ KONAKLAR",
       name: "Mudurnu",
       subtitle: "Ahilik geleneği, korunmuş Osmanlı konakları ve Sülüklü Göl ile yaşayan tarih kasabası.",
       population: "~18.600",
       altitude: "840 m",
       distance: "52 km (Güneybatı)",
-      identity: "Sakin Şehir & Ahilik",
-      desc: "UNESCO Dünya Mirası Geçici Listesi ve Sakin Şehir ağı içinde yer alan Mudurnu; beyaz badanalı cumbalı evleri, Yıldırım Bayezid Camii ve Hamamı ile ziyaretçilerine bozulmamış bir Osmanlı şehir dokusu sunar.",
+      identity: "Tarihi Konak & Ahilik",
+      desc: "UNESCO Dünya Mirası Geçici Listesi’nde yer alan tarihi Mudurnu; beyaz badanalı cumbalı evleri, Yıldırım Bayezid Camii ve Hamamı ile ziyaretçilerine bozulmamış bir Osmanlı şehir dokusu sunar.",
       places: [
         "Tarihi Armutçular & Keyvanlar Konakları",
         "Yıldırım Bayezid Camii & Tarihi Saat Kulesi",
@@ -2035,14 +2036,14 @@
     goynuk: {
       img: "assets/images/goynuk-mudurnu.jpg",
       fallback: "assets/images/goynuk-mudurnu.jpg",
-      tag: "SAKİN ŞEHİR",
+      tag: "OSMANLI MİRASI",
       name: "Göynük",
       subtitle: "Zafer Kulesi’nin gölgesinde Akşemseddin mirası ve sakin göllerle çevrili tarih ilçesi.",
       population: "~14.500",
       altitude: "720 m",
       distance: "98 km (Batı)",
       identity: "Tarih & Maneviyat",
-      desc: "İki vadi arasına kurulu tarihi evleri ve 1923’te Sakarya Zaferi anısına inşa edilen Zafer Kulesi ile tanınan Göynük; Sakin Şehir unvanını koruyan sokaklarında hem Osmanlı sivil mimarisini hem de doğa göllerini bir arada sunar.",
+      desc: "İki vadi arasına kurulu tarihi evleri ve 1923’te Sakarya Zaferi anısına inşa edilen Zafer Kulesi ile tanınan Göynük; iyi korunmuş sokaklarında hem Osmanlı sivil mimarisini hem de doğa göllerini bir arada sunar.",
       places: [
         "Tarihi Zafer Kulesi (Şehir Seyir Tepesi)",
         "Akşemseddin Hz. Türbesi & Gazi Süleyman Paşa Camii",
@@ -2182,7 +2183,11 @@
     if (districtModalTitle) districtModalTitle.textContent = data.name;
     if (districtModalSubtitle) districtModalSubtitle.textContent = data.subtitle;
     if (dmPop) dmPop.textContent = data.population;
-    if (dmAlt) dmAlt.textContent = data.altitude;
+    if (dmAlt) {
+      const altWrap = dmAlt.closest(".district-stat-item");
+      if (altWrap) altWrap.style.display = data.altitude ? "" : "none";
+      dmAlt.textContent = data.altitude;
+    }
     if (dmDist) dmDist.textContent = data.distance;
     if (dmIdentity) dmIdentity.textContent = data.identity;
     if (districtModalDesc) districtModalDesc.textContent = data.desc;
@@ -2327,7 +2332,7 @@
       name: "Göynük Uğut Tatlısı",
       img: "assets/images/goynuk-ugut-tatlisi.jpg",
       fallback: "assets/images/goynuk-ugut-tatlisi.jpg",
-      origin: "Göynük (Sakin Şehir)",
+      origin: "Göynük",
       category: "Coğrafi İşaretli Doğal Tatlı",
       serving: "Ceviz & Kaymak Eşliğinde",
       desc: "İlave şeker kullanılmadan yalnızca çimlendirilmiş buğdayın suyu ve unun bakır kazanlarda saatlerce ağır ateşte karıştırılmasıyla elde edilen şifalı marmelat tatlıdır. Göynük’ün asırlık imece kültürünün en özel mirasıdır.",
@@ -2337,7 +2342,7 @@
       name: "Saray Helvası",
       img: "https://commons.wikimedia.org/wiki/Special:FilePath/Un_helva.jpg?width=960",
       fallback: "assets/images/goynuk-mudurnu.jpg",
-      origin: "Mudurnu (Sakin Şehir)",
+      origin: "Mudurnu",
       category: "Coğrafi İşaretli Saray Tatlısı",
       serving: "Kare Dilimlerde Çay Yanında",
       desc: "Tereyağında sabırla kavrulan unun ince çekilmiş şeker şerbetiyle tel tel yoğrulup tepside bastırılmasıyla hazırlanır. Ağızda pamuk gibi dağılan Mudurnu Saray Helvası, Bolu’nun en sevilen hediyelik lezzetidir.",
@@ -2817,7 +2822,8 @@
   });
   [
     { id: "#egitim", title: "BAİBÜ & Üniversite Hastanesi", sub: "Gölköy Kampüsü • Eğitim", catTr: "Bölüm", catEn: "Section", kw: "universite baibu hastane tip kutuphane kampus" },
-    { id: "#bolu-harita", title: "İnteraktif Zümrüt Bolu Haritası", sub: "14 Nokta & Rota Çizimi", catTr: "Harita", catEn: "Map", kw: "harita map ilceler rota pin" },
+    { id: "#egitim", title: "Mengen Aşçılık Lisesi (1985)", sub: "Mengen • Türkiye’nin İlk Aşçılık Lisesi", catTr: "Eğitim", catEn: "Education", kw: "mengen ascilik lisesi asci meslek lisesi 1985 gastronomi" },
+    { id: "#bolu-harita", title: "Bolu İlçe ve Doğa Haritası", sub: "14 Nokta & Rota Çizimi", catTr: "Harita", catEn: "Map", kw: "harita map ilceler rota pin" },
     { id: "#mevsim-karsilastir", title: "Aynı Açıdan Mevsim Karşılaştırma", sub: "Canlı Sürgü", catTr: "Görsel", catEn: "Compare", kw: "mevsim karsilastir surgu yaz kis sonbahar" },
     { id: "#outdoor-grid", title: "Doğa Sporları & Açık Hava", sub: "Kamp, Kayak, Termal, Bisiklet", catTr: "Aktivite", catEn: "Outdoor", kw: "doga spor kamp kayak bisiklet trekking termal" },
     { id: "#ekonomi", title: "Sanayi & Bolu Teknokent", sub: "OSB • Üretim & Ar-Ge", catTr: "Ekonomi", catEn: "Economy", kw: "ekonomi sanayi osb teknokent arge istihdam" }
