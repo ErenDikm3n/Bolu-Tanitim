@@ -5919,10 +5919,41 @@ body.hero-ready .stat-pill:nth-child(4) {
 .filter-bar,
 .season-compare-box,
 .seasons-panel,
-.districts-gallery-wrap,
-.outdoor-box,
-.outdoor-card {
+.districts-gallery-wrap {
   background-color: #e2e7e4;
+}
+
+/* Crisp visible frames for Bolu Outdoor Sports & Nature Guide */
+.outdoor-box {
+  background-color: #dde4e0;
+  border: 1.5px solid rgba(20, 77, 52, 0.34);
+}
+
+.outdoor-card {
+  background-color: #e7ece9;
+  border: 1.8px solid rgba(20, 77, 52, 0.44);
+  box-shadow: 0 6px 16px rgba(12, 38, 27, 0.08);
+}
+
+.outdoor-card:hover,
+.outdoor-card:focus-visible {
+  border-color: #145338;
+  box-shadow: 0 12px 24px rgba(12, 38, 27, 0.13);
+}
+
+.outdoor-card.is-tip-open {
+  background-color: #edf1ee;
+  border-color: #145338;
+}
+
+.outdoor-filter-btn {
+  border: 1.5px solid rgba(20, 77, 52, 0.36);
+}
+
+.season-pill-mini,
+.outdoor-facts span {
+  background-color: #eef2ef;
+  border: 1.2px solid rgba(20, 77, 52, 0.3);
 }
 
 /* 5. FESTIVALS SECTION — Natural Pine Green Band with Soft Grayish-White Cards */
