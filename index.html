@@ -178,22 +178,72 @@
     <!-- Top-Left Quick Shortcut Drawer -->
     <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
       <div class="mobile-drawer-head">
-        <span id="mobile-drawer-title" class="mobile-drawer-title">Hızlı Kısayollar</span>
+        <div class="mobile-drawer-heading">
+          <span id="mobile-drawer-title" class="mobile-drawer-title">Hızlı Kısayollar</span>
+        </div>
         <button id="mobile-drawer-close" class="mobile-drawer-close" type="button" aria-label="Menüyü kapat">✕</button>
       </div>
       <nav class="mobile-nav-links" aria-label="Hızlı Kısayol Menüsü">
-        <a href="#hero" class="mobile-link">Keşfet</a>
-        <a href="#rakamlarla-bolu" class="mobile-link">Rakamlar</a>
-        <a href="#tarih" class="mobile-link">Bolu Tarihi</a>
-        <a href="#gezilecek-yerler" class="mobile-link">Gezilecek Yerler</a>
-        <a href="#bolu-harita" class="mobile-link">Bolu Haritası</a>
-        <a href="#mevsim-karsilastir" class="mobile-link">4 Mevsim Sürgü</a>
-        <a href="#festivaller" class="mobile-link">Festivaller</a>
-        <a href="#kesfet-bolu" class="mobile-link">9 İlçe</a>
-        <a href="#dish-strip-viewport" class="mobile-link">Bolu Mutfağı</a>
-        <a href="#outdoor-grid" class="mobile-link">Doğa Sporları</a>
-        <a href="#egitim" class="mobile-link">BAİBÜ &amp; Eğitim</a>
-        <a href="#ekonomi" class="mobile-link">Sanayi &amp; Ekonomi</a>
+        <a href="#hero" class="mobile-link" data-section="hero" style="--si:0">
+          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14 14 7.8 16.2 10 10 16.2 7.8"/></svg></span>
+          <span class="shortcut-text"><strong class="shortcut-title">Keşfet</strong></span>
+          <span class="shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#rakamlarla-bolu" class="mobile-link" data-section="rakamlarla-bolu" style="--si:1">
+          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8" rx="1"/><rect x="10.5" y="8" width="3" height="12" rx="1"/><rect x="15" y="4" width="3" height="16" rx="1"/></svg></span>
+          <span class="shortcut-text"><strong class="shortcut-title">Rakamlar</strong></span>
+          <span class="shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#tarih" class="mobile-link" data-section="tarih" style="--si:2">
+          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-6a3 3 0 0 1 6 0v6"/></svg></span>
+          <span class="shortcut-text"><strong class="shortcut-title">Bolu Tarihi</strong></span>
+          <span class="shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#gezilecek-yerler" class="mobile-link" data-section="gezilecek-yerler" style="--si:3">
+          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l-5 7h3l-4 7h12l-4-7h3z"/><path d="M12 17v4"/></svg></span>
+          <span class="shortcut-text"><strong class="shortcut-title">Gezilecek Yerler</strong></span>
+          <span class="shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#bolu-harita" class="mobile-link" data-section="gezilecek-yerler" style="--si:4">
+          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg></span>
+          <span class="shortcut-text"><strong class="shortcut-title">Bolu Haritası</strong></span>
+          <span class="shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#mevsim-karsilastir" class="mobile-link" data-section="gezilecek-yerler" style="--si:5">
+          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/></svg></span>
+          <span class="shortcut-text"><strong class="shortcut-title">4 Mevsim Sürgü</strong></span>
+          <span class="shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#festivaller" class="mobile-link" data-section="festivaller" style="--si:6">
+          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2"/></svg></span>
+          <span class="shortcut-text"><strong class="shortcut-title">Festivaller</strong></span>
+          <span class="shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#kesfet-bolu" class="mobile-link" data-section="kesfet-bolu" style="--si:7">
+          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <span class="shortcut-text"><strong class="shortcut-title">9 İlçe</strong></span>
+          <span class="shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#dish-strip-viewport" class="mobile-link" data-section="kesfet-bolu" style="--si:8">
+          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M8 9c0-1.5 1-2 1-3M12 9c0-1.5 1-2 1-3M16 9c0-1.5 1-2 1-3"/></svg></span>
+          <span class="shortcut-text"><strong class="shortcut-title">Bolu Mutfağı</strong></span>
+          <span class="shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#outdoor-grid" class="mobile-link" data-section="kesfet-bolu" style="--si:9">
+          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l9-14 9 14H3z"/><path d="M9 19l3-5 3 5"/></svg></span>
+          <span class="shortcut-text"><strong class="shortcut-title">Doğa Sporları</strong></span>
+          <span class="shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#egitim" class="mobile-link" data-section="egitim" style="--si:10">
+          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+          <span class="shortcut-text"><strong class="shortcut-title">BAİBÜ &amp; Eğitim</strong></span>
+          <span class="shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#ekonomi" class="mobile-link" data-section="ekonomi" style="--si:11">
+          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10l6 3v-3l6 3V7l6 3v10H3z"/><path d="M7 20v-3M11 20v-3M15 20v-3"/></svg></span>
+          <span class="shortcut-text"><strong class="shortcut-title">Sanayi &amp; Ekonomi</strong></span>
+          <span class="shortcut-arrow" aria-hidden="true">→</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -1223,7 +1273,7 @@
         </div>
 
         <div id="festivals-grid" class="festivals-grid">
-          <article class="festival-card reveal" data-fseason="ilkbahar">
+          <article class="festival-card reveal" data-fseason="ilkbahar" data-festival="izzet-baysal" tabindex="0" role="button">
             <div class="festival-top">
               <span class="festival-month">Mayıs • Her Yıl</span>
               <span class="festival-season-pill">İlkbahar</span>
@@ -1234,13 +1284,16 @@
               Bolu’nun büyük hayırseveri İzzet Baysal’ı anma, kent sergileri, öğrenci konserleri ve bilim-kültür
               etkinlikleriyle kutlanan en anlamlı şehir geleneği.
             </p>
-            <div class="festival-tags">
-              <span>Kent Meydanı</span>
-              <span>Bilim &amp; Kültür</span>
+            <div class="festival-footer">
+              <div class="festival-tags">
+                <span>Kent Meydanı</span>
+                <span>Bilim &amp; Kültür</span>
+              </div>
+              <button class="festival-detail-btn" type="button" data-festival="izzet-baysal">Detayları Gör →</button>
             </div>
           </article>
 
-          <article class="festival-card reveal" data-fseason="ilkbahar">
+          <article class="festival-card reveal" data-fseason="ilkbahar" data-festival="aksemseddin" tabindex="0" role="button">
             <div class="festival-top">
               <span class="festival-month">Mayıs Sonu</span>
               <span class="festival-season-pill">İlkbahar</span>
@@ -1251,13 +1304,16 @@
               Tarihi konakların gölgesinde maneviyat, tasavvuf musikisi dinletileri, geleneksel ikramlar ve el
               sanatları sergileriyle Göynük’ün köklü mirası yaşatılır.
             </p>
-            <div class="festival-tags">
-              <span>Manevi Miras</span>
-              <span>Tarihi Sokaklar</span>
+            <div class="festival-footer">
+              <div class="festival-tags">
+                <span>Manevi Miras</span>
+                <span>Tarihi Sokaklar</span>
+              </div>
+              <button class="festival-detail-btn" type="button" data-festival="aksemseddin">Detayları Gör →</button>
             </div>
           </article>
 
-          <article class="festival-card reveal" data-fseason="yaz">
+          <article class="festival-card reveal" data-fseason="yaz" data-festival="koroglu" tabindex="0" role="button">
             <div class="festival-top">
               <span class="festival-month">Ağustos</span>
               <span class="festival-season-pill">Yaz</span>
@@ -1268,13 +1324,16 @@
               Bolu’nun halk kahramanı Köroğlu’nun destanını atlı cirit gösterileri, halk oyunları, yayla
               etkinlikleri ve konserlerle yaşatan büyük yaz festivali.
             </p>
-            <div class="festival-tags">
-              <span>Atlı Cirit</span>
-              <span>Yayla Şöleni</span>
+            <div class="festival-footer">
+              <div class="festival-tags">
+                <span>Atlı Cirit</span>
+                <span>Yayla Şöleni</span>
+              </div>
+              <button class="festival-detail-btn" type="button" data-festival="koroglu">Detayları Gör →</button>
             </div>
           </article>
 
-          <article class="festival-card reveal" data-fseason="sonbahar">
+          <article class="festival-card reveal" data-fseason="sonbahar" data-festival="mengen-ascilik" tabindex="0" role="button">
             <div class="festival-top">
               <span class="festival-month">Eylül • İlk Hafta</span>
               <span class="festival-season-pill">Sonbahar</span>
@@ -1285,13 +1344,16 @@
               Dünyaca ünlü usta şeflerin, yöresel kazan yemeklerinin, gastronomi yarışmalarının ve Mengen
               Pilavı ikramlarının buluştuğu lezzet şöleni.
             </p>
-            <div class="festival-tags">
-              <span>Gastronomi</span>
-              <span>Yarışmalar</span>
+            <div class="festival-footer">
+              <div class="festival-tags">
+                <span>Gastronomi</span>
+                <span>Yarışmalar</span>
+              </div>
+              <button class="festival-detail-btn" type="button" data-festival="mengen-ascilik">Detayları Gör →</button>
             </div>
           </article>
 
-          <article class="festival-card reveal" data-fseason="sonbahar">
+          <article class="festival-card reveal" data-fseason="sonbahar" data-festival="gerede-panayiri" tabindex="0" role="button">
             <div class="festival-top">
               <span class="festival-month">Eylül Ortası &amp; Sonu</span>
               <span class="festival-season-pill">Sonbahar</span>
@@ -1302,13 +1364,16 @@
               Yüzyıllardır süregelen geleneksel ticaret, el sanatları, kızarmış kaz eti ve yöresel ürün
               pazarıyla Batı Karadeniz’in en köklü panayırlarından biri.
             </p>
-            <div class="festival-tags">
-              <span>Tarihi Panayır</span>
-              <span>Yöresel Pazar</span>
+            <div class="festival-footer">
+              <div class="festival-tags">
+                <span>Tarihi Panayır</span>
+                <span>Yöresel Pazar</span>
+              </div>
+              <button class="festival-detail-btn" type="button" data-festival="gerede-panayiri">Detayları Gör →</button>
             </div>
           </article>
 
-          <article class="festival-card reveal" data-fseason="kis">
+          <article class="festival-card reveal" data-fseason="kis" data-festival="kartalkaya-kis" tabindex="0" role="button">
             <div class="festival-top">
               <span class="festival-month">Aralık – Mart</span>
               <span class="festival-season-pill">Kış</span>
@@ -1319,9 +1384,12 @@
               Köroğlu zirvelerinde alp disiplini ve snowboard şenlikleri, Gerede Arkut Dağı’nda ulusal ve
               uluslararası kayaklı koşu yarışlarıyla beyaz mevsim coşkusu.
             </p>
-            <div class="festival-tags">
-              <span>Kayak &amp; Biatlon</span>
-              <span>Kar Festivali</span>
+            <div class="festival-footer">
+              <div class="festival-tags">
+                <span>Kayak &amp; Biatlon</span>
+                <span>Kar Festivali</span>
+              </div>
+              <button class="festival-detail-btn" type="button" data-festival="kartalkaya-kis">Detayları Gör →</button>
             </div>
           </article>
         </div>

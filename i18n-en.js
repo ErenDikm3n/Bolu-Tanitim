@@ -122,6 +122,81 @@ window.BOLU_EN = {
     }
   },
 
+  festivalsData: {
+    "izzet-baysal": {
+      title: "İzzet Baysal Appreciation Days",
+      badge: "Spring • May",
+      bestTime: "Bolu Center & BAİBÜ",
+      desc: "Held every May, İzzet Baysal Appreciation Days honor philanthropist İzzet Baysal, who gifted over 146 lasting schools, hospitals, and university facilities to Bolu. Ceremonies and programs bring students and residents together from downtown to Gölköy Campus.",
+      highlights: [
+        "Town Square & BAİBÜ ceremonies",
+        "Exhibitions showcasing İzzet Baysal's works",
+        "Student concerts & science-arts talks",
+        "Traditional gratitude walk"
+      ]
+    },
+    aksemseddin: {
+      title: "Akşemseddin Commemoration Day",
+      badge: "Spring • Late May",
+      bestTime: "Göynük • Historic Center",
+      desc: "Annual gatherings celebrating the scholarly and spiritual heritage of Akşemseddin, mentor to Sultan Mehmed II, in Göynük. Visitors fill streets lined with historic timber mansions for recitals, panels, and traditional treats.",
+      highlights: [
+        "Akşemseddin Tomb & Gazi Süleyman Paşa Mosque",
+        "Sufi music recitals",
+        "Traditional Göynük treats & Uğut dessert",
+        "Handicrafts along historic mansion streets"
+      ]
+    },
+    koroglu: {
+      title: "International Köroğlu Festival",
+      badge: "Summer • August",
+      bestTime: "Bolu Center & Dörtdivan",
+      desc: "Bolu's flagship summer festival honoring folk hero Köroğlu's legend of courage, justice, and freedom. Events across Bolu Center and Dörtdivan turn the highlands into a lively cultural gathering.",
+      highlights: [
+        "Equestrian jereed & traditional archery shows",
+        "Köroğlu epic storytelling & folk bards",
+        "Folk dances & open-air concerts",
+        "Dörtdivan highland celebration"
+      ]
+    },
+    "mengen-ascilik": {
+      title: "International Mengen Culinary Festival",
+      badge: "Autumn • September",
+      bestTime: "Mengen",
+      desc: "Hosted every first week of September in Mengen—homeland of royal Ottoman chefs—this beloved culinary gathering unites giant cauldron dishes, cooking contests, and hands-on gastronomy workshops.",
+      highlights: [
+        "Cauldron dishes & Mengen Pilaf by master chefs",
+        "National & international cooking contests",
+        "Mengen Culinary High School & academy meet",
+        "Regional food stalls & tasting workshops"
+      ]
+    },
+    "gerede-panayiri": {
+      title: "Centuries-Old Gerede Fair",
+      badge: "Autumn • September",
+      bestTime: "Gerede",
+      desc: "One of the Western Black Sea's oldest living trade and culture fairs, the Gerede Fair runs through mid-to-late September, drawing visitors from across the region for local goods and crafts.",
+      highlights: [
+        "Centuries-old regional goods & produce market",
+        "Famous roasted goose & şakşak halva",
+        "Gerede handicrafts & leather goods",
+        "Lively fair atmosphere from nearby provinces"
+      ]
+    },
+    "kartalkaya-kis": {
+      title: "Kartalkaya & Arkut Winter Season",
+      badge: "Winter • Dec – Mar",
+      bestTime: "Kartalkaya & Gerede Arkut",
+      desc: "Opening across high pine-lined peaks of the Köroğlu Mountains, the winter season welcomes skiers, snowboarders, and cross-country athletes to Kartalkaya and Gerede Arkut Mountain.",
+      highlights: [
+        "Alpine skiing & snowboarding on Köroğlu peaks",
+        "Cross-country skiing & biathlon at Arkut Mt.",
+        "Snow festivals & family winter activities",
+        "Mountain lodge stays amid pine forests"
+      ]
+    }
+  },
+
   districtsData: {
     merkez: {
       tag: "PROVINCIAL CAPITAL • HEART OF LIFE",
@@ -971,6 +1046,7 @@ window.BOLU_EN = {
       "Historic Fair", "Local Market",
       "Ski & Biathlon", "Snow Festival"
     ],
+    festivalTriggers: Array(6).fill("View Details →"),
 
     discoverTag: "CULTURE, CUISINE & DISCOVERY GUIDE",
     discoverTitleHtml: "9 Districts & <em>Cuisine of Bolu</em>",

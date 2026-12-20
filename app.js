@@ -314,6 +314,7 @@
   const mobileDrawerClose = document.getElementById("mobile-drawer-close");
   const navLinks = document.querySelectorAll(".nav-link");
   const dotItems = document.querySelectorAll(".dot-item");
+  const mobileDrawerLinks = document.querySelectorAll(".mobile-link");
   const sections = document.querySelectorAll("main section[id]");
   const timelineWrapper = document.querySelector(".timeline-wrapper");
   const timelineLine = document.getElementById("timeline-progress-line");
@@ -489,6 +490,9 @@
         });
         dotItems.forEach((dot) => {
           dot.classList.toggle("active", dot.dataset.section === activeId);
+        });
+        mobileDrawerLinks.forEach((item) => {
+          item.classList.toggle("is-active", item.getAttribute("href") === `#${activeId}`);
         });
       });
     },
@@ -828,6 +832,7 @@
   const modalHighlights = document.getElementById("modal-highlights");
   let activePlaceModalKey = null;
   let activeEduPhotoKey = null;
+  let activeFestivalModalKey = null;
 
   function showModalData(data) {
     if (!data || !modalBackdrop) return;
@@ -842,6 +847,7 @@
       modalImg.onerror = null;
     }
 
+    modalImg.style.objectPosition = data.imgPos || "50% 50%";
     modalImg.src = data.img;
     modalImg.alt = data.title;
     modalBadge.textContent = data.badge;
@@ -861,6 +867,7 @@
     if (!base) return;
     activePlaceModalKey = key;
     activeEduPhotoKey = null;
+    activeFestivalModalKey = null;
     const en = getEn();
     const override = en && en.placesData && en.placesData[key] ? en.placesData[key] : null;
     showModalData(override ? { ...base, ...override } : base);
@@ -870,6 +877,7 @@
     if (!modalBackdrop) return;
     activePlaceModalKey = null;
     activeEduPhotoKey = null;
+    activeFestivalModalKey = null;
     modalBackdrop.classList.remove("is-open");
     modalBackdrop.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -1161,6 +1169,123 @@
       }
     });
   }
+
+  const FESTIVALS_DATA = {
+    "izzet-baysal": {
+      title: "İzzet Baysal Şükran Günleri",
+      badge: "İlkbahar • Mayıs",
+      bestTime: "Bolu Merkez & BAİBÜ",
+      img: "assets/images/festival-izzet-baysal.jpg",
+      imgPos: "50% 42%",
+      desc: "Her yıl Mayıs ayında düzenlenen İzzet Baysal Şükran Günleri, Bolu’ya eğitim ve sağlık alanında 146’yı aşkın eser kazandıran hayırsever İzzet Baysal’ı anma ve teşekkür geleneğidir. Kent meydanından Gölköy Kampüsü’ne uzanan programlar Boluluları ve öğrencileri aynı duyguda buluşturur.",
+      highlights: [
+        "Kent Meydanı & BAİBÜ törenleri",
+        "İzzet Baysal eserleri sergileri",
+        "Öğrenci konserleri & bilim-sanat söyleşileri",
+        "Geleneksel şükran yürüyüşü"
+      ]
+    },
+    aksemseddin: {
+      title: "Akşemseddin Hz. Anma Günü",
+      badge: "İlkbahar • Mayıs Sonu",
+      bestTime: "Göynük • Tarihi Merkez",
+      img: "assets/images/festival-aksemseddin.jpg",
+      imgPos: "50% 56%",
+      desc: "Fatih Sultan Mehmet’in hocası Akşemseddin Hazretleri’nin Göynük’te yaşattığı ilmi ve manevi mirası anan buluşmalardır. Tarihi ahşap konakların sıralandığı sokaklarda dinletiler, paneller ve geleneksel ikramlarla ilçe dört bir yandan ziyaretçi ağırlar.",
+      highlights: [
+        "Akşemseddin Türbesi & Gazi Süleyman Paşa Camii",
+        "Tasavvuf musikisi dinletileri",
+        "Geleneksel Göynük ikramları & Uğut",
+        "Tarihi konak sokaklarında el sanatları"
+      ]
+    },
+    koroglu: {
+      title: "Uluslararası Köroğlu Festivali",
+      badge: "Yaz • Ağustos",
+      bestTime: "Bolu Merkez & Dörtdivan",
+      img: "assets/images/festival-koroglu.jpg",
+      imgPos: "50% 34%",
+      desc: "Bolu’nun efsanevi halk kahramanı Köroğlu’nun adalet, yiğitlik ve özgürlük hikayesini yaşatan en büyük yaz festivalidir. Bolu Merkez ve Köroğlu’nun memleketi Dörtdivan’da düzenlenen etkinlikler kültürel buluşmaya dönüşür.",
+      highlights: [
+        "Atlı cirit ve geleneksel okçuluk gösterileri",
+        "Köroğlu destanı & halk ozanları",
+        "Türk dünyası halk oyunları & konserler",
+        "Dörtdivan yayla şöleni"
+      ]
+    },
+    "mengen-ascilik": {
+      title: "Uluslararası Mengen Aşçılık Festivali",
+      badge: "Sonbahar • Eylül",
+      bestTime: "Mengen",
+      img: "assets/images/festival-mengen.webp",
+      imgPos: "50% 42%",
+      desc: "Osmanlı saray mutfağından günümüze usta şefler yetiştiren Mengen’de her Eylül’ün ilk haftası düzenlenen köklü lezzet buluşmasıdır. Dev kazanlarda pişen yöresel yemekler, yarışmalar ve atölyelerle gastronomi dünyası Bolu’da toplanır.",
+      highlights: [
+        "Usta şeflerden kazan yemekleri & Mengen Pilavı",
+        "Ulusal ve uluslararası gastronomi yarışmaları",
+        "Mengen Aşçılık Lisesi & akademi buluşması",
+        "Yöresel lezzet stantları ve atölyeler"
+      ]
+    },
+    "gerede-panayiri": {
+      title: "Asırlık Gerede Panayırı",
+      badge: "Sonbahar • Eylül",
+      bestTime: "Gerede",
+      img: "assets/images/festival-gerede.jpg",
+      imgPos: "50% 58%",
+      desc: "Yüzyıllardır süren Gerede Hayvan ve Emtia Panayırı, Batı Karadeniz’in en canlı geleneksel ticaret ve kültür buluşmalarından biridir. Eylül ortasından sonuna kadar kurulan stantlar, bölge halkını ve çevre illerden gelen ziyaretçileri bir araya getirir.",
+      highlights: [
+        "Asırlık geleneksel emtia ve yöresel ürün pazarı",
+        "Meşhur kızarmış kaz eti ve şakşak helvası",
+        "Gerede el sanatları ve deri ürünleri",
+        "Çevre illerden gelen canlı panayır atmosferi"
+      ]
+    },
+    "kartalkaya-kis": {
+      title: "Kartalkaya & Arkut Kış Sezonu",
+      badge: "Kış • Aralık – Mart",
+      bestTime: "Kartalkaya & Gerede Arkut",
+      img: "assets/images/kartalkaya-nature.jpg",
+      imgPos: "50% 45%",
+      desc: "Köroğlu Dağları’nın yüksek çam ormanları içinde açılan kış sezonu, hem kayak ve snowboard tutkunlarını hem de profesyonel sporcuları Bolu’da buluşturur. Kartalkaya’daki pistler ve Gerede Arkut Dağı’ndaki parkurlar kış boyunca hareketlidir.",
+      highlights: [
+        "Köroğlu zirvelerinde alp disiplini & snowboard",
+        "Gerede Arkut Dağı’nda kayaklı koşu & biatlon",
+        "Kar şenlikleri ve aile kış etkinlikleri",
+        "Çam ormanları içinde kış konaklaması"
+      ]
+    }
+  };
+
+  function openFestivalModal(key) {
+    const base = FESTIVALS_DATA[key];
+    if (!base) return;
+    activeFestivalModalKey = key;
+    activePlaceModalKey = null;
+    activeEduPhotoKey = null;
+    const en = getEn();
+    const override = en && en.festivalsData && en.festivalsData[key] ? en.festivalsData[key] : null;
+    showModalData(override ? { ...base, ...override } : base);
+  }
+
+  document.querySelectorAll(".festival-detail-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openFestivalModal(btn.dataset.festival);
+    });
+  });
+
+  festivalCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      openFestivalModal(card.dataset.festival);
+    });
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openFestivalModal(card.dataset.festival);
+      }
+    });
+  });
 
   festivalFilterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1506,6 +1631,7 @@
     if (!base) return;
     activeEduPhotoKey = key;
     activePlaceModalKey = null;
+    activeFestivalModalKey = null;
     const en = getEn();
     const override = en && en.eduPhotosData && en.eduPhotosData[key] ? en.eduPhotosData[key] : null;
     showModalData(override ? { ...base, ...override } : base);
@@ -3052,7 +3178,7 @@
     applyPairMap(".nav-link", d.navLinks);
     setTextCached(document.querySelector(".nav-cta"), d.navCta);
     setTextCached(document.getElementById("mobile-drawer-title"), d.mobileDrawerTitle);
-    applyPairMap(".mobile-link", d.mobileLinks);
+    applyPairMap(".mobile-link .shortcut-title", d.mobileLinks);
     applyPairMap(".dot-label", d.dotLabels);
 
     // Hero
@@ -3121,6 +3247,7 @@
     applyPairMap(".festival-card h3", d.festivalTitles);
     applyPairMap(".festival-card > p", d.festivalDescs);
     applyPairMap(".festival-card .festival-tags span", d.festivalTags);
+    applyPairMap(".festival-detail-btn", d.festivalTriggers);
 
     // 9 Districts, Gastronomy & Outdoor Sports
     setTextCached(document.querySelector("#kesfet-bolu .section-tag"), d.discoverTag);
@@ -3206,6 +3333,7 @@
     }
     if (modalBackdrop && modalBackdrop.classList.contains("is-open")) {
       if (activePlaceModalKey) openPlaceModal(activePlaceModalKey);
+      else if (activeFestivalModalKey) openFestivalModal(activeFestivalModalKey);
       else if (activeEduPhotoKey) openEduPhotoModal(activeEduPhotoKey);
     }
     if (searchDropdown && searchDropdown.classList.contains("is-open") && searchInput) {
