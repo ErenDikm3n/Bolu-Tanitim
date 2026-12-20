@@ -5579,12 +5579,12 @@ body.hero-ready .float-4 {
    - Zero extra DOM nodes, zero filters/blur, steady 60 FPS
    ========================================================================== */
 :root {
-  --surface-white: #eef2ef;
-  --mist-50: #e7ece9;
-  --mist-100: #dfe6e2;
+  --surface-white: #e2e7e4;
+  --mist-50: #d4dcd7;
+  --mist-100: #cad3ce;
   --glow-emerald: 0 10px 24px rgba(17, 59, 41, 0.14);
-  --pine-bg-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220'%3E%3Cg fill='%23145338' fill-opacity='0.06'%3E%3Cpath d='M42 20l-9 16h5l-7 14h8v7h6v-7h8l-7-14h5z'/%3E%3Cpath d='M188 18l-7 13h4l-6 12h6v6h5v-6h6l-6-12h4z'/%3E%3Cpath d='M118 110l-10 18h6l-8 16h9v8h6v-8h9l-8-16h6z'/%3E%3Cpath d='M224 136l-8 14h5l-7 13h7v6h6v-6h7l-7-13h5z'/%3E%3C/g%3E%3Cg fill='%238a5a2b' fill-opacity='0.052' stroke='%238a5a2b' stroke-opacity='0.052' stroke-width='0.7'%3E%3Cg transform='translate(106,36) rotate(-26)'%3E%3Cpath d='M0,-12 C6,-8 8,2 0,10 C-8,2 -6,-8 0,-12 Z'/%3E%3Cpath d='M0,-9 L0,13' fill='none'/%3E%3C/g%3E%3Cg transform='translate(38,142) rotate(32)'%3E%3Cpath d='M0,-11 C5,-7 7,2 0,9 C-7,2 -5,-7 0,-11 Z'/%3E%3Cpath d='M0,-8 L0,12' fill='none'/%3E%3C/g%3E%3Cg transform='translate(174,174) rotate(-18)'%3E%3Cpath d='M0,-10 C5,-6 6,2 0,8 C-6,2 -5,-6 0,-10 Z'/%3E%3Cpath d='M0,-7 L0,11' fill='none'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  --pine-bg-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220'%3E%3Cg fill='%23ffffff' fill-opacity='0.055'%3E%3Cpath d='M42 20l-9 16h5l-7 14h8v7h6v-7h8l-7-14h5z'/%3E%3Cpath d='M188 18l-7 13h4l-6 12h6v6h5v-6h6l-6-12h4z'/%3E%3Cpath d='M118 110l-10 18h6l-8 16h9v8h6v-8h9l-8-16h6z'/%3E%3Cpath d='M224 136l-8 14h5l-7 13h7v6h6v-6h7l-7-13h5z'/%3E%3C/g%3E%3Cg fill='%23f6e4c8' fill-opacity='0.048' stroke='%23f6e4c8' stroke-opacity='0.048' stroke-width='0.7'%3E%3Cg transform='translate(106,36) rotate(-26)'%3E%3Cpath d='M0,-12 C6,-8 8,2 0,10 C-8,2 -6,-8 0,-12 Z'/%3E%3Cpath d='M0,-9 L0,13' fill='none'/%3E%3C/g%3E%3Cg transform='translate(38,142) rotate(32)'%3E%3Cpath d='M0,-11 C5,-7 7,2 0,9 C-7,2 -5,-7 0,-11 Z'/%3E%3Cpath d='M0,-8 L0,12' fill='none'/%3E%3C/g%3E%3Cg transform='translate(174,174) rotate(-18)'%3E%3Cpath d='M0,-10 C5,-6 6,2 0,8 C-6,2 -5,-6 0,-10 Z'/%3E%3Cpath d='M0,-7 L0,11' fill='none'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --pine-bg-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220'%3E%3Cg fill='%23145338' fill-opacity='0.065'%3E%3Cpath d='M42 20l-9 16h5l-7 14h8v7h6v-7h8l-7-14h5z'/%3E%3Cpath d='M188 18l-7 13h4l-6 12h6v6h5v-6h6l-6-12h4z'/%3E%3Cpath d='M118 110l-10 18h6l-8 16h9v8h6v-8h9l-8-16h6z'/%3E%3Cpath d='M224 136l-8 14h5l-7 13h7v6h6v-6h7l-7-13h5z'/%3E%3C/g%3E%3Cg fill='%23c89316' fill-opacity='0.11' stroke='%23b5810f' stroke-opacity='0.13' stroke-width='0.7'%3E%3Cg transform='translate(106,36) rotate(-26)'%3E%3Cpath d='M0,-12 C6,-8 8,2 0,10 C-8,2 -6,-8 0,-12 Z'/%3E%3Cpath d='M0,-9 L0,13' fill='none'/%3E%3C/g%3E%3Cg transform='translate(38,142) rotate(32)'%3E%3Cpath d='M0,-11 C5,-7 7,2 0,9 C-7,2 -5,-7 0,-11 Z'/%3E%3Cpath d='M0,-8 L0,12' fill='none'/%3E%3C/g%3E%3Cg transform='translate(174,174) rotate(-18)'%3E%3Cpath d='M0,-10 C5,-6 6,2 0,8 C-6,2 -5,-6 0,-10 Z'/%3E%3Cpath d='M0,-7 L0,11' fill='none'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --pine-bg-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220'%3E%3Cg fill='%23ffffff' fill-opacity='0.055'%3E%3Cpath d='M42 20l-9 16h5l-7 14h8v7h6v-7h8l-7-14h5z'/%3E%3Cpath d='M188 18l-7 13h4l-6 12h6v6h5v-6h6l-6-12h4z'/%3E%3Cpath d='M118 110l-10 18h6l-8 16h9v8h6v-8h9l-8-16h6z'/%3E%3Cpath d='M224 136l-8 14h5l-7 13h7v6h6v-6h7l-7-13h5z'/%3E%3C/g%3E%3Cg fill='%23f2c94c' fill-opacity='0.095' stroke='%23f2c94c' stroke-opacity='0.11' stroke-width='0.7'%3E%3Cg transform='translate(106,36) rotate(-26)'%3E%3Cpath d='M0,-12 C6,-8 8,2 0,10 C-8,2 -6,-8 0,-12 Z'/%3E%3Cpath d='M0,-9 L0,13' fill='none'/%3E%3C/g%3E%3Cg transform='translate(38,142) rotate(32)'%3E%3Cpath d='M0,-11 C5,-7 7,2 0,9 C-7,2 -5,-7 0,-11 Z'/%3E%3Cpath d='M0,-8 L0,12' fill='none'/%3E%3C/g%3E%3Cg transform='translate(174,174) rotate(-18)'%3E%3Cpath d='M0,-10 C5,-6 6,2 0,8 C-6,2 -5,-6 0,-10 Z'/%3E%3Cpath d='M0,-7 L0,11' fill='none'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* Tasteful, smooth keyframes (balanced liveliness, steady 60 FPS) */
@@ -5741,8 +5741,8 @@ body.hero-ready .stat-pill:nth-child(4) {
 
 /* 2. METRICS SECTION — Soft Grayish-White with Faint Pine Trees & Beech Leaves */
 .metrics-section {
-  background-color: #e7ece9;
-  background-image: var(--pine-bg-light), linear-gradient(180deg, #e7ece9 0%, #edf1ee 52%, #e2e8e4 100%);
+  background-color: #d4dcd7;
+  background-image: var(--pine-bg-light), linear-gradient(180deg, #d4dcd7 0%, #dce3df 52%, #cfd8d3 100%);
   background-repeat: repeat, no-repeat;
   background-size: 260px 220px, 100% 100%;
   color: var(--text-dark);
@@ -5750,8 +5750,8 @@ body.hero-ready .stat-pill:nth-child(4) {
 }
 
 .metric-card {
-  background: #f1f4f2;
-  border: 1px solid rgba(21, 84, 56, 0.16);
+  background: #e2e7e4;
+  border: 1px solid rgba(21, 84, 56, 0.18);
   box-shadow: 0 10px 24px rgba(13, 46, 32, 0.06);
 }
 
@@ -5819,7 +5819,7 @@ body.hero-ready .stat-pill:nth-child(4) {
 .history-section {
   background-color: #113b29;
   background-image: var(--pine-bg-dark),
-    linear-gradient(180deg, #103826 0%, #144530 52%, #113b29 calc(100% - 120px), #2d624a calc(100% - 76px), #7ea393 calc(100% - 36px), #e7ece9 100%);
+    linear-gradient(180deg, #103826 0%, #144530 52%, #113b29 calc(100% - 120px), #2d624a calc(100% - 76px), #749888 calc(100% - 36px), #d4dcd7 100%);
   background-repeat: repeat, no-repeat;
   background-size: 260px 220px, 100% 100%;
   padding: 3.2rem 0 4.8rem;
@@ -5846,8 +5846,8 @@ body.hero-ready .stat-pill:nth-child(4) {
 }
 
 .timeline-card {
-  background: #f1f4f2;
-  border: 1px solid rgba(235, 241, 238, 0.85);
+  background: #e2e7e4;
+  border: 1px solid rgba(215, 224, 219, 0.85);
   box-shadow: 0 12px 26px rgba(5, 24, 15, 0.22);
   transition: transform 0.28s var(--ease-expo), border-color 0.26s ease, box-shadow 0.28s ease;
 }
@@ -5884,9 +5884,9 @@ body.hero-ready .stat-pill:nth-child(4) {
 
 /* 4. PLACES SECTION — Soft Grayish-White with Faint Pine Trees & Beech Leaves */
 .places-section {
-  background-color: #e7ece9;
+  background-color: #d4dcd7;
   background-image: var(--pine-bg-light),
-    linear-gradient(180deg, #e7ece9 0%, #edf1ee 48%, #e2e8e4 100%);
+    linear-gradient(180deg, #d4dcd7 0%, #dce3df 48%, #cfd8d3 100%);
   background-repeat: repeat, no-repeat;
   background-size: 260px 220px, 100% 100%;
   padding: 2.75rem 0 4.5rem;
@@ -5899,14 +5899,14 @@ body.hero-ready .stat-pill:nth-child(4) {
 .districts-gallery-wrap,
 .outdoor-box,
 .outdoor-card {
-  background-color: #f1f4f2;
+  background-color: #e2e7e4;
 }
 
 /* 5. FESTIVALS SECTION — Natural Pine Green Band with Soft Grayish-White Cards */
 .festivals-section {
   background-color: #113b29;
   background-image: var(--pine-bg-dark),
-    linear-gradient(180deg, #e2e8e4 0%, #93b0a2 34px, #32664e 76px, #113b29 124px, #144631 calc(100% - 124px), #32664e calc(100% - 76px), #93b0a2 calc(100% - 34px), #e7ece9 100%);
+    linear-gradient(180deg, #cfd8d3 0%, #89a597 34px, #32664e 76px, #113b29 124px, #144631 calc(100% - 124px), #32664e calc(100% - 76px), #89a597 calc(100% - 34px), #d4dcd7 100%);
   background-repeat: repeat, no-repeat;
   background-size: 260px 220px, 100% 100%;
   color: #f2faf5;
@@ -5933,19 +5933,19 @@ body.hero-ready .stat-pill:nth-child(4) {
 
 .festival-filter-btn {
   color: #1c4a35;
-  background: #f1f4f2;
-  border-color: rgba(235, 241, 238, 0.72);
+  background: #e2e7e4;
+  border-color: rgba(215, 224, 219, 0.85);
 }
 
 .festival-filter-btn.active {
   background: #0b261b;
-  color: #f2f6f3;
+  color: #e6ece8;
   border-color: rgba(255, 255, 255, 0.45);
 }
 
 .festival-card {
-  background: #f1f4f2;
-  border: 1px solid rgba(235, 241, 238, 0.85);
+  background: #e2e7e4;
+  border: 1px solid rgba(215, 224, 219, 0.85);
   box-shadow: 0 12px 24px rgba(5, 22, 14, 0.2);
 }
 
@@ -5957,9 +5957,9 @@ body.hero-ready .stat-pill:nth-child(4) {
 
 /* 6. DISCOVER SECTION — Soft Grayish-White with Faint Pine Trees & Beech Leaves */
 .discover-section {
-  background-color: #e7ece9;
+  background-color: #d4dcd7;
   background-image: var(--pine-bg-light),
-    linear-gradient(180deg, #e7ece9 0%, #edf1ee 36%, #e4eae6 calc(100% - 140px), #b6c8be calc(100% - 88px), #4c7c65 calc(100% - 42px), #113b29 100%);
+    linear-gradient(180deg, #d4dcd7 0%, #dce3df 36%, #d1dad5 calc(100% - 140px), #9fb5a9 calc(100% - 88px), #44745d calc(100% - 42px), #113b29 100%);
   background-repeat: repeat, no-repeat;
   background-size: 260px 220px, 100% 100%;
   padding: 2.75rem 0 5.6rem;
@@ -5969,7 +5969,7 @@ body.hero-ready .stat-pill:nth-child(4) {
 .education-section {
   background-color: #113b29;
   background-image: var(--pine-bg-dark),
-    linear-gradient(180deg, #113b29 0%, #144530 55%, #113b29 calc(100% - 120px), #31644d calc(100% - 76px), #91b0a1 calc(100% - 34px), #e7ece9 100%);
+    linear-gradient(180deg, #113b29 0%, #144530 55%, #113b29 calc(100% - 120px), #31644d calc(100% - 76px), #86a395 calc(100% - 34px), #d4dcd7 100%);
   background-repeat: repeat, no-repeat;
   background-size: 260px 220px, 100% 100%;
   padding: 2.75rem 0 5.2rem;
@@ -5993,9 +5993,9 @@ body.hero-ready .stat-pill:nth-child(4) {
 
 /* 8. ECONOMY SECTION — Soft Grayish-White with Faint Pine Trees & Beech Leaves */
 .economy-section {
-  background-color: #e7ece9;
+  background-color: #d4dcd7;
   background-image: var(--pine-bg-light),
-    linear-gradient(180deg, #e7ece9 0%, #edf1ee 55%, #e1e8e4 calc(100% - 108px), #82a795 calc(100% - 52px), #103524 100%);
+    linear-gradient(180deg, #d4dcd7 0%, #dce3df 55%, #ced7d2 calc(100% - 108px), #789e8b calc(100% - 52px), #103524 100%);
   background-repeat: repeat, no-repeat;
   background-size: 260px 220px, 100% 100%;
   color: var(--text-dark);
@@ -6003,33 +6003,33 @@ body.hero-ready .stat-pill:nth-child(4) {
 }
 
 .economy-explorer {
-  background: #f1f4f2;
-  border: 1px solid rgba(21, 84, 56, 0.16);
+  background: #e2e7e4;
+  border: 1px solid rgba(21, 84, 56, 0.18);
   box-shadow: 0 12px 26px rgba(13, 46, 32, 0.08);
 }
 
 .sector-tab {
   color: #1f4d38;
-  background: #e6ebe8;
-  border: 1px solid rgba(21, 84, 56, 0.16);
+  background: #d6deda;
+  border: 1px solid rgba(21, 84, 56, 0.18);
 }
 
 .sector-tab:hover {
   color: #0f3624;
   border-color: rgba(21, 84, 56, 0.42);
-  background: #dde5e0;
+  background: #cbd5d0;
 }
 
 .sector-tab.active {
   background: #144d34;
-  color: #f1f5f2;
+  color: #e6ece8;
   border-color: #144d34;
   box-shadow: 0 8px 18px rgba(20, 77, 52, 0.22);
 }
 
 .sector-detail-panel {
-  background: #e8edea;
-  border: 1px solid rgba(21, 84, 56, 0.14);
+  background: #d9e0dc;
+  border: 1px solid rgba(21, 84, 56, 0.16);
 }
 
 .sector-kicker {
@@ -6053,8 +6053,8 @@ body.hero-ready .stat-pill:nth-child(4) {
 }
 
 .sector-meters {
-  background: #f1f4f2;
-  border: 1px solid rgba(21, 84, 56, 0.14);
+  background: #e2e7e4;
+  border: 1px solid rgba(21, 84, 56, 0.16);
 }
 
 .sector-meters h4 {
@@ -6070,7 +6070,7 @@ body.hero-ready .stat-pill:nth-child(4) {
 }
 
 .meter-bar {
-  background: #e4efe8;
+  background: #ccd6d0;
 }
 
 .meter-fill {
