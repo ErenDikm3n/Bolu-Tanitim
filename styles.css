@@ -6189,54 +6189,58 @@ body.hero-ready .stat-pill:nth-child(4) {
 }
 
 @media (max-width: 600px) {
+  #place-modal {
+    padding: 0.9rem;
+  }
+
   #place-modal .modal-card {
-    max-height: none;
+    max-height: 90dvh;
     overflow: hidden;
   }
 
   #place-modal .modal-media {
-    height: 155px;
+    height: 225px;
   }
 
   #place-modal .modal-body {
-    padding: 0.95rem 1rem 1.05rem;
+    padding: 1.25rem 1.2rem 1.35rem;
   }
 
   #place-modal .modal-meta-top {
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.5rem;
   }
 
   #place-modal .modal-body h3 {
-    font-size: 1.24rem;
+    font-size: 1.48rem;
     line-height: 1.22;
-    margin-bottom: 0.38rem;
+    margin-bottom: 0.55rem;
   }
 
   #place-modal .modal-body p {
-    font-size: 0.82rem;
-    line-height: 1.46;
-    margin-bottom: 0.75rem;
+    font-size: 0.92rem;
+    line-height: 1.56;
+    margin-bottom: 1.05rem;
   }
 
   #place-modal .modal-highlights-wrap h4 {
-    font-size: 0.82rem;
-    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    margin-bottom: 0.55rem;
   }
 
   #place-modal .modal-highlights-wrap ul {
-    gap: 0.42rem;
+    gap: 0.55rem;
   }
 
   #place-modal .modal-highlights-wrap li {
-    padding: 0.42rem 0.56rem;
-    font-size: 0.74rem;
-    line-height: 1.3;
+    padding: 0.58rem 0.72rem;
+    font-size: 0.82rem;
+    line-height: 1.36;
   }
 }
 
-@media (max-height: 540px) {
+@media (max-height: 680px) {
   #place-modal .modal-card {
-    max-height: 92vh;
+    max-height: 92dvh;
     overflow-y: auto;
   }
 }
