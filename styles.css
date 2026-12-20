@@ -5095,8 +5095,8 @@ body.hero-ready .float-4 {
   }
 
   .timeline-card {
-    padding: 1.08rem 1.12rem;
-    border-radius: 16px;
+    padding: 0.85rem 0.88rem;
+    border-radius: 15px;
     position: relative;
     z-index: 2;
   }
@@ -5104,49 +5104,38 @@ body.hero-ready .float-4 {
   .timeline-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
+    gap: 0.95rem;
   }
 
-  .timeline-row.row-odd,
-  .timeline-row.row-even {
-    grid-template-columns: 1fr;
-    gap: 0.72rem;
+  .timeline-row.row-odd {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.72fr);
+    gap: 0.52rem;
     align-items: stretch;
   }
 
-  .timeline-row .timeline-showcase {
-    order: 1;
+  .timeline-row.row-even {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.55fr);
+    gap: 0.52rem;
+    align-items: stretch;
   }
 
-  .timeline-row .timeline-item {
-    order: 2;
-  }
-
-  .timeline-showcase.from-right {
-    justify-content: flex-end;
-  }
-
-  .timeline-showcase.from-left {
-    justify-content: flex-start;
+  .timeline-showcase {
+    align-items: stretch;
   }
 
   .timeline-showcase-stage {
-    width: 70%;
-    max-width: 236px;
+    width: 100%;
+    max-width: none;
     margin: 0;
-    height: auto;
+    height: 100%;
     transition: transform 2s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, opacity 1.45s ease-out 0.12s;
   }
 
   .timeline-showcase.from-right .timeline-showcase-stage {
-    margin-left: auto;
-    margin-right: 0;
     transform: perspective(760px) translate3d(58px, 14px, 0) rotateY(-18deg) rotateX(4deg) scale(0.86);
   }
 
   .timeline-showcase.from-left .timeline-showcase-stage {
-    margin-left: 0;
-    margin-right: auto;
     transform: perspective(760px) translate3d(-58px, 14px, 0) rotateY(18deg) rotateX(4deg) scale(0.86);
   }
 
@@ -5159,10 +5148,10 @@ body.hero-ready .float-4 {
   }
 
   .timeline-showcase-frame {
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 4 / 3.2;
-    border-radius: 22px;
+    height: 100%;
+    min-height: 158px;
+    aspect-ratio: auto;
+    border-radius: 44px 44px 16px 16px;
   }
 
   .timeline-showcase-stage::after,
@@ -5171,40 +5160,42 @@ body.hero-ready .float-4 {
   }
 
   .timeline-showcase-caption {
-    bottom: 0.48rem;
-    padding: 0.22rem 0.62rem;
-    font-size: 0.66rem;
-    max-width: calc(100% - 1rem);
+    bottom: 0.38rem;
+    padding: 0.16rem 0.42rem;
+    font-size: 0.56rem;
+    max-width: calc(100% - 0.5rem);
     overflow: hidden;
     text-overflow: ellipsis;
     transform: translateX(-50%);
   }
 
   .timeline-dot {
-    width: 28px;
-    height: 28px;
-    font-size: 0.68rem;
-    top: 0.85rem;
-    right: 0.85rem !important;
+    width: 24px;
+    height: 24px;
+    font-size: 0.62rem;
+    top: 0.65rem;
+    right: 0.65rem !important;
     z-index: 4;
   }
 
   .era-badge {
-    font-size: 0.7rem;
-    padding: 0.22rem 0.6rem;
-    margin-right: 2.2rem;
-    margin-bottom: 0.5rem;
+    font-size: 0.64rem;
+    padding: 0.16rem 0.5rem;
+    margin-right: 1.85rem;
+    margin-bottom: 0.38rem;
   }
 
   .timeline-card h3 {
-    font-size: 1.08rem;
-    line-height: 1.28;
-    margin-bottom: 0.45rem;
+    font-size: 0.98rem;
+    line-height: 1.24;
+    margin-bottom: 0.36rem;
+    color: #0b2418;
   }
 
   .timeline-card p {
-    font-size: 0.91rem;
-    line-height: 1.62;
+    font-size: 0.83rem;
+    line-height: 1.48;
+    color: #1b382a;
   }
 
   .place-card {
@@ -5554,15 +5545,32 @@ body.hero-ready .float-4 {
 }
 
 @media (max-width: 360px) {
-  .timeline-row.row-odd,
+  .timeline-row.row-odd {
+    grid-template-columns: minmax(0, 1.52fr) minmax(0, 0.72fr);
+    gap: 0.44rem;
+  }
+
   .timeline-row.row-even {
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.52fr);
+    gap: 0.44rem;
   }
 
   .timeline-showcase-stage {
-    width: 72%;
-    max-width: 206px;
+    width: 100%;
+    max-width: none;
+  }
+
+  .timeline-card {
+    padding: 0.76rem 0.78rem;
+  }
+
+  .timeline-card h3 {
+    font-size: 0.94rem;
+  }
+
+  .timeline-card p {
+    font-size: 0.8rem;
+    line-height: 1.46;
   }
 }
 
