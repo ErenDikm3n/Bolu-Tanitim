@@ -5769,12 +5769,12 @@ body.hero-ready .stat-pill:nth-child(4) {
 
 /* 2. METRICS SECTION — Soft Grayish-White with Faint Pine Trees & Beech Leaves */
 .metrics-section {
-  background-color: #d4dcd7;
-  background-image: var(--pine-bg-light), linear-gradient(180deg, #d4dcd7 0%, #dce3df 52%, #cfd8d3 100%);
-  background-repeat: repeat, no-repeat;
-  background-size: 260px 220px, 100% 100%;
+  background-color: #d6ded9;
+  background-image: var(--pine-bg-light);
+  background-repeat: repeat;
+  background-size: 260px 220px;
   color: var(--text-dark);
-  padding: 3rem 0 3.25rem;
+  padding: 2.75rem 0 3rem;
 }
 
 .metric-card {
@@ -5846,11 +5846,10 @@ body.hero-ready .stat-pill:nth-child(4) {
 /* 3. HISTORY SECTION — Pine Green with Soft Grayish-White Cards */
 .history-section {
   background-color: #113b29;
-  background-image: var(--pine-bg-dark),
-    linear-gradient(180deg, #103826 0%, #144530 52%, #113b29 calc(100% - 120px), #2d624a calc(100% - 76px), #749888 calc(100% - 36px), #d4dcd7 100%);
+  background-image: var(--pine-bg-dark), linear-gradient(180deg, #103826 0%, #13422e 100%);
   background-repeat: repeat, no-repeat;
   background-size: 260px 220px, 100% 100%;
-  padding: 3.2rem 0 4.8rem;
+  padding: 3rem 0 3.25rem;
 }
 
 .history-section .section-header h2 {
@@ -5912,12 +5911,12 @@ body.hero-ready .stat-pill:nth-child(4) {
 
 /* 4. PLACES SECTION — Soft Grayish-White with Faint Pine Trees & Beech Leaves */
 .places-section {
-  background-color: #d4dcd7;
-  background-image: var(--pine-bg-light),
-    linear-gradient(180deg, #d4dcd7 0%, #dce3df 48%, #cfd8d3 100%);
+  margin-top: 0;
+  background-color: #d6ded9;
+  background-image: var(--pine-bg-light), linear-gradient(180deg, #d6ded9 0%, #dbe2de 100%);
   background-repeat: repeat, no-repeat;
   background-size: 260px 220px, 100% 100%;
-  padding: 2.75rem 0 4.5rem;
+  padding: 3rem 0 3.25rem;
 }
 
 .place-card,
@@ -5963,13 +5962,13 @@ body.hero-ready .stat-pill:nth-child(4) {
 
 /* 5. FESTIVALS SECTION — Natural Pine Green Band with Soft Grayish-White Cards */
 .festivals-section {
+  margin-top: 0;
   background-color: #113b29;
-  background-image: var(--pine-bg-dark),
-    linear-gradient(180deg, #cfd8d3 0%, #89a597 34px, #32664e 76px, #113b29 124px, #144631 calc(100% - 124px), #32664e calc(100% - 76px), #89a597 calc(100% - 34px), #d4dcd7 100%);
+  background-image: var(--pine-bg-dark), linear-gradient(180deg, #113b29 0%, #14442f 100%);
   background-repeat: repeat, no-repeat;
   background-size: 260px 220px, 100% 100%;
   color: #f2faf5;
-  padding: 5.5rem 0 5.5rem;
+  padding: 3rem 0 3.25rem;
 }
 
 .festivals-section .section-tag.dark-tag {
@@ -6047,49 +6046,74 @@ body.hero-ready .stat-pill:nth-child(4) {
 
 /* 6. DISCOVER SECTION — Soft Grayish-White with Faint Pine Trees & Beech Leaves */
 .discover-section {
-  background-color: #d4dcd7;
-  background-image: var(--pine-bg-light),
-    linear-gradient(180deg, #d4dcd7 0%, #dce3df 36%, #d1dad5 calc(100% - 140px), #9fb5a9 calc(100% - 88px), #44745d calc(100% - 42px), #113b29 100%);
+  margin-top: 0;
+  background-color: #d6ded9;
+  background-image: var(--pine-bg-light), linear-gradient(180deg, #d6ded9 0%, #dbe2de 100%);
   background-repeat: repeat, no-repeat;
   background-size: 260px 220px, 100% 100%;
-  padding: 2.75rem 0 5.6rem;
+  padding: 3rem 0 3.25rem;
 }
 
 /* 7. EDUCATION SECTION — Pine Green with Faint White Pine Trees & Beech Leaves */
 .education-section {
+  margin-top: 0;
   background-color: #113b29;
-  background-image: var(--pine-bg-dark),
-    linear-gradient(180deg, #113b29 0%, #144530 55%, #113b29 calc(100% - 120px), #31644d calc(100% - 76px), #86a395 calc(100% - 34px), #d4dcd7 100%);
+  background-image: var(--pine-bg-dark), linear-gradient(180deg, #113b29 0%, #13422e 100%);
   background-repeat: repeat, no-repeat;
   background-size: 260px 220px, 100% 100%;
-  padding: 2.75rem 0 5.2rem;
+  padding: 3rem 0 3.25rem;
 }
 
 .spotlight-card {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0c2e1f;
+  border: 1px solid rgba(185, 232, 208, 0.24);
   transition: transform 0.28s var(--ease-expo), background-color 0.26s ease, border-color 0.26s ease;
 }
 
 .spotlight-card:hover {
   transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.12);
+  background: #103a28;
   border-color: rgba(185, 232, 208, 0.5);
+}
+
+.spotlight-card h3 {
+  color: #ffffff;
+}
+
+.spotlight-card p {
+  color: #d4ebe0;
 }
 
 .spotlight-card strong {
   color: #bcebd2;
 }
 
-/* 8. ECONOMY SECTION — Soft Grayish-White with Faint Pine Trees & Beech Leaves */
+/* 8. ECONOMY SECTION — Crisp Stone-Gray with Faint Pine Trees & Beech Leaves */
 .economy-section {
-  background-color: #d4dcd7;
-  background-image: var(--pine-bg-light),
-    linear-gradient(180deg, #d4dcd7 0%, #dce3df 55%, #ced7d2 calc(100% - 108px), #789e8b calc(100% - 52px), #103524 100%);
+  margin-top: 0;
+  background-color: #d6ded9;
+  background-image: var(--pine-bg-light), linear-gradient(180deg, #d6ded9 0%, #dbe2de 100%);
   background-repeat: repeat, no-repeat;
   background-size: 260px 220px, 100% 100%;
   color: var(--text-dark);
-  padding: 2.75rem 0 5.2rem;
+  padding: 3rem 0 3.25rem;
+}
+
+.economy-banner-overlay {
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(6, 24, 16, 0.45) 0%, rgba(6, 24, 16, 0.88) 58%, rgba(6, 24, 16, 0.96) 100%);
+}
+
+.economy-banner-overlay h2 {
+  color: #ffffff;
+}
+
+.economy-banner-overlay h2 em {
+  color: #9ee0be;
+}
+
+.economy-banner-overlay p {
+  color: #e2f2e9;
 }
 
 .economy-explorer {
@@ -6169,44 +6193,27 @@ body.hero-ready .stat-pill:nth-child(4) {
 
 /* 9. FOOTER — Deep Pine Green with Faint White Pine Trees */
 .site-footer {
-  background-color: #103524;
-  background-image: var(--pine-bg-dark), linear-gradient(180deg, #103524 0%, #0b261a 100%);
+  margin-top: 0;
+  background-color: #0f3423;
+  background-image: var(--pine-bg-dark), linear-gradient(180deg, #0f3423 0%, #0a2419 100%);
   background-repeat: repeat, no-repeat;
   background-size: 260px 220px, 100% 100%;
 }
 
-/* Ensure mobile compact padding still lets smooth green/white bands breathe nicely */
+/* Clean compact mobile section padding (no faded gradient buffer needed) */
 @media (max-width: 600px) {
   .hero-title {
     line-height: 1.16;
   }
 
-  .metrics-section {
-    padding: 2rem 0 2.2rem;
-  }
-
-  .history-section {
-    padding: 2.4rem 0 3.8rem;
-  }
-
-  .places-section {
-    padding: 2rem 0 3.2rem;
-  }
-
-  .festivals-section {
-    padding: 4.5rem 0 4.5rem;
-  }
-
-  .discover-section {
-    padding: 2rem 0 4.4rem;
-  }
-
-  .education-section {
-    padding: 2rem 0 4rem;
-  }
-
+  .metrics-section,
+  .history-section,
+  .places-section,
+  .festivals-section,
+  .discover-section,
+  .education-section,
   .economy-section {
-    padding: 2rem 0 4rem;
+    padding: 2rem 0 2.25rem;
   }
 
   .edu-spotlights {

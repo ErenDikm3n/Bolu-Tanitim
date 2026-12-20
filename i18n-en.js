@@ -1112,12 +1112,12 @@ window.BOLU_EN = {
       "Birdwatching & Canyon Trails"
     ],
     outdoorDescs: [
-      "Hike along marked forest trails through pine-and-fir highlands to discover scenic plateaus and waterfall edges. Refreshing mountain air and photo stops make these routes welcoming for hikers of every level.",
-      "Pitch a tent in designated forest campsites or stay by the lakeside in a caravan surrounded by reflections and waterfalls. Stargaze at night and capture misty lakes at sunrise.",
-      "Rent a bike to ride the wide, flat ~7 km loop around Lake Abant, or enjoy a brisk morning jog or walk. Stop along wooden piers and lily-lined shores to unwind.",
-      "Hit ski, snowboard, and sledding runs for all skill levels across the Köroğlu Mountains. At Gerede Arkut Mountain, enjoy cross-country ski trails winding through pine forests.",
-      "Unwind in natural mineral-rich warm thermal pools and benefit from physical therapy and rehabilitation facilities. A year-round favorite for relaxing sore muscles after hiking or skiing.",
-      "Watch migratory birds and shoot wildlife photography from wooden observation towers at Lake Yeniçağa. In Seben Solaklar and Kıbrıscık valleys, explore rock-cut houses and walk canyon trails."
+      "Day hikes along marked forest trails through pine highlands and waterfalls.",
+      "Tent and caravan stays at designated lakeside forest campsites under starry skies.",
+      "Cycling, walking, and morning runs along the flat 7 km loop around Lake Abant.",
+      "Ski and snowboard slopes at Kartalkaya plus forest cross-country trails at Arkut.",
+      "Year-round wellness and recovery in Karacasu's natural mineral-rich thermal pools.",
+      "Birdwatching from wooden towers at Lake Yeniçağa and rock-valley trails in Seben."
     ],
     outdoorFacts: [
       "1,450 m Avg. Alt.", "Marked Highland Trails",
