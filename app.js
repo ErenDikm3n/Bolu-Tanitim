@@ -845,7 +845,7 @@
     modalImg.src = data.img;
     modalImg.alt = data.title;
     modalBadge.textContent = data.badge;
-    modalCoords.textContent = data.coords;
+    if (modalCoords) modalCoords.textContent = data.coords || "";
     modalBestTime.textContent = data.bestTime;
     modalTitle.textContent = data.title;
     modalDesc.textContent = data.desc;

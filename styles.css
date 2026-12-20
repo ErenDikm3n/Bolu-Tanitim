@@ -6147,3 +6147,96 @@ body.hero-ready .stat-pill:nth-child(4) {
     gap: 0.7rem;
   }
 }
+
+/* Place detail modal: no coordinates, fits cleanly in a single view without pointless scrolling */
+#place-modal .modal-card {
+  overflow: hidden;
+}
+
+#place-modal .modal-media {
+  aspect-ratio: auto;
+  height: 235px;
+}
+
+#place-modal .modal-body {
+  padding: 1.3rem 1.5rem 1.4rem;
+}
+
+#place-modal .modal-meta-top {
+  justify-content: flex-start;
+  margin-bottom: 0.45rem;
+}
+
+#place-modal .modal-body h3 {
+  font-size: 1.55rem;
+  line-height: 1.2;
+  margin-bottom: 0.45rem;
+}
+
+#place-modal .modal-body p {
+  font-size: 0.94rem;
+  line-height: 1.54;
+  margin-bottom: 0.95rem;
+}
+
+#place-modal .modal-highlights-wrap h4 {
+  margin-bottom: 0.45rem;
+}
+
+#place-modal .modal-highlights-wrap li {
+  padding: 0.48rem 0.72rem;
+  font-size: 0.84rem;
+}
+
+@media (max-width: 600px) {
+  #place-modal .modal-card {
+    max-height: none;
+    overflow: hidden;
+  }
+
+  #place-modal .modal-media {
+    height: 155px;
+  }
+
+  #place-modal .modal-body {
+    padding: 0.95rem 1rem 1.05rem;
+  }
+
+  #place-modal .modal-meta-top {
+    margin-bottom: 0.35rem;
+  }
+
+  #place-modal .modal-body h3 {
+    font-size: 1.24rem;
+    line-height: 1.22;
+    margin-bottom: 0.38rem;
+  }
+
+  #place-modal .modal-body p {
+    font-size: 0.82rem;
+    line-height: 1.46;
+    margin-bottom: 0.75rem;
+  }
+
+  #place-modal .modal-highlights-wrap h4 {
+    font-size: 0.82rem;
+    margin-bottom: 0.4rem;
+  }
+
+  #place-modal .modal-highlights-wrap ul {
+    gap: 0.42rem;
+  }
+
+  #place-modal .modal-highlights-wrap li {
+    padding: 0.42rem 0.56rem;
+    font-size: 0.74rem;
+    line-height: 1.3;
+  }
+}
+
+@media (max-height: 540px) {
+  #place-modal .modal-card {
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+}
