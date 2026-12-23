@@ -3011,7 +3011,9 @@
     { id: "#bolu-harita", title: "Bolu İlçe ve Doğa Haritası", sub: "14 Nokta & Rota Çizimi", catTr: "Harita", catEn: "Map", kw: "harita map ilceler rota pin" },
     { id: "#mevsim-karsilastir", title: "Aynı Açıdan Mevsim Karşılaştırma", sub: "Canlı Sürgü", catTr: "Görsel", catEn: "Compare", kw: "mevsim karsilastir surgu yaz kis sonbahar" },
     { id: "#outdoor-grid", title: "Doğa Sporları & Açık Hava", sub: "Kamp, Kayak, Termal, Bisiklet", catTr: "Aktivite", catEn: "Outdoor", kw: "doga spor kamp kayak bisiklet trekking termal" },
-    { id: "#ekonomi", title: "Sanayi & Bolu Teknokent", sub: "OSB • Üretim & Ar-Ge", catTr: "Ekonomi", catEn: "Economy", kw: "ekonomi sanayi osb teknokent arge istihdam" }
+    { id: "#ekonomi", title: "Sanayi & Bolu Teknokent", sub: "OSB • Üretim & Ar-Ge", catTr: "Ekonomi", catEn: "Economy", kw: "ekonomi sanayi osb teknokent arge istihdam" },
+    { id: "#spor", title: "Boluspor", sub: "Futbol • Kırmızı Beyaz • 1965", catTr: "Spor", catEn: "Sports", kw: "spor futbol takim kulup stadyum stat ataturk stadyumu mac lig kupa kirmizi beyaz ridvan dilmen recep cetin" },
+    { id: "#diger-sporlar", title: "Voleybol, Hentbol, Hokey & Kayaklı Koşu", sub: "Bolu Belediyespor • Gerede Arkut", catTr: "Spor", catEn: "Sports", kw: "spor voleybol hentbol hokey kayakli kosu belediyespor olimpiyat irem dursun abdullah yilmaz arkut sultanlar ligi" }
   ].forEach((sec, idx) => {
     const secEn = initEn.searchSections && initEn.searchSections[idx] ? initEn.searchSections[idx] : {};
     SEARCH_ITEMS.push({
@@ -3353,6 +3355,23 @@
     applyPairMap(".festival-card > p", d.festivalDescs);
     applyPairMap(".festival-card .festival-tags span", d.festivalTags);
     applyPairMap(".festival-detail-btn", d.festivalTriggers);
+
+    // Sports: Boluspor
+    setTextCached(document.querySelector("#spor .section-tag"), d.sportTag);
+    setTextCached(document.querySelector("#spor .section-header h2"), d.sportTitleHtml, true);
+    setTextCached(document.querySelector("#spor .section-header p"), d.sportDesc);
+    setTextCached(document.querySelector(".sport-media figcaption"), d.sportCaption);
+    setTextCached(document.querySelector(".sport-body h3"), d.sportName);
+    applyPairMap(".sport-lead", d.sportLeads);
+    applyPairMap(".sport-facts dt", d.sportFactLabels);
+    applyPairMap(".sport-facts dd", d.sportFactValues);
+    setTextCached(document.querySelector(".sport-body h4"), d.sportHonoursTitle);
+    applyPairMap(".sport-honours span", d.sportHonours);
+    setTextCached(document.querySelector(".sport-branches h3"), d.sportBranchesTitle);
+    applyPairMap(".sport-branch-kind", d.sportBranchKinds);
+    applyPairMap(".sport-branch h4", d.sportBranchNames);
+    applyPairMap(".sport-branch p", d.sportBranchDescs);
+    setTextCached(document.querySelector(".sport-more"), d.sportMoreHtml, true);
 
     // 9 Districts, Gastronomy & Outdoor Sports
     setTextCached(document.querySelector("#kesfet-bolu .section-tag"), d.discoverTag);

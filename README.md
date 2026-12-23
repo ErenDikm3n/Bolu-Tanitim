@@ -23,6 +23,7 @@ Bolu'nun köklü tarihini, eşsiz doğasını, gezilecek yerlerini, 9 ilçesini,
 - **🗺️ İnteraktif Harita & Gezilecek Yerler:** Kategori filtreleri, etkileşimli rota/harita alanı ve her nokta için görselli detay modalları.
 - **🏘️ 9 İlçesiyle Bolu Vitrini:** Bolu Merkez başta olmak üzere Gerede, Mengen, Mudurnu, Göynük, Seben, Dörtdivan, Yeniçağa ve Kıbrıscık ilçeleri için kartvizit düzeni ve ileri/geri gezilebilen ilçe detay pencereleri.
 - **🍽️ Yöresel Lezzetler Şeridi:** Kaydırılabilir yemek vitrini ve her lezzet için detaylı sunum/köken çekmecesi.
+- **⚽ Spor:** Boluspor’un kısa tanıtımı ve başarıları; kayaklı koşu, voleybol, salon hokeyi ve hentboldan öne çıkanlar.
 - **🎪 Festivaller, Doğa & Eğitim Rehberi:** Yıl boyu şenlik takvimi, filtrelenebilir açık hava aktiviteleri, BAİBÜ eğitim bölümü ve doğaya saygılı sanayi alanları.
 - **🌍 TR / EN Anlık Dil Desteği & Arama:** Sayfayı yenilemeden Türkçe / İngilizce geçişi (`i18n-en.js`), anlık site içi arama ve Bolu hava durumu göstergesi.
 - **📱 Mobil Uyumlu (Responsive) Deneyim:** Sol çekmece (drawer) navigasyon menüsü, okuma ilerleme çubuğu ve akıcı kaydırma optimizasyonları.

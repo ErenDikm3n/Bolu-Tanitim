@@ -10,6 +10,8 @@ window.BOLU_EN = {
 
   // Turkish alt / aria-label / title / meta values -> English
   attributes: {
+    "Spor ve Boluspor": "Sports and Boluspor",
+    "Bolu Atatürk Stadyumu’nun genel görünümü": "General view of Bolu Atatürk Stadium",
     "Bolu’nun tarihi, Abant ve Yedigöller gibi doğa rotaları, 9 ilçesi, mutfağı, BAİBÜ ve sanayisini keşfedin.": "Discover Bolu's history, nature routes such as Abant and Yedigöller, its 9 districts, cuisine, university and industry.",
     "Hızlı Kısayol Menüsü": "Quick shortcuts menu",
     "Bolu Ana Sayfa": "Bolu home page",
@@ -959,12 +961,14 @@ window.BOLU_EN = {
     { title: "Bolu District & Nature Map", sub: "14 Pins & Route Line", kwEn: "map interactive districts nature pins" },
     { title: "Same-Angle Seasonal Comparison", sub: "Live Slider", kwEn: "season comparison slider summer winter autumn" },
     { title: "Outdoor Sports & Nature Trails", sub: "Camping, Ski, Thermal, Cycling", kwEn: "outdoor sports nature hiking trekking camp ski cycling thermal birding" },
-    { title: "Industry & Bolu Technopark", sub: "OIZ • Production & R&D", kwEn: "economy industry oiz technopark employment poultry timber leather" }
+    { title: "Industry & Bolu Technopark", sub: "OIZ • Production & R&D", kwEn: "economy industry oiz technopark employment poultry timber leather" },
+    { title: "Boluspor", sub: "Football • Red & White • 1965", kwEn: "sports football soccer club team stadium league cup red white" },
+    { title: "Volleyball, Handball, Hockey & Cross-Country Skiing", sub: "Bolu Belediyespor • Gerede Arkut", kwEn: "sports volleyball handball indoor hockey cross country skiing olympics" }
   ],
 
   staticDom: {
     brandSubtitles: ["Capital of Green", "City Breathing with Nature"],
-    navLinks: ["Discover", "History", "Places", "Festivals", "Districts & Cuisine", "Education", "Economy"],
+    navLinks: ["Discover", "History", "Places", "Festivals", "Sports", "Districts & Cuisine", "Education", "Economy"],
     navCta: "Plan Route",
     mobileDrawerTitle: "Quick Shortcuts",
     mobileLinks: [
@@ -975,6 +979,7 @@ window.BOLU_EN = {
       "Bolu Map",
       "4-Season Slider",
       "Festivals",
+      "Sports in Bolu",
       "9 Districts",
       "Bolu Cuisine",
       "Outdoor Sports",
@@ -987,6 +992,7 @@ window.BOLU_EN = {
       "History",
       "Nature & Travel",
       "Festivals",
+      "Sports",
       "Districts & Food",
       "Education",
       "Economy"
@@ -1304,7 +1310,7 @@ window.BOLU_EN = {
 
     footerDesc: "With forests spanning every shade of green and a culture uniting science, industry, and nature, Bolu leaves a lasting mark on every heart.",
     footerLinksTitle: "Quick Explore",
-    footerLinks: ["Bolu History", "Places to Visit", "Festivals & Calendar", "9 Districts & Cuisine", "BAİBÜ & Education", "Industry & Economy"],
+    footerLinks: ["Bolu History", "Places to Visit", "Festivals & Calendar", "Sports & Boluspor", "9 Districts & Cuisine", "BAİBÜ & Education", "Industry & Economy"],
     footerQuoteTitle: "From Köroğlu to İzzet Baysal",
     footerQuoteText: "“Where nature's generosity meets the grace of human effort, that place is called Bolu.”",
     footerQuoteSmall: "Turkey's 4th Greenest Province • 65% Forest Cover",
@@ -1319,9 +1325,44 @@ window.BOLU_EN = {
       "Ovmaç Soup (illustrative)",
       "Saray Halva (illustrative)",
       "İzzet Baysal Street",
+      "Bolu Atatürk Stadium",
       "Faculty of Medicine and hospital photos"
     ],
     dishIllustrative: "Illustrative photo",
+
+    sportTag: "SPORTS & CITY PRIDE",
+    sportTitleHtml: "From the Pitch to Snowy Peaks: <em>Sports in Bolu</em>",
+    sportDesc: "From red and white Boluspor to the Olympians of Gerede, the city's standout sports stories.",
+    sportCaption: "Bolu Atatürk Stadium",
+    sportName: "Boluspor Football Club",
+    sportLeads: [
+      "Founded through the merger of Abantspor and Bolu Gençlik. Just five years later the club reached Turkey's top division, and a third-place finish in 1974 took it into European competition.",
+      "The club played 20 top-flight seasons between 1970 and 1992. Rıdvan Dilmen and Recep Çetin were among those who wore the red and white shirt early in their careers."
+    ],
+    sportFactLabels: ["Founded", "Colors", "Stadium", "First Top-Flight Promotion"],
+    sportFactValues: ["28 December 1965", "Red & White", "Bolu Atatürk Stadium", "1970"],
+    sportHonoursTitle: "Highlights",
+    sportHonours: [
+      "Prime Minister's Cup winners",
+      "Third in the top division, the club's best finish",
+      "UEFA Cup first round against Dinamo Bucharest",
+      "Turkish Cup finalists"
+    ],
+    sportBranchesTitle: "Beyond Football",
+    sportBranchKinds: ["CROSS-COUNTRY SKIING", "VOLLEYBALL", "INDOOR HOCKEY", "HANDBALL"],
+    sportBranchNames: [
+      "Mount Arkut, Gerede",
+      "Bolu Belediyespor Women's Volleyball",
+      "Bolu Belediyespor Women's Hockey",
+      "Bolu Belediyespor Women's Handball"
+    ],
+    sportBranchDescs: [
+      "National team athletes train on its internationally registered tracks. İrem Dursun and Abdullah Yılmaz, both raised in Gerede, represented Turkey at the 2026 Winter Olympics.",
+      "Promoted to the Sultanlar Ligi for the first time in 2021, the team spent two seasons in Turkey's top volleyball division.",
+      "Won the Turkish Super League in 2017–18 and, in the same season, the European Challenge 1 tournament unbeaten.",
+      "Topped its group in 2019–20, was declared Women's 2nd League champion and earned promotion to the 1st League."
+    ],
+    sportMoreHtml: 'For skiing, cycling and hiking routes, see the <a href="#outdoor-grid">Outdoor Sports</a> section.',
 
     placeModalHighlightsTitle: "Featured Experiences",
     districtStatLabels: ["Population", "Altitude", "Distance to Center", "Identity"],
