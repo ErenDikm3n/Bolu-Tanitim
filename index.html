@@ -1429,20 +1429,33 @@
         </div>
 
         <article class="sport-card reveal">
-          <figure class="sport-media">
-            <img
-              src="assets/images/boluspor-stadyum.jpg"
-              alt="Bolu Atatürk Stadyumu’nun genel görünümü"
-              width="1280"
-              height="853"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Bolu Atatürk Stadyumu</figcaption>
-          </figure>
+          <div class="sport-photos">
+            <figure>
+              <img
+                src="assets/images/boluspor-stadyum.jpg"
+                alt="Bolu Atatürk Stadyumu’nun genel görünümü"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Bolu Atatürk Stadyumu</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="assets/images/spor-boluspor-otobus.jpg"
+                alt="Şehir merkezinde ilerleyen kırmızı Boluspor takım otobüsü"
+                style="object-position: 50% 62%"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Boluspor takım otobüsü</figcaption>
+            </figure>
+          </div>
 
           <div class="sport-body">
-            <h3>Boluspor Kulübü</h3>
+            <div class="sport-club-head">
+              <img src="assets/images/boluspor-logo.png" alt="Boluspor logosu" width="64" height="64" loading="lazy" decoding="async" />
+              <h3>Boluspor Kulübü</h3>
+            </div>
             <p class="sport-lead">
               Abantspor ile Bolu Gençlik kulüplerinin birleşmesiyle kuruldu. Kuruluşundan yalnızca beş yıl sonra
               Türkiye’nin en üst ligine yükseldi, 1974’te ligi üçüncü bitirerek Avrupa kupalarına katıldı.
@@ -1482,29 +1495,117 @@
         </article>
 
         <div id="diger-sporlar" class="sport-branches reveal">
-          <h3>Futbolun Ötesinde</h3>
-          <ul class="sport-branch-grid">
-            <li class="sport-branch">
-              <span class="sport-branch-kind">KAYAKLI KOŞU</span>
-              <h4>Gerede Arkut Dağı</h4>
-              <p>Uluslararası federasyon tescilli pistlerinde milli sporcular yetişiyor. Gerede’de yetişen İrem Dursun ve Abdullah Yılmaz, 2026 Kış Olimpiyatları’nda Türkiye’yi temsil etti.</p>
-            </li>
-            <li class="sport-branch">
-              <span class="sport-branch-kind">VOLEYBOL</span>
-              <h4>Bolu Belediyespor Kadın Voleybol</h4>
-              <p>2021’de tarihinde ilk kez Sultanlar Ligi’ne yükseldi ve Türkiye’nin en üst voleybol liginde iki sezon mücadele etti.</p>
-            </li>
-            <li class="sport-branch">
-              <span class="sport-branch-kind">SALON HOKEYİ</span>
-              <h4>Bolu Belediyespor Kadın Hokey</h4>
-              <p>2017–18 sezonunda Süper Lig şampiyonu oldu. Aynı sezon Avrupa’da Challenge 1 turnuvasını da namağlup kazandı.</p>
-            </li>
-            <li class="sport-branch">
-              <span class="sport-branch-kind">HENTBOL</span>
-              <h4>Bolu Belediyespor Kadın Hentbol</h4>
-              <p>2019–20 sezonunda grubunu lider bitirdi, Kadınlar 2. Ligi şampiyonu ilan edilerek 1. Lig’e yükseldi.</p>
-            </li>
-          </ul>
+          <div class="sport-branches-head">
+            <h3>Bolu’nun Diğer Sporları</h3>
+            <p>Bir spor dalı seçin ya da oklarla gezinin.</p>
+          </div>
+          <div class="sport-tabs" role="group" aria-label="Spor dalları">
+            <button class="sport-tab is-active" type="button" aria-pressed="true">Voleybol</button>
+            <button class="sport-tab" type="button" aria-pressed="false">Hentbol</button>
+            <button class="sport-tab" type="button" aria-pressed="false">Salon Hokeyi</button>
+            <button class="sport-tab" type="button" aria-pressed="false">Kayaklı Koşu</button>
+            <button class="sport-tab" type="button" aria-pressed="false">Kayak &amp; Snowboard</button>
+          </div>
+          <div id="sport-show" class="sport-show">
+            <article class="sport-slide is-active">
+              <figure>
+                <img
+                  src="assets/images/spor-voleybol.jpg"
+                  alt="2015 Avrupa Oyunları kadınlar voleybol finalinde Türkiye – Polonya maçından bir smaç"
+                  style="object-position: 68% 50%"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Temsili • Türkiye – Polonya, 2015</figcaption>
+              </figure>
+              <div class="sport-slide-body">
+                <span class="sport-branch-kind">Voleybol</span>
+                <h4>Bolu Belediyespor Kadın Voleybol</h4>
+                <p>2021’de tarihinde ilk kez Sultanlar Ligi’ne yükseldi ve Türkiye’nin en üst voleybol liginde iki sezon mücadele etti.</p>
+              </div>
+            </article>
+            <article class="sport-slide">
+              <figure>
+                <img
+                  src="assets/images/spor-hentbol.jpg"
+                  alt="Kadınlar hentbol maçında kale önünde atak"
+                  style="object-position: 42% 60%"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Temsili fotoğraf</figcaption>
+              </figure>
+              <div class="sport-slide-body">
+                <span class="sport-branch-kind">Hentbol</span>
+                <h4>Bolu Belediyespor Kadın Hentbol</h4>
+                <p>2019–20 sezonunda grubunu lider bitirdi, Kadınlar 2. Ligi şampiyonu ilan edilerek 1. Lig’e yükseldi.</p>
+              </div>
+            </article>
+            <article class="sport-slide">
+              <figure>
+                <img
+                  src="assets/images/spor-salon-hokeyi.jpg"
+                  alt="Kadınlar salon hokeyi maçı ve tribünler"
+                  style="object-position: 20% 35%"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Temsili fotoğraf</figcaption>
+              </figure>
+              <div class="sport-slide-body">
+                <span class="sport-branch-kind">Salon Hokeyi</span>
+                <h4>Bolu Belediyespor Kadın Hokey</h4>
+                <p>2017–18 sezonunda Süper Lig şampiyonu oldu. Aynı sezon Avrupa’da Challenge 1 turnuvasını da namağlup kazandı.</p>
+              </div>
+            </article>
+            <article class="sport-slide">
+              <figure>
+                <img
+                  src="assets/images/spor-kayakli-kosu.jpg"
+                  alt="Karlı çam ormanında kayaklı koşu yapan sporcu"
+                  style="object-position: 56% 80%"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Temsili fotoğraf</figcaption>
+              </figure>
+              <div class="sport-slide-body">
+                <span class="sport-branch-kind">Kayaklı Koşu</span>
+                <h4>Gerede Arkut Dağı</h4>
+                <p>Uluslararası federasyon tescilli pistlerinde milli sporcular yetişiyor. Gerede’de yetişen İrem Dursun ve Abdullah Yılmaz, 2026 Kış Olimpiyatları’nda Türkiye’yi temsil etti.</p>
+              </div>
+            </article>
+            <article class="sport-slide">
+              <figure>
+                <img
+                  src="assets/images/spor-kartalkaya-pist.jpg"
+                  alt="Kartalkaya’da karla kaplı kayak pisti ve teleski hattı"
+                  style="object-position: 50% 45%"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Kartalkaya, 2011</figcaption>
+              </figure>
+              <div class="sport-slide-body">
+                <span class="sport-branch-kind">Kayak &amp; Snowboard</span>
+                <h4>Kartalkaya Kayak Merkezi</h4>
+                <p>Köroğlu Dağları’nda, yaklaşık 2.200 metre zirve rakımıyla kayak ve snowboard tutkunlarını ağırlıyor.</p>
+              </div>
+            </article>
+            <div class="sport-show-nav">
+              <button id="sport-prev" class="edu-slider-btn prev" type="button" aria-label="Önceki spor dalı">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <span id="sport-counter" class="mono-text" aria-live="polite">1 / 5</span>
+              <button id="sport-next" class="edu-slider-btn next" type="button" aria-label="Sonraki spor dalı">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
           <p class="sport-more">
             Kayak, bisiklet ve yürüyüş rotaları için <a href="#outdoor-grid">Doğa Sporları</a> bölümüne göz atın.
           </p>
@@ -2429,6 +2530,13 @@
           <li><span class="credit-subject">Saray Helvası (temsili)</span>: <a href="https://commons.wikimedia.org/wiki/File:Un_helva.jpg" target="_blank" rel="noopener noreferrer">Un helva</a>, E4024, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
           <li><span class="credit-subject">İzzet Baysal Caddesi</span>: <a href="https://commons.wikimedia.org/wiki/File:Bolu_Izzet_Baysal_Caddesi_3110.jpg" target="_blank" rel="noopener noreferrer">Bolu Izzet Baysal Caddesi 3110</a>, Dosseman, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
           <li><span class="credit-subject">Bolu Atatürk Stadyumu</span>: <a href="https://commons.wikimedia.org/wiki/File:TR_Bolu_asv2021-10_img15_Atat%C3%BCrk_Stadium.jpg" target="_blank" rel="noopener noreferrer">TR Bolu asv2021-10 img15 Atatürk Stadium</a>, A.Savin, <a href="https://artlibre.org/licence/lal/en" target="_blank" rel="noopener noreferrer">Free Art License</a></li>
+          <li><span class="credit-subject">Boluspor logosu</span>: <a href="https://boluspor.org.tr/boluspor/logo-kullanimi/" target="_blank" rel="noopener noreferrer">Boluspor Kulübü</a></li>
+          <li><span class="credit-subject">Boluspor takım otobüsü</span>: <a href="https://commons.wikimedia.org/wiki/File:Boluspor_tak%C4%B1m_arac%C4%B1.jpg" target="_blank" rel="noopener noreferrer">Boluspor takım aracı</a>, Merhabaviki, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li><span class="credit-subject">Voleybol (temsili)</span>: <a href="https://commons.wikimedia.org/w/index.php?curid=41244607" target="_blank" rel="noopener noreferrer">Final match between Turkey and Poland at the 2015 European Games women's volleyball 3</a>, Interfase, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li><span class="credit-subject">Hentbol (temsili)</span>: <a href="https://commons.wikimedia.org/w/index.php?curid=15012130" target="_blank" rel="noopener noreferrer">VB vs Neistin Faroese Handball Women 2011</a>, Eileen Sandá, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></li>
+          <li><span class="credit-subject">Salon hokeyi (temsili)</span>: <a href="https://commons.wikimedia.org/w/index.php?curid=12857236" target="_blank" rel="noopener noreferrer">50. Deutsche Hallenhockey-Meisterschaften, Halbfinalspiel Damen</a>, BlackIceNRW, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></li>
+          <li><span class="credit-subject">Kayaklı koşu (temsili)</span>: <a href="https://www.flickr.com/photos/10670915@N05/4393566846" target="_blank" rel="noopener noreferrer">Cross Country Skiing</a>, Jeremy Bronson, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></li>
+          <li><span class="credit-subject">Kartalkaya kayak pisti</span>: <a href="https://commons.wikimedia.org/wiki/File:Kartalkaya.jpg" target="_blank" rel="noopener noreferrer">Kartalkaya</a>, Ozge Utan, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></li>
           <li><span class="credit-subject">Tıp Fakültesi ve hastane fotoğrafları</span>: <a href="https://izzetbaysalvakfi.org.tr/" target="_blank" rel="noopener noreferrer">İzzet Baysal Vakfı</a></li>
         </ul>
       </details>

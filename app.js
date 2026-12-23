@@ -1340,6 +1340,46 @@
   });
 
   /* ------------------------------------------------------------------------
+     8B. SPORTS SHOWCASE: EACH PHOTO IS PAIRED WITH ITS OWN TEXT (#diger-sporlar)
+     ------------------------------------------------------------------------ */
+  const sportShow = document.getElementById("sport-show");
+  if (sportShow) {
+    const sportSlides = Array.from(sportShow.querySelectorAll(".sport-slide"));
+    const sportTabs = Array.from(document.querySelectorAll(".sport-tab"));
+    const sportCounter = document.getElementById("sport-counter");
+    let sportIndex = 0;
+
+    const goToSport = (index) => {
+      sportIndex = (index + sportSlides.length) % sportSlides.length;
+      sportSlides.forEach((slide, i) => slide.classList.toggle("is-active", i === sportIndex));
+      sportTabs.forEach((tab, i) => {
+        tab.classList.toggle("is-active", i === sportIndex);
+        tab.setAttribute("aria-pressed", String(i === sportIndex));
+      });
+      sportCounter.textContent = `${sportIndex + 1} / ${sportSlides.length}`;
+    };
+
+    sportTabs.forEach((tab, i) => tab.addEventListener("click", () => goToSport(i)));
+    document.getElementById("sport-prev").addEventListener("click", () => goToSport(sportIndex - 1));
+    document.getElementById("sport-next").addEventListener("click", () => goToSport(sportIndex + 1));
+    sportShow.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      goToSport(sportIndex + (e.key === "ArrowRight" ? 1 : -1));
+    });
+
+    let sportTouch = null;
+    sportShow.addEventListener("touchstart", (e) => { sportTouch = e.changedTouches[0]; }, { passive: true });
+    sportShow.addEventListener("touchend", (e) => {
+      if (!sportTouch) return;
+      const dx = e.changedTouches[0].clientX - sportTouch.clientX;
+      const dy = e.changedTouches[0].clientY - sportTouch.clientY;
+      sportTouch = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) goToSport(sportIndex + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------------
      9. BAİBÜ HERO PHOTO CAROUSEL (5 CAMPUS & HOSPITAL SLIDES)
      ------------------------------------------------------------------------ */
   const EDU_SLIDES = [
@@ -3013,7 +3053,7 @@
     { id: "#outdoor-grid", title: "Doğa Sporları & Açık Hava", sub: "Kamp, Kayak, Termal, Bisiklet", catTr: "Aktivite", catEn: "Outdoor", kw: "doga spor kamp kayak bisiklet trekking termal" },
     { id: "#ekonomi", title: "Sanayi & Bolu Teknokent", sub: "OSB • Üretim & Ar-Ge", catTr: "Ekonomi", catEn: "Economy", kw: "ekonomi sanayi osb teknokent arge istihdam" },
     { id: "#spor", title: "Boluspor", sub: "Futbol • Kırmızı Beyaz • 1965", catTr: "Spor", catEn: "Sports", kw: "spor futbol takim kulup stadyum stat ataturk stadyumu mac lig kupa kirmizi beyaz ridvan dilmen recep cetin" },
-    { id: "#diger-sporlar", title: "Voleybol, Hentbol, Hokey & Kayaklı Koşu", sub: "Bolu Belediyespor • Gerede Arkut", catTr: "Spor", catEn: "Sports", kw: "spor voleybol hentbol hokey kayakli kosu belediyespor olimpiyat irem dursun abdullah yilmaz arkut sultanlar ligi" }
+    { id: "#diger-sporlar", title: "Bolu’nun Diğer Sporları", sub: "Voleybol • Hentbol • Hokey • Kayak", catTr: "Spor", catEn: "Sports", kw: "spor voleybol hentbol hokey kayakli kosu belediyespor olimpiyat irem dursun abdullah yilmaz arkut sultanlar ligi kartalkaya snowboard" }
   ].forEach((sec, idx) => {
     const secEn = initEn.searchSections && initEn.searchSections[idx] ? initEn.searchSections[idx] : {};
     SEARCH_ITEMS.push({
@@ -3360,7 +3400,6 @@
     setTextCached(document.querySelector("#spor .section-tag"), d.sportTag);
     setTextCached(document.querySelector("#spor .section-header h2"), d.sportTitleHtml, true);
     setTextCached(document.querySelector("#spor .section-header p"), d.sportDesc);
-    setTextCached(document.querySelector(".sport-media figcaption"), d.sportCaption);
     setTextCached(document.querySelector(".sport-body h3"), d.sportName);
     applyPairMap(".sport-lead", d.sportLeads);
     applyPairMap(".sport-facts dt", d.sportFactLabels);
@@ -3369,8 +3408,12 @@
     applyPairMap(".sport-honours span", d.sportHonours);
     setTextCached(document.querySelector(".sport-branches h3"), d.sportBranchesTitle);
     applyPairMap(".sport-branch-kind", d.sportBranchKinds);
-    applyPairMap(".sport-branch h4", d.sportBranchNames);
-    applyPairMap(".sport-branch p", d.sportBranchDescs);
+    setTextCached(document.querySelector(".sport-branches-head p"), d.sportBranchesHint);
+    applyPairMap(".sport-tab", d.sportBranchKinds);
+    applyPairMap(".sport-slide h4", d.sportBranchNames);
+    applyPairMap(".sport-slide-body p", d.sportBranchDescs);
+    applyPairMap(".sport-slide figcaption", d.sportPhotoNotes);
+    applyPairMap(".sport-photos figcaption", d.sportClubCaptions);
     setTextCached(document.querySelector(".sport-more"), d.sportMoreHtml, true);
 
     // 9 Districts, Gastronomy & Outdoor Sports

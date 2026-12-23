@@ -77,6 +77,16 @@ window.BOLU_EN = {
     "Lezzet kartını kapat": "Close dish card",
     "Doğa Sporu Kategorileri": "Outdoor sport categories",
     "BAİBÜ Üniversite Fotoğraf Galerisi": "BAİBÜ university photo gallery",
+    "Spor dalları": "Sports",
+    "Önceki spor dalı": "Previous sport",
+    "Sonraki spor dalı": "Next sport",
+    "Boluspor logosu": "Boluspor logo",
+    "Şehir merkezinde ilerleyen kırmızı Boluspor takım otobüsü": "The red Boluspor team bus driving through the city center",
+    "2015 Avrupa Oyunları kadınlar voleybol finalinde Türkiye – Polonya maçından bir smaç": "A spike in the Turkey vs Poland women’s volleyball final at the 2015 European Games",
+    "Kadınlar hentbol maçında kale önünde atak": "An attack in front of goal in a women’s handball match",
+    "Kadınlar salon hokeyi maçı ve tribünler": "A women’s indoor hockey match and its crowd",
+    "Karlı çam ormanında kayaklı koşu yapan sporcu": "A cross-country skier in a snowy pine forest",
+    "Kartalkaya’da karla kaplı kayak pisti ve teleski hattı": "Snow-covered ski slope and lift line at Kartalkaya",
     "Önceki üniversite fotoğrafı": "Previous university photo",
     "Sonraki üniversite fotoğrafı": "Next university photo",
     "Üniversite fotoğrafları": "University photos",
@@ -963,7 +973,7 @@ window.BOLU_EN = {
     { title: "Outdoor Sports & Nature Trails", sub: "Camping, Ski, Thermal, Cycling", kwEn: "outdoor sports nature hiking trekking camp ski cycling thermal birding" },
     { title: "Industry & Bolu Technopark", sub: "OIZ • Production & R&D", kwEn: "economy industry oiz technopark employment poultry timber leather" },
     { title: "Boluspor", sub: "Football • Red & White • 1965", kwEn: "sports football soccer club team stadium league cup red white" },
-    { title: "Volleyball, Handball, Hockey & Cross-Country Skiing", sub: "Bolu Belediyespor • Gerede Arkut", kwEn: "sports volleyball handball indoor hockey cross country skiing olympics" }
+    { title: "Other Sports in Bolu", sub: "Volleyball • Handball • Hockey • Skiing", kwEn: "sports volleyball handball indoor hockey cross country skiing olympics" }
   ],
 
   staticDom: {
@@ -1326,6 +1336,13 @@ window.BOLU_EN = {
       "Saray Halva (illustrative)",
       "İzzet Baysal Street",
       "Bolu Atatürk Stadium",
+      "Boluspor logo",
+      "Boluspor team bus",
+      "Volleyball (illustrative)",
+      "Handball (illustrative)",
+      "Indoor hockey (illustrative)",
+      "Cross-country skiing (illustrative)",
+      "Kartalkaya ski slope",
       "Faculty of Medicine and hospital photos"
     ],
     dishIllustrative: "Illustrative photo",
@@ -1333,7 +1350,7 @@ window.BOLU_EN = {
     sportTag: "SPORTS & CITY PRIDE",
     sportTitleHtml: "From the Pitch to Snowy Peaks: <em>Sports in Bolu</em>",
     sportDesc: "From red and white Boluspor to the Olympians of Gerede, the city's standout sports stories.",
-    sportCaption: "Bolu Atatürk Stadium",
+    sportClubCaptions: ["Bolu Atatürk Stadium", "Boluspor team bus"],
     sportName: "Boluspor Football Club",
     sportLeads: [
       "Founded through the merger of Abantspor and Bolu Gençlik. Just five years later the club reached Turkey's top division, and a third-place finish in 1974 took it into European competition.",
@@ -1348,19 +1365,35 @@ window.BOLU_EN = {
       "UEFA Cup first round against Dinamo Bucharest",
       "Turkish Cup finalists"
     ],
-    sportBranchesTitle: "Beyond Football",
-    sportBranchKinds: ["CROSS-COUNTRY SKIING", "VOLLEYBALL", "INDOOR HOCKEY", "HANDBALL"],
+    sportBranchesTitle: "Other Sports in Bolu",
+    sportBranchesHint: "Pick a sport or browse with the arrows.",
+    sportBranchKinds: [
+      "Volleyball",
+      "Handball",
+      "Indoor Hockey",
+      "Cross-Country Skiing",
+      "Skiing & Snowboarding"
+    ],
     sportBranchNames: [
-      "Mount Arkut, Gerede",
       "Bolu Belediyespor Women's Volleyball",
+      "Bolu Belediyespor Women's Handball",
       "Bolu Belediyespor Women's Hockey",
-      "Bolu Belediyespor Women's Handball"
+      "Mount Arkut, Gerede",
+      "Kartalkaya Ski Resort"
     ],
     sportBranchDescs: [
-      "National team athletes train on its internationally registered tracks. İrem Dursun and Abdullah Yılmaz, both raised in Gerede, represented Turkey at the 2026 Winter Olympics.",
       "Promoted to the Sultanlar Ligi for the first time in 2021, the team spent two seasons in Turkey's top volleyball division.",
+      "Topped its group in 2019–20, was declared Women's 2nd League champion and earned promotion to the 1st League.",
       "Won the Turkish Super League in 2017–18 and, in the same season, the European Challenge 1 tournament unbeaten.",
-      "Topped its group in 2019–20, was declared Women's 2nd League champion and earned promotion to the 1st League."
+      "National team athletes train on its internationally registered tracks. İrem Dursun and Abdullah Yılmaz, both raised in Gerede, represented Turkey at the 2026 Winter Olympics.",
+      "High in the Köroğlu Mountains, with a summit of about 2,200 meters, it welcomes skiers and snowboarders."
+    ],
+    sportPhotoNotes: [
+      "Illustrative • Turkey vs Poland, 2015",
+      "Illustrative photo",
+      "Illustrative photo",
+      "Illustrative photo",
+      "Kartalkaya, 2011"
     ],
     sportMoreHtml: 'For skiing, cycling and hiking routes, see the <a href="#outdoor-grid">Outdoor Sports</a> section.',
 
