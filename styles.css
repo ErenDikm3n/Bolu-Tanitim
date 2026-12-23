@@ -12,6 +12,8 @@
   --forest-700: #194d36;
 
   /* Emerald Accents */
+  --emerald-100: #d1fae5;
+  --emerald-200: #a7f3d0;
   --emerald-300: #6ee7b7;
   --emerald-400: #34d399;
   --emerald-500: #10b981;
@@ -710,13 +712,16 @@ a {
   transform: translateY(-10px) scale(0.98);
   pointer-events: none;
   z-index: 940;
-  transition: opacity 0.22s ease, transform 0.22s var(--ease-expo);
+  visibility: hidden;
+  transition: opacity 0.22s ease, transform 0.22s var(--ease-expo), visibility 0s 0.22s;
 }
 
 .mobile-drawer.is-open {
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 .mobile-drawer-head {
@@ -3940,13 +3945,16 @@ body.hero-ready .float-4 {
   grid-template-rows: 0fr;
   opacity: 0;
   margin-top: 0;
-  transition: grid-template-rows 0.52s var(--ease-expo), opacity 0.38s ease, margin-top 0.4s var(--ease-expo);
+  transition: grid-template-rows 0.52s var(--ease-expo), opacity 0.38s ease, margin-top 0.4s var(--ease-expo), visibility 0s 0.52s;
+  visibility: hidden;
 }
 
 .dish-drawer.is-open {
   grid-template-rows: 1fr;
   opacity: 1;
   margin-top: 1.25rem;
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 .dish-drawer-inner {
@@ -4056,6 +4064,11 @@ body.hero-ready .float-4 {
   border: 1px solid rgba(52, 211, 153, 0.26);
   padding: 0.34rem 0.75rem;
   border-radius: 999px;
+}
+
+.dish-illustrative-note {
+  font-size: 0.75rem;
+  color: var(--text-light-muted);
 }
 
 .dish-info-col {
@@ -4509,12 +4522,15 @@ body.hero-ready .float-4 {
   padding: 1.25rem;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s 0.25s;
 }
 
 .modal-backdrop.is-open {
   opacity: 1;
   pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 .modal-card {
@@ -4815,8 +4831,8 @@ body.hero-ready .float-4 {
   }
 
   #mobile-menu-toggle {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
   }
 
   .brand-emblem {
@@ -6477,5 +6493,83 @@ body.hero-ready .stat-pill:nth-child(4) {
 
   .shortcut-arrow {
     display: none;
+  }
+}
+
+/* Photo credits in the footer */
+.photo-credits {
+  padding-top: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--text-light-muted);
+}
+
+.photo-credits summary {
+  width: fit-content;
+  padding: 0.4rem 0;
+  cursor: pointer;
+}
+
+.photo-credits ul {
+  margin-top: 0.4rem;
+  padding-left: 1.1rem;
+}
+
+.photo-credits a {
+  color: var(--emerald-300);
+  text-decoration: underline;
+}
+
+/* Mobile legibility: 11px text floor and comfortable tap targets */
+@media (max-width: 600px) {
+  .era-badge,
+  .timeline-showcase-caption,
+  .place-card .place-badge,
+  .place-card .place-season-tag,
+  .place-card .place-meta,
+  .compare-label,
+  .district-photo-card .district-card-tag,
+  .district-photo-card .district-card-meta,
+  .district-photo-card .district-card-cta,
+  .outdoor-card .diff-badge,
+  .outdoor-card .season-pill-mini,
+  .outdoor-card .outdoor-loc,
+  .outdoor-card .outdoor-facts,
+  .outdoor-card .outdoor-facts span,
+  .outdoor-card .outdoor-tip-cue,
+  .outdoor-card .outdoor-tip-inner,
+  .outdoor-card .outdoor-tip-inner p {
+    font-size: 0.6875rem;
+  }
+
+  .filter-btn,
+  .map-filter-btn,
+  .festival-filter-btn,
+  .outdoor-filter-btn,
+  .detail-trigger,
+  .festival-detail-btn,
+  .lang-toggle {
+    min-height: 36px;
+  }
+
+  .mobile-drawer-close,
+  .strip-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .places-grid .place-card .place-meta,
+  .places-grid .place-card .place-meta > span {
+    font-size: 0.6875rem;
+  }
+
+  /* Larger invisible touch area around the tiny carousel dots */
+  .edu-slider-dot {
+    position: relative;
+  }
+
+  .edu-slider-dot::after {
+    content: "";
+    position: absolute;
+    inset: -14px -4px;
   }
 }

@@ -16,6 +16,50 @@
   }
 
   /* ------------------------------------------------------------------------
+     0. DIALOG FOCUS MANAGEMENT (MOVE IN, TRAP TAB, RESTORE ON CLOSE)
+     ------------------------------------------------------------------------ */
+  let dialogReturnFocus = null;
+
+  function showDialog(dialog, focusTarget) {
+    const wasOpen = dialog.classList.contains("is-open");
+    if (!wasOpen) dialogReturnFocus = document.activeElement;
+    dialog.classList.add("is-open");
+    dialog.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if (!wasOpen && focusTarget) focusTarget.focus({ preventScroll: true });
+  }
+
+  function hideDialog(dialog) {
+    dialog.classList.remove("is-open");
+    dialog.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (dialogReturnFocus && dialogReturnFocus.isConnected) {
+      dialogReturnFocus.focus({ preventScroll: true });
+    }
+    dialogReturnFocus = null;
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const dialog = document.querySelector(".modal-backdrop.is-open");
+    if (!dialog) return;
+    const items = Array.from(dialog.querySelectorAll("button, a[href]"));
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (!dialog.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    } else if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  /* ------------------------------------------------------------------------
      1. PRELOADER & HERO REVEAL
      ------------------------------------------------------------------------ */
   const preloader = document.getElementById("preloader");
@@ -321,10 +365,16 @@
 
   function setDrawerOpen(isOpen) {
     if (!mobileToggle || !mobileDrawer) return;
+    const focusWasInside = mobileDrawer.contains(document.activeElement);
     mobileToggle.classList.toggle("is-open", isOpen);
     mobileDrawer.classList.toggle("is-open", isOpen);
     mobileToggle.setAttribute("aria-expanded", String(isOpen));
     mobileDrawer.setAttribute("aria-hidden", String(!isOpen));
+    if (isOpen && mobileDrawerClose) {
+      mobileDrawerClose.focus({ preventScroll: true });
+    } else if (!isOpen && focusWasInside) {
+      mobileToggle.focus({ preventScroll: true });
+    }
   }
 
   if (mobileToggle && mobileDrawer) {
@@ -857,9 +907,7 @@
     modalDesc.textContent = data.desc;
     modalHighlights.innerHTML = data.highlights.map((item) => `<li>✓ ${item}</li>`).join("");
 
-    modalBackdrop.classList.add("is-open");
-    modalBackdrop.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    showDialog(modalBackdrop, modalCloseBtn);
   }
 
   function openPlaceModal(key) {
@@ -874,13 +922,11 @@
   }
 
   function closePlaceModal() {
-    if (!modalBackdrop) return;
+    if (!modalBackdrop || !modalBackdrop.classList.contains("is-open")) return;
     activePlaceModalKey = null;
     activeEduPhotoKey = null;
     activeFestivalModalKey = null;
-    modalBackdrop.classList.remove("is-open");
-    modalBackdrop.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    hideDialog(modalBackdrop);
   }
 
   document.querySelectorAll(".detail-trigger").forEach((btn) => {
@@ -1477,7 +1523,7 @@
       ]
     },
     yasam: {
-      img: "https://commons.wikimedia.org/wiki/Special:FilePath/Bolu_Izzet_Baysal_Caddesi_3110.jpg?width=1280",
+      img: "assets/images/izzet-baysal-caddesi.jpg",
       fallback: "assets/images/hero-golcuk.jpg",
       alt: "Bolu İzzet Baysal Caddesi ve şehirdeki öğrenci sosyal yaşamı",
       caption: "İzzet Baysal Caddesi, Bolu",
@@ -2327,16 +2373,12 @@
       districtModalCounter.textContent = `${idx + 1} / ${DISTRICTS_ORDER.length}`;
     }
 
-    districtModal.classList.add("is-open");
-    districtModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    showDialog(districtModal, districtModalClose);
   }
 
   function closeDistrictModal() {
     if (!districtModal || !districtModal.classList.contains("is-open")) return;
-    districtModal.classList.remove("is-open");
-    districtModal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    hideDialog(districtModal);
   }
 
   districtPhotoCards.forEach((card) => {
@@ -2406,8 +2448,9 @@
   const DISHES_DATA = {
     "abant-kebabi": {
       name: "Abant Kebabı",
-      img: "https://commons.wikimedia.org/wiki/Special:FilePath/Patl%C4%B1can_kebap.jpg?width=960",
-      fallback: "assets/images/goynuk-mudurnu.jpg",
+      img: "assets/images/dish-abant-kebabi.jpg",
+      fallback: "assets/images/dish-abant-kebabi.jpg",
+      illustrative: true,
       origin: "Bolu Merkez & Abant",
       category: "Saray & Doğa Mutfağı",
       serving: "Taş Fırında Güveç Sunumu",
@@ -2416,8 +2459,9 @@
     },
     "bolu-koftesi": {
       name: "Bolu Köftesi",
-      img: "https://commons.wikimedia.org/wiki/Special:FilePath/Sultanahmet_K%C3%B6ftesi.jpg?width=960",
-      fallback: "assets/images/goynuk-mudurnu.jpg",
+      img: "assets/images/dish-bolu-koftesi.jpg",
+      fallback: "assets/images/dish-bolu-koftesi.jpg",
+      illustrative: true,
       origin: "Bolu Merkez",
       category: "Izgara Klasiği",
       serving: "Köz Biber & Piyaz Eşliğinde",
@@ -2426,8 +2470,9 @@
     },
     "mengen-pilavi": {
       name: "Mengen Pilavı",
-      img: "https://commons.wikimedia.org/wiki/Special:FilePath/Plov_with_lamb_and_carrots_in_ceramic_bowl.jpg?width=960",
-      fallback: "assets/images/goynuk-mudurnu.jpg",
+      img: "assets/images/dish-mengen-pilavi.jpg",
+      fallback: "assets/images/dish-mengen-pilavi.jpg",
+      illustrative: true,
       origin: "Mengen (Aşçılığın Başkenti)",
       category: "Osmanlı Saray Mirası",
       serving: "Bakır Sahan & Tereyağlı Sunum",
@@ -2436,8 +2481,9 @@
     },
     "ovmac-corbasi": {
       name: "Ovmaç Çorbası",
-      img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tarhana_%C3%A7orbas%C4%B1.jpg?width=960",
-      fallback: "assets/images/goynuk-mudurnu.jpg",
+      img: "assets/images/dish-ovmac-corbasi.jpg",
+      fallback: "assets/images/dish-ovmac-corbasi.jpg",
+      illustrative: true,
       origin: "Bolu & Batı Karadeniz Köyleri",
       category: "Geleneksel Köy Çorbası",
       serving: "Kızgın Tereyağlı Nane Sosuyla",
@@ -2466,8 +2512,9 @@
     },
     "saray-helvasi": {
       name: "Saray Helvası",
-      img: "https://commons.wikimedia.org/wiki/Special:FilePath/Un_helva.jpg?width=960",
-      fallback: "assets/images/goynuk-mudurnu.jpg",
+      img: "assets/images/dish-saray-helvasi.jpg",
+      fallback: "assets/images/dish-saray-helvasi.jpg",
+      illustrative: true,
       origin: "Mudurnu",
       category: "Coğrafi İşaretli Saray Tatlısı",
       serving: "Kare Dilimlerde Çay Yanında",
@@ -2490,6 +2537,7 @@
   const dishDetailCard = document.getElementById("dish-detail-card");
   const dishPhoto = document.getElementById("dish-photo");
   const dishServing = document.getElementById("dish-serving");
+  const dishIllustrative = document.getElementById("dish-illustrative");
   const dishOrigin = document.getElementById("dish-origin");
   const dishCategory = document.getElementById("dish-category");
   const dishName = document.getElementById("dish-name");
@@ -2566,6 +2614,7 @@
     }
 
     if (dishServing) dishServing.textContent = data.serving;
+    if (dishIllustrative) dishIllustrative.hidden = !data.illustrative;
     if (dishOrigin) dishOrigin.textContent = data.origin;
     if (dishCategory) dishCategory.textContent = data.category;
     if (dishName) dishName.textContent = data.name;
@@ -2589,6 +2638,10 @@
 
   function closeDishDrawer() {
     if (!dishDrawer) return;
+    if (dishDrawer.contains(document.activeElement)) {
+      const chip = Array.from(dishChips).find((c) => c.dataset.dish === activeDishKey);
+      if (chip) chip.focus({ preventScroll: true });
+    }
     activeDishKey = null;
     dishDrawer.classList.remove("is-open");
     dishDrawer.setAttribute("aria-hidden", "true");
@@ -2867,6 +2920,7 @@
 
   function normTr(str) {
     return (str || "")
+      .normalize("NFC")
       .replace(/İ/g, "i")
       .replace(/I/g, "i")
       .toLowerCase()
@@ -2876,6 +2930,11 @@
       .replace(/ö/g, "o")
       .replace(/ş/g, "s")
       .replace(/ü/g, "u");
+  }
+
+  // Turkish consonant softening: "kebap" must also find "kebabı", "ağaç" -> "ağacı"
+  function foldSearch(str) {
+    return normTr(str).replace(/p/g, "b").replace(/t/g, "d").replace(/k/g, "g");
   }
 
   const SEARCH_ITEMS = [];
@@ -2968,6 +3027,23 @@
     });
   });
 
+  SEARCH_ITEMS.forEach((it) => {
+    it.foldTitles = [foldSearch(it.title), foldSearch(it.titleEn)];
+    it.foldText = foldSearch(`${it.title} ${it.titleEn} ${it.sub} ${it.subEn} ${it.keywords}`);
+  });
+
+  // Higher is better, 0 means no match. Title matches always outrank description matches.
+  function scoreSearchItem(it, query) {
+    const q = foldSearch(query).replace(/\s+/g, " ").trim();
+    const words = q.split(" ");
+    const compact = q.replace(/ /g, "");
+    if (it.foldTitles.includes(q)) return 5;
+    if (it.foldTitles.some((t) => t.startsWith(q))) return 4;
+    if (it.foldTitles.some((t) => words.every((w) => t.includes(w)))) return 3;
+    if (compact.length > 2 && it.foldTitles.some((t) => t.replace(/ /g, "").includes(compact))) return 2;
+    return words.every((w) => it.foldText.includes(w)) ? 1 : 0;
+  }
+
   let searchFocusedIdx = -1;
   let currentMatches = [];
 
@@ -3009,7 +3085,11 @@
         SEARCH_ITEMS.find((i) => i.key === "sonbahar" && i.type === "festival")
       ].filter(Boolean);
     } else {
-      currentMatches = SEARCH_ITEMS.filter((it) => it.keywords.includes(q)).slice(0, 8);
+      currentMatches = SEARCH_ITEMS.map((it) => ({ it, score: scoreSearchItem(it, q) }))
+        .filter((m) => m.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 8)
+        .map((m) => m.it);
     }
 
     searchFocusedIdx = -1;
@@ -3089,7 +3169,7 @@
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      if (searchInput) {
+      if (searchInput && !document.querySelector(".modal-backdrop.is-open")) {
         searchInput.focus();
         searchInput.select();
       }
@@ -3121,6 +3201,29 @@
     const els = document.querySelectorAll(selector);
     els.forEach((el, idx) => {
       if (list[idx] !== undefined) setTextCached(el, list[idx], useHtml);
+    });
+  }
+
+  const TR_ATTR_CACHE = new WeakMap();
+
+  // Swaps Turkish alt / aria-label / title / content values using the dictionary
+  function applyAttributeTranslations(dict) {
+    if (!dict) return;
+    document.querySelectorAll('[aria-label], [title], img[alt], meta[name="description"]').forEach((el) => {
+      ["aria-label", "title", "alt", "content"].forEach((attr) => {
+        const cache = TR_ATTR_CACHE.get(el) || {};
+        if (currentLang === "en") {
+          const value = el.getAttribute(attr);
+          if (value && dict[value]) {
+            cache[attr] = value;
+            TR_ATTR_CACHE.set(el, cache);
+            el.setAttribute(attr, dict[value]);
+          }
+        } else if (cache[attr]) {
+          el.setAttribute(attr, cache[attr]);
+          delete cache[attr];
+        }
+      });
     });
   }
 
@@ -3172,6 +3275,8 @@
     if (searchInput) {
       searchInput.placeholder = currentLang === "en" ? "Search Bolu..." : "Bolu’da ara...";
     }
+
+    applyAttributeTranslations(en.attributes);
 
     // Header, Mobile Drawer & Section Dots
     applyPairMap(".brand-text small", d.brandSubtitles);
@@ -3293,7 +3398,7 @@
     applyPairMap(".edu-gallery-card strong", d.eduGalleryStrong);
     applyPairMap(".edu-gallery-card small", d.eduGallerySmall);
     applyPairMap(".spotlight-card h3", d.spotlightTitles);
-    applyPairMap(".spotlight-card p", d.spotlightDescs);
+    applyPairMap(".spotlight-card p", d.spotlightDescs, true);
 
     // Economy & Sectors
     setTextCached(document.querySelector("#ekonomi .section-tag"), d.econTag);
@@ -3310,6 +3415,10 @@
     setTextCached(document.querySelector(".footer-quote blockquote"), d.footerQuoteText);
     setTextCached(document.querySelector(".footer-quote small"), d.footerQuoteSmall);
     applyPairMap(".footer-bottom span", d.footerBottom);
+    setTextCached(document.querySelector(".photo-credits summary"), d.creditsTitle);
+    setTextCached(document.querySelector(".photo-credits p"), d.creditsNote);
+    applyPairMap(".photo-credits .credit-subject", d.creditSubjects);
+    setTextCached(dishIllustrative, d.dishIllustrative);
 
     setTextCached(document.querySelector("#place-modal .modal-highlights-wrap h4"), d.placeModalHighlightsTitle);
     applyPairMap("#district-modal .district-stat-item small", d.districtStatLabels);

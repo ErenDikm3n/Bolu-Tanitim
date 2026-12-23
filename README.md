@@ -54,6 +54,12 @@ Bolu/
 
 ---
 
+## 📷 Fotoğraf Kaynakları
+
+Wikimedia Commons görsellerinin yazar ve lisans bilgileri sitenin alt bilgisindeki **Fotoğraf Kaynakları** bölümünde yer alır. Abant Kebabı, Bolu Köftesi, Mengen Pilavı, Ovmaç Çorbası ve Saray Helvası fotoğrafları temsilidir.
+
+---
+
 ## 🚀 Yerelde Çalıştırma
 
 Projeyi bilgisayarında çalıştırmak için:
