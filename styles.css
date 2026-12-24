@@ -1352,7 +1352,8 @@ body.hero-ready .float-4 {
 
 .is-visible {
   opacity: 1 !important;
-  transform: translate3d(0, 0, 0) !important;
+  /* 2D on purpose: translate3d would keep a GPU layer for every revealed card */
+  transform: translate(0, 0) !important;
 }
 
 .section-header.reveal .section-tag,
@@ -1375,7 +1376,7 @@ body.hero-ready .float-4 {
 .section-header.reveal.is-visible h2,
 .section-header.reveal.is-visible p {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate(0, 0);
 }
 
 /* Editorial Kinetic City Identity Ribbon */
