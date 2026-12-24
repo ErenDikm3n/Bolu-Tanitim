@@ -20,13 +20,80 @@
      ------------------------------------------------------------------------ */
   let dialogReturnFocus = null;
 
+  // The browser's back button closes what is open instead of leaving the site.
+  // Each open layer has one history entry; history.state.overlay counts them.
+  const overlays = [];
+  let overlaySyncTimer = null;
+  let overlayMoving = false;
+
+  function openOverlays() {
+    return overlays.filter((layer) => layer.isOpen());
+  }
+
+  function overlayDepth() {
+    return (history.state && history.state.overlay) || 0;
+  }
+
+  function syncOverlayHistory() {
+    if (overlayMoving) return;
+    const open = openOverlays().length;
+    let depth = overlayDepth();
+    if (open < depth) {
+      overlayMoving = true;
+      history.go(open - depth);
+      return;
+    }
+    if (open > depth) {
+      // Keep the page where it is when the entry below is restored
+      history.scrollRestoration = "manual";
+      if (!history.state) history.replaceState({ overlay: 0 }, "");
+      while (depth < open) history.pushState({ overlay: ++depth }, "");
+    }
+  }
+
+  // Deferred, so closing one window and opening another in one step needs no history change
+  function overlayChanged() {
+    clearTimeout(overlaySyncTimer);
+    overlaySyncTimer = setTimeout(syncOverlayHistory, 0);
+  }
+
+  window.addEventListener("popstate", (e) => {
+    if (!e.state || typeof e.state.overlay !== "number") return; // an ordinary #link
+    if (overlayMoving) {
+      overlayMoving = false;
+    } else {
+      openOverlays().reverse().slice(0, Math.max(0, openOverlays().length - e.state.overlay)).forEach((layer) => layer.close());
+    }
+    if (!e.state.overlay) history.scrollRestoration = "auto";
+    overlayChanged();
+  });
+
+  // Fade and arrow at the bottom of a window while part of its text is below the edge
+  document.querySelectorAll(".modal-card").forEach((card) => {
+    const more = document.createElement("div");
+    more.className = "modal-more";
+    more.setAttribute("aria-hidden", "true");
+    more.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+    card.appendChild(more);
+    const update = () => more.classList.toggle("is-on", card.scrollHeight - card.scrollTop - card.clientHeight > 12);
+    card.addEventListener("scroll", update, { passive: true });
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(update);
+      observer.observe(card);
+      Array.from(card.children).forEach((child) => observer.observe(child));
+    }
+  });
+
   function showDialog(dialog, focusTarget) {
+    const card = dialog.querySelector(".modal-card");
     const wasOpen = dialog.classList.contains("is-open");
     if (!wasOpen) dialogReturnFocus = document.activeElement;
     dialog.classList.add("is-open");
     dialog.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    if (card) card.scrollTop = 0; // also when "next district" swaps the content
     if (!wasOpen && focusTarget) focusTarget.focus({ preventScroll: true });
+    overlayChanged();
   }
 
   function hideDialog(dialog) {
@@ -37,13 +104,14 @@
       dialogReturnFocus.focus({ preventScroll: true });
     }
     dialogReturnFocus = null;
+    overlayChanged();
   }
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Tab") return;
     const dialog = document.querySelector(".modal-backdrop.is-open");
     if (!dialog) return;
-    const items = Array.from(dialog.querySelectorAll("button, a[href]"));
+    const items = Array.from(dialog.querySelectorAll("button, a[href]")).filter((el) => el.getClientRects().length && !el.disabled);
     if (!items.length) return;
     const first = items[0];
     const last = items[items.length - 1];
@@ -375,6 +443,7 @@
     } else if (!isOpen && focusWasInside) {
       mobileToggle.focus({ preventScroll: true });
     }
+    overlayChanged();
   }
 
   if (mobileToggle && mobileDrawer) {
@@ -389,7 +458,14 @@
     }
 
     mobileDrawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setDrawerOpen(false));
+      link.addEventListener("click", () => {
+        // The link takes over the menu's history entry
+        if (overlayDepth()) {
+          history.scrollRestoration = "auto";
+          history.replaceState(null, "", link.hash);
+        }
+        setDrawerOpen(false);
+      });
     });
 
     document.addEventListener("click", (e) => {
@@ -884,6 +960,118 @@
   let activeEduPhotoKey = null;
   let activeFestivalModalKey = null;
 
+  /* ------------------------------------------------------------------------
+     7B. DIRECTIONS FROM THE VISITOR'S LOCATION
+     Asks for the location only on click, then hands it to Google Maps.
+     ------------------------------------------------------------------------ */
+  const ROUTE_TARGETS = {
+    merkez: "Bolu Merkez, Bolu",
+    gerede: "Gerede, Bolu",
+    mengen: "Mengen, Bolu",
+    yenicaga: "Yeniçağa, Bolu",
+    dortdivan: "Dörtdivan, Bolu",
+    kibriscik: "Kıbrıscık, Bolu",
+    seben: "Seben, Bolu",
+    mudurnu: "Mudurnu, Bolu",
+    goynuk: "Göynük, Bolu",
+    abant: "Abant Gölü, Bolu",
+    yedigoller: "Yedigöller Milli Parkı, Bolu",
+    golcuk: "Gölcük Tabiat Parkı, Bolu",
+    kartalkaya: "Kartalkaya Kayak Merkezi, Bolu",
+    akkaya: "Akkaya Travertenleri, Bolu",
+    sunnet: "Sünnet Gölü, Göynük, Bolu",
+    baibu: "Bolu Abant İzzet Baysal Üniversitesi Gölköy Kampüsü, Bolu"
+  };
+  const ROUTE_TEXT = {
+    tr: {
+      locating: "Konumunuz alınıyor… Tarayıcı izin isterse “İzin ver”i seçin.",
+      ready: "Rotanız hazır. Harita açılmadıysa aşağıdaki düğmeye basın.",
+      denied: "Konum izni verilmedi. Haritayı yine de açabilir, başlangıç noktasını kendiniz yazabilirsiniz.",
+      failed: "Konumunuz şu an alınamadı. Haritayı açıp başlangıç noktasını kendiniz seçebilirsiniz.",
+      openRoute: "Rotayı Google Haritalar’da Aç →",
+      openMap: "Google Haritalar’ı Aç →"
+    },
+    en: {
+      locating: "Getting your location… Choose “Allow” if the browser asks.",
+      ready: "Your route is ready. If the map did not open, use the button below.",
+      denied: "Location access was not allowed. You can still open the map and type your starting point.",
+      failed: "Your location could not be found right now. You can open the map and choose a starting point.",
+      openRoute: "Open Route in Google Maps →",
+      openMap: "Open Google Maps →"
+    }
+  };
+  const placeRouteBox = document.getElementById("place-route");
+  const mapRouteBox = document.getElementById("map-route");
+  let routeRequestId = 0;
+
+  function resetRoute(box) {
+    routeRequestId++;
+    const btn = box.querySelector(".route-btn");
+    btn.disabled = false;
+    box.querySelector(".route-status").hidden = true;
+    box.querySelector(".route-link").hidden = true;
+  }
+
+  function routeUrl(key, coords) {
+    const params = new URLSearchParams({ api: "1", destination: ROUTE_TARGETS[key], travelmode: "driving" });
+    if (coords) params.set("origin", `${coords.latitude.toFixed(5)},${coords.longitude.toFixed(5)}`);
+    return `https://www.google.com/maps/dir/?${params}`;
+  }
+
+  function startRoute(box, key) {
+    if (!box || !ROUTE_TARGETS[key]) return;
+    resetRoute(box);
+    const requestId = routeRequestId;
+    const text = ROUTE_TEXT[currentLang];
+    const btn = box.querySelector(".route-btn");
+    const status = box.querySelector(".route-status");
+    const link = box.querySelector(".route-link");
+
+    const finish = (message, linkLabel, coords) => {
+      // The visitor closed the window or picked another place meanwhile
+      if (requestId !== routeRequestId) return;
+      const url = routeUrl(key, coords);
+      btn.disabled = false;
+      status.textContent = message;
+      link.textContent = linkLabel;
+      link.href = url;
+      link.hidden = false;
+      link.scrollIntoView({ block: "nearest" });
+      if (coords) {
+        // May be blocked when the permission prompt took long; the link above covers that
+        const tab = window.open(url, "_blank");
+        if (tab) tab.opener = null;
+      }
+    };
+
+    status.hidden = false;
+    if (!("geolocation" in navigator)) {
+      finish(text.failed, text.openMap);
+      return;
+    }
+    btn.disabled = true;
+    status.textContent = text.locating;
+    navigator.geolocation.getCurrentPosition(
+      (pos) => finish(text.ready, text.openRoute, pos.coords),
+      (err) => finish(err.code === 1 ? text.denied : text.failed, text.openMap),
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
+    );
+  }
+
+  if (placeRouteBox) {
+    placeRouteBox.querySelector(".route-btn").addEventListener("click", () => startRoute(placeRouteBox, activePlaceModalKey));
+  }
+  if (mapRouteBox) {
+    mapRouteBox.querySelector(".route-btn").addEventListener("click", () => startRoute(mapRouteBox, activeMapKey));
+  }
+  document.querySelectorAll(".card-route-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openPlaceModal(btn.dataset.route);
+      startRoute(placeRouteBox, btn.dataset.route);
+    });
+  });
+
   function showModalData(data) {
     if (!data || !modalBackdrop) return;
 
@@ -906,6 +1094,10 @@
     modalTitle.textContent = data.title;
     modalDesc.textContent = data.desc;
     modalHighlights.innerHTML = data.highlights.map((item) => `<li>✓ ${item}</li>`).join("");
+    if (placeRouteBox) {
+      placeRouteBox.hidden = !activePlaceModalKey;
+      resetRoute(placeRouteBox);
+    }
 
     showDialog(modalBackdrop, modalCloseBtn);
   }
@@ -926,6 +1118,7 @@
     activePlaceModalKey = null;
     activeEduPhotoKey = null;
     activeFestivalModalKey = null;
+    if (placeRouteBox) resetRoute(placeRouteBox);
     hideDialog(modalBackdrop);
   }
 
@@ -2074,6 +2267,7 @@
     if (mapActionBtn) {
       mapActionBtn.textContent = data.actionLabel;
     }
+    if (mapRouteBox) resetRoute(mapRouteBox);
 
     if (mapInfoCard && !prefersReducedMotion) {
       mapInfoCard.classList.remove("is-updating");
@@ -2668,6 +2862,7 @@
 
     dishDrawer.classList.add("is-open");
     dishDrawer.setAttribute("aria-hidden", "false");
+    overlayChanged();
 
     if (dishDetailCard) {
       dishDetailCard.classList.remove("is-swapping-dish");
@@ -2686,7 +2881,18 @@
     dishDrawer.classList.remove("is-open");
     dishDrawer.setAttribute("aria-hidden", "true");
     dishChips.forEach((chip) => chip.classList.remove("active"));
+    overlayChanged();
   }
+
+  // Bottom to top: the back button closes the last one that is open
+  [
+    [dishDrawer, closeDishDrawer],
+    [mobileDrawer, () => setDrawerOpen(false)],
+    [modalBackdrop, closePlaceModal],
+    [districtModal, closeDistrictModal]
+  ].forEach(([el, close]) => {
+    if (el) overlays.push({ isOpen: () => el.classList.contains("is-open"), close });
+  });
 
   function startStripRaf() {
     if (!dishStripViewport || !dishStripTrack) return;
@@ -3053,7 +3259,9 @@
     { id: "#outdoor-grid", title: "Doğa Sporları & Açık Hava", sub: "Kamp, Kayak, Termal, Bisiklet", catTr: "Aktivite", catEn: "Outdoor", kw: "doga spor kamp kayak bisiklet trekking termal" },
     { id: "#ekonomi", title: "Sanayi & Bolu Teknokent", sub: "OSB • Üretim & Ar-Ge", catTr: "Ekonomi", catEn: "Economy", kw: "ekonomi sanayi osb teknokent arge istihdam" },
     { id: "#spor", title: "Boluspor", sub: "Futbol • Kırmızı Beyaz • 1965", catTr: "Spor", catEn: "Sports", kw: "spor futbol takim kulup stadyum stat ataturk stadyumu mac lig kupa kirmizi beyaz ridvan dilmen recep cetin" },
-    { id: "#diger-sporlar", title: "Bolu’nun Diğer Sporları", sub: "Voleybol • Hentbol • Hokey • Kayak", catTr: "Spor", catEn: "Sports", kw: "spor voleybol hentbol hokey kayakli kosu belediyespor olimpiyat irem dursun abdullah yilmaz arkut sultanlar ligi kartalkaya snowboard" }
+    { id: "#diger-sporlar", title: "Bolu’nun Diğer Sporları", sub: "Voleybol • Hentbol • Hokey • Kayak", catTr: "Spor", catEn: "Sports", kw: "spor voleybol hentbol hokey kayakli kosu belediyespor olimpiyat irem dursun abdullah yilmaz arkut sultanlar ligi kartalkaya snowboard" },
+    { id: "#hediyelik", title: "Bolu’dan Ne Alınır?", sub: "Şekerleme • Peynir • Oya • Dokuma", catTr: "Alışveriş", catEn: "Shopping", kw: "hediyelik hediye alisveris findik sekeri cikolata kizilcik tarhanasi mengen peyniri igne oyasi tokali ortme cografi isaret" },
+    { id: "#sorular", title: "Sık Sorulan Sorular", sub: "Ulaşım • Mevsim • Kamp • Kayak", catTr: "Bilgi", catEn: "Info", kw: "sss soru cevap ulasim nasil gidilir otobus tren havalimani yol kapali kamp cadir karavan mangal kac gun" }
   ].forEach((sec, idx) => {
     const secEn = initEn.searchSections && initEn.searchSections[idx] ? initEn.searchSections[idx] : {};
     SEARCH_ITEMS.push({
@@ -3445,6 +3653,25 @@
     applyPairMap(".outdoor-card .outdoor-facts span", d.outdoorFacts);
     applyPairMap(".outdoor-card .outdoor-tip-cue", d.outdoorTipCues);
     applyPairMap(".outdoor-card .outdoor-tip-inner p", d.outdoorTips);
+
+    // Local Gifts, FAQ & Directions
+    setTextCached(document.querySelector("#hediyelik .section-tag"), d.giftTag);
+    setTextCached(document.querySelector("#hediyelik .section-header h2"), d.giftTitleHtml, true);
+    setTextCached(document.querySelector("#hediyelik .section-header p"), d.giftDesc);
+    applyPairMap(".gift-card h3", d.giftNames);
+    applyPairMap(".gift-body p", d.giftDescs);
+    applyPairMap(".gift-loc", d.giftLocs);
+    applyPairMap(".gift-tip", d.giftTips);
+    applyPairMap(".gift-photo figcaption", d.giftPhotoNotes);
+    document.querySelectorAll(".gift-ci").forEach((el) => setTextCached(el, d.giftBadge));
+    setTextCached(document.querySelector(".gift-note"), d.giftNote);
+    setTextCached(document.querySelector("#sorular .section-tag"), d.faqTag);
+    setTextCached(document.querySelector("#sorular .section-header h2"), d.faqTitleHtml, true);
+    setTextCached(document.querySelector("#sorular .section-header p"), d.faqDesc);
+    applyPairMap(".faq-q", d.faqQuestions);
+    applyPairMap(".faq-a", d.faqAnswersHtml, true);
+    document.querySelectorAll(".route-btn-label").forEach((el) => setTextCached(el, d.routeBtn));
+    setTextCached(document.querySelector(".route-note"), d.routeNote);
 
     // Education & BAİBÜ
     setTextCached(document.querySelector("#egitim .section-tag"), d.eduTag);

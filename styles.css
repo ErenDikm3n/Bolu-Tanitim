@@ -1307,7 +1307,7 @@ body.hero-ready .float-4 {
 }
 
 .section-header.light h2 em {
-  color: var(--emerald-600);
+  color: #03583f;
 }
 
 .section-header p {
@@ -1325,7 +1325,7 @@ body.hero-ready .float-4 {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--emerald-600);
+  color: #03583f;
   margin-bottom: 0.35rem;
 }
 
@@ -1990,7 +1990,7 @@ body.hero-ready .float-4 {
 
 .detail-trigger {
   font-weight: 700;
-  color: var(--emerald-700);
+  color: #03583f;
   padding: 0.3rem 0.65rem;
   border-radius: 999px;
   background: rgba(16, 185, 129, 0.12);
@@ -3095,7 +3095,7 @@ body.hero-ready .float-4 {
 .festival-month {
   font-size: 0.78rem;
   font-weight: 800;
-  color: var(--emerald-700);
+  color: #03583f;
 }
 
 .festival-season-pill {
@@ -3623,7 +3623,7 @@ body.hero-ready .float-4 {
   background: rgba(6, 24, 16, 0.88);
   border: 1px solid rgba(110, 231, 183, 0.32);
   color: var(--emerald-300);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.08em;
 }
@@ -3672,7 +3672,7 @@ body.hero-ready .float-4 {
 
 .district-modal-media {
   position: relative;
-  height: 280px;
+  height: clamp(190px, 34vh, 280px);
   overflow: hidden;
   background: var(--forest-950);
 }
@@ -3818,7 +3818,7 @@ body.hero-ready .float-4 {
 .gastronomy-head span {
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--emerald-700);
+  color: #03583f;
   background: rgba(16, 185, 129, 0.14);
   padding: 0.3rem 0.85rem;
   border-radius: 999px;
@@ -4315,7 +4315,7 @@ body.hero-ready .float-4 {
 
 .diff-badge {
   background: rgba(16, 185, 129, 0.15);
-  color: var(--emerald-700);
+  color: #03583f;
 }
 
 .season-pill-mini {
@@ -4539,6 +4539,8 @@ body.hero-ready .float-4 {
   width: min(720px, 100%);
   max-height: 90vh;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(110, 231, 183, 0.45) transparent;
   border-radius: 26px;
   background: linear-gradient(160deg, var(--forest-900), var(--forest-950));
   border: 1px solid rgba(52, 211, 153, 0.35);
@@ -5095,7 +5097,7 @@ body.hero-ready .float-4 {
   }
 
   .stat-pill small {
-    font-size: 0.65rem;
+    font-size: 0.7rem;
   }
 
   .metric-card {
@@ -5185,10 +5187,15 @@ body.hero-ready .float-4 {
     bottom: 0.38rem;
     padding: 0.16rem 0.42rem;
     font-size: 0.56rem;
-    max-width: calc(100% - 0.5rem);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transform: translateX(-50%);
+    left: 0.25rem;
+    right: 0.25rem;
+    width: fit-content;
+    margin: 0 auto;
+    border-radius: 12px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    transform: none;
   }
 
   .timeline-dot {
@@ -5246,10 +5253,6 @@ body.hero-ready .float-4 {
   .place-body p {
     font-size: 0.72rem;
     line-height: 1.38;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
 
   .place-meta {
@@ -6241,17 +6244,28 @@ body.hero-ready .stat-pill:nth-child(4) {
 
 /* Place detail modal: PC gets larger natural showcase photo; no coordinates or pointless scrolling */
 #place-modal .modal-card {
+  display: flex;
+  flex-direction: column;
   width: min(700px, 100%);
   max-height: 92vh;
-  overflow: hidden;
+  max-height: 92dvh;
+  overflow-y: auto;
 }
 
 #place-modal .modal-media {
+  /* The photo shrinks first so the text below stays in view */
+  flex: 0 1 clamp(300px, 44vh, 400px);
+  min-height: 170px;
   aspect-ratio: auto;
-  height: clamp(300px, 44vh, 400px);
+}
+
+#place-modal .modal-media img {
+  position: absolute;
+  inset: 0;
 }
 
 #place-modal .modal-body {
+  flex: none;
   padding: 1.15rem 1.45rem 1.25rem;
 }
 
@@ -6288,11 +6302,11 @@ body.hero-ready .stat-pill:nth-child(4) {
 
   #place-modal .modal-card {
     max-height: 90dvh;
-    overflow: hidden;
   }
 
   #place-modal .modal-media {
-    height: 225px;
+    flex-basis: 225px;
+    min-height: 140px;
   }
 
   #place-modal .modal-body {
@@ -6328,13 +6342,6 @@ body.hero-ready .stat-pill:nth-child(4) {
     padding: 0.58rem 0.72rem;
     font-size: 0.82rem;
     line-height: 1.36;
-  }
-}
-
-@media (max-height: 700px) {
-  #place-modal .modal-card {
-    max-height: 92dvh;
-    overflow-y: auto;
   }
 }
 
@@ -6677,7 +6684,7 @@ body.hero-ready .stat-pill:nth-child(4) {
 
 .sport-more a {
   font-weight: 700;
-  color: var(--emerald-700);
+  color: #03583f;
   text-decoration: underline;
 }
 
@@ -6933,6 +6940,382 @@ body.hero-ready .stat-pill:nth-child(4) {
 }
 
 /* ==========================================================================
+   YOL TARİFİ, HEDİYELİKLER (#hediyelik) VE SIK SORULAN SORULAR (#sorular)
+   ========================================================================== */
+.card-route-btn {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(6, 24, 16, 0.88);
+  border: 1px solid rgba(110, 231, 183, 0.45);
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.card-route-btn:hover {
+  background: var(--emerald-400);
+  color: var(--forest-950);
+}
+
+.route-box[hidden],
+.route-box [hidden] {
+  display: none;
+}
+
+.route-box {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.modal-body .route-box {
+  margin-bottom: 1.35rem;
+}
+
+.map-info-card .route-box {
+  margin-top: 0.65rem;
+}
+
+.route-btn,
+.route-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.8rem 1.1rem;
+  border-radius: 14px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.route-btn {
+  color: var(--forest-950);
+  background: var(--emerald-300);
+}
+
+.route-btn:hover {
+  background: #ffffff;
+}
+
+.route-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.route-btn svg {
+  flex: none;
+}
+
+.map-info-card .route-btn,
+.route-link {
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid rgba(110, 231, 183, 0.5);
+}
+
+.map-info-card .route-btn:hover,
+.route-link:hover {
+  color: var(--forest-950);
+  background: var(--emerald-300);
+}
+
+#place-modal .modal-body .route-box .route-status,
+.map-info-card .route-box .route-status {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #e4f4eb;
+}
+
+.route-note {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-light-muted);
+}
+
+.gift-section {
+  padding: 3rem 0 3.25rem;
+  color: #f2faf5;
+  background-color: #113b29;
+  background-image: var(--pine-bg-dark), linear-gradient(180deg, #113b29 0%, #14442f 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 260px 220px, 100% 100%;
+}
+
+.gift-section .section-tag.dark-tag {
+  color: #d0eedf;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.gift-section .section-header.light h2 {
+  color: #ffffff;
+}
+
+.gift-section .section-header.light h2 em {
+  color: #a9e4c5;
+}
+
+.gift-section .section-header.light p,
+.gift-section .gift-note {
+  color: #d8ece1;
+}
+
+.sport-section .outdoor-box {
+  margin-top: 2.5rem;
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.gift-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  color: var(--text-dark);
+  background: #e2e7e4;
+  border: 1px solid rgba(215, 224, 219, 0.85);
+  box-shadow: 0 12px 24px rgba(5, 22, 14, 0.2);
+}
+
+.gift-photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  background: #c3cec8;
+}
+
+.gift-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gift-photo figcaption {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: #ffffff;
+  background: rgba(6, 24, 16, 0.82);
+}
+
+.gift-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1rem 1.15rem 1.15rem;
+}
+
+.gift-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.gift-loc {
+  color: #1f6b48;
+}
+
+.gift-ci {
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  color: #6f4a04;
+  background: #f6e7bd;
+}
+
+.gift-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.gift-body p {
+  margin: 0.45rem 0 0.85rem;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--text-dark-muted);
+}
+
+.gift-tip {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(12, 38, 27, 0.12);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #145338;
+}
+
+.gift-note {
+  max-width: 720px;
+  margin: 1.25rem auto 0;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-dark-muted);
+}
+
+.faq-section {
+  padding: 3rem 0 3.25rem;
+  background-color: #113b29;
+  background-image: var(--pine-bg-dark), linear-gradient(180deg, #113b29 0%, #0f3423 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 260px 220px, 100% 100%;
+}
+
+.faq-list {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.faq-item {
+  border-radius: 16px;
+  background: #0c2e1f;
+  border: 1px solid rgba(185, 232, 208, 0.24);
+}
+
+.faq-item[open] {
+  border-color: rgba(185, 232, 208, 0.55);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 0.25rem;
+  border-right: 2px solid var(--emerald-300);
+  border-bottom: 2px solid var(--emerald-300);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--emerald-300);
+  outline-offset: 2px;
+}
+
+.faq-a {
+  padding: 0 1.2rem 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #d4ebe0;
+}
+
+.faq-a a {
+  color: var(--emerald-300);
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .gift-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .gift-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gift-photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .card-route-btn {
+    top: 0.45rem;
+    right: 0.45rem;
+  }
+}
+
+/* Windows with more content below show a fade and an arrow until the end */
+.modal-more {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  flex: none;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.modal-more.is-on {
+  opacity: 1;
+}
+
+.modal-more::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 76px;
+  background: linear-gradient(180deg, rgba(6, 24, 16, 0), rgba(6, 24, 16, 0.96) 78%);
+}
+
+.modal-more svg {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  color: var(--emerald-300);
+}
+
+.edu-hub-panel .sector-kicker {
+  color: var(--emerald-300);
+}
+
+@media (max-width: 600px) {
+  #place-modal .place-badge,
+  #district-modal .place-badge {
+    font-size: 0.72rem;
+    padding: 0.24rem 0.62rem;
+  }
+}
+
+/* ==========================================================================
    BÖLÜM GEÇİŞLERİ: her renk değişiminde üç katmanlı çam ormanı silueti
    Renk (--gecis-renk) sonraki bölümün üst rengidir. Maske dosya yerine satır
    içidir; tarayıcılar file:// ile açılan sayfada harici maskeyi engeller.
@@ -6942,6 +7325,8 @@ body.hero-ready .stat-pill:nth-child(4) {
 .places-section,
 .festivals-section,
 .discover-section,
+.gift-section,
+.sport-section,
 .education-section,
 .economy-section {
   --gecis-h: 74px;
@@ -6955,6 +7340,8 @@ body.hero-ready .stat-pill:nth-child(4) {
 .places-section::after,
 .festivals-section::after,
 .discover-section::after,
+.gift-section::after,
+.sport-section::after,
 .education-section::after,
 .economy-section::after {
   --gecis-orman: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2160' height='120' viewBox='0 0 2160 120'%3E%3Cpath fill-opacity='0.13' d='M0 120L0 67.6L40 66.6L80 65.9L120 65.5L160 65.2L200 65.2L240 65.4L280 65.6L320 66L360 66.3L400 66.6L440 66.8L480 66.8L520 66.6L560 66.2L600 65.5L640 64.6L680 63.5L720 62.2L760 60.8L800 59.3L840 57.8L880 56.4L920 55.2L960 54.2L1000 53.4L1040 53L1080 53L1120 53.4L1160 54.2L1200 55.4L1240 57L1280 58.9L1320 61L1360 63.4L1400 65.8L1440 68.2L1480 70.6L1520 72.7L1560 74.7L1600 76.3L1640 77.6L1680 78.5L1720 78.9L1760 79L1800 78.7L1840 78L1880 77L1920 75.8L1960 74.4L2000 72.9L2040 71.5L2080 70L2120 68.7L2160 67.6V120ZM37 42.8L40.4 52.1L38.4 50.8L41.9 59.4L39.2 58.1L43.5 67.1L37.9 66.9L37.9 73.7L36.1 73.7L36.1 66.9L30.5 67.1L34.8 58.1L32.1 59.4L35.6 50.8L33.6 52.1ZM124.5 31.7L129.1 44.6L126.5 42.8L131.3 54.6L127.5 52.8L133.4 65.3L125.7 64.9L125.7 72.4L123.2 72.4L123.2 64.9L115.6 65.3L121.5 52.8L117.7 54.6L122.5 42.8L119.8 44.6ZM227.8 38.4L231.6 48.8L229.4 47.4L233.3 56.9L230.3 55.5L235 65.6L228.8 65.3L228.8 72.3L226.8 72.3L226.8 65.3L220.6 65.6L225.4 55.5L222.3 56.9L226.2 47.4L224.1 48.8ZM285.6 30.5L290.4 43.9L287.6 42L292.6 54.3L288.7 52.4L294.9 65.4L286.9 65.1L286.9 72.7L284.3 72.7L284.3 65.1L276.3 65.4L282.4 52.4L278.5 54.3L283.5 42L280.7 43.9ZM370.1 38.9L373.9 49.5L371.7 48.1L375.7 57.8L372.6 56.3L377.5 66.6L371.1 66.3L371.1 73.4L369.1 73.4L369.1 66.3L362.7 66.6L367.6 56.3L364.5 57.8L368.5 48.1L366.3 49.5ZM456.4 37.7L460.4 48.9L458.1 47.3L462.3 57.6L459 56L464.2 66.9L457.5 66.6L457.5 73.8L455.3 73.8L455.3 66.6L448.6 66.9L453.7 56L450.5 57.6L454.7 47.3L452.3 48.9ZM548.9 42.2L552.3 51.6L550.3 50.3L553.8 58.9L551.1 57.6L555.4 66.7L549.8 66.5L549.8 73.3L547.9 73.3L547.9 66.5L542.3 66.7L546.6 57.6L543.9 58.9L547.4 50.3L545.5 51.6ZM604.4 27.2L609.7 41.7L606.6 39.7L612.1 52.9L607.8 50.9L614.5 65L605.8 64.6L605.8 72.4L603 72.4L603 64.6L594.4 65L601 50.9L596.8 52.9L602.2 39.7L599.2 41.7ZM669 37.2L672.7 47.5L670.6 46L674.4 55.5L671.4 54.1L676.1 64.1L670 63.8L670 70.8L668 70.8L668 63.8L661.8 64.1L666.5 54.1L663.5 55.5L667.4 46L665.2 47.5ZM763.2 27.3L767.8 40.1L765.2 38.3L770 50L766.2 48.2L772.1 60.6L764.5 60.2L764.5 67.7L762 67.7L762 60.2L754.4 60.6L760.2 48.2L756.5 50L761.3 38.3L758.6 40.1ZM813.9 26.9L818.3 39.1L815.8 37.4L820.4 48.6L816.8 46.9L822.4 58.8L815.1 58.4L815.1 65.8L812.7 65.8L812.7 58.4L805.4 58.8L811 46.9L807.5 48.6L812 37.4L809.5 39.1ZM898.8 30.9L902.3 40.6L900.3 39.2L904 48.1L901.1 46.8L905.6 56.2L899.8 55.9L899.8 62.8L897.9 62.8L897.9 55.9L892.1 56.2L896.5 46.8L893.7 48.1L897.3 39.2L895.3 40.6ZM982.9 29.5L986.3 38.9L984.4 37.6L987.9 46.3L985.2 45L989.5 54.1L983.9 53.9L983.9 60.7L982 60.7L982 53.9L976.4 54.1L980.7 45L978 46.3L981.5 37.6L979.5 38.9ZM1046.1 29.5L1049.4 38.7L1047.5 37.4L1050.9 45.8L1048.3 44.5L1052.5 53.5L1047 53.2L1047 60L1045.2 60L1045.2 53.2L1039.7 53.5L1043.9 44.5L1041.2 45.8L1044.7 37.4L1042.8 38.7ZM1100.4 13.6L1105.8 28.5L1102.7 26.5L1108.3 40.2L1103.9 38.1L1110.8 52.7L1101.9 52.3L1101.9 60.2L1098.9 60.2L1098.9 52.3L1090 52.7L1096.9 38.1L1092.5 40.2L1098.1 26.5L1095 28.5ZM1168 14.6L1173.4 29.7L1170.3 27.6L1175.9 41.4L1171.5 39.3L1178.4 53.9L1169.4 53.5L1169.4 61.4L1166.5 61.4L1166.5 53.5L1157.5 53.9L1164.4 39.3L1160 41.4L1165.7 27.6L1162.5 29.7ZM1237.9 24L1242.4 36.5L1239.8 34.8L1244.5 46.3L1240.9 44.6L1246.6 56.8L1239.1 56.4L1239.1 63.9L1236.7 63.9L1236.7 56.4L1229.2 56.8L1234.9 44.6L1231.3 46.3L1236 34.8L1233.4 36.5ZM1336.7 27.6L1341.4 40.7L1338.7 38.9L1343.6 50.9L1339.8 49.1L1345.8 61.8L1338 61.4L1338 69L1335.4 69L1335.4 61.4L1327.6 61.8L1333.6 49.1L1329.8 50.9L1334.7 38.9L1332 40.7ZM1384.8 32.2L1389.3 44.7L1386.7 43L1391.4 54.4L1387.8 52.7L1393.5 64.8L1386.1 64.4L1386.1 71.8L1383.6 71.8L1383.6 64.4L1376.2 64.8L1381.9 52.7L1378.3 54.4L1382.9 43L1380.3 44.7ZM1467.7 44.6L1471.3 54.4L1469.2 53L1472.9 62L1470.1 60.7L1474.6 70.2L1468.7 69.9L1468.7 76.9L1466.8 76.9L1466.8 69.9L1460.9 70.2L1465.4 60.7L1462.6 62L1466.2 53L1464.2 54.4ZM1514.8 34.7L1519.9 49L1516.9 47L1522.3 60.2L1518.1 58.2L1524.7 72.1L1516.1 71.7L1516.1 79.5L1513.4 79.5L1513.4 71.7L1504.8 72.1L1511.4 58.2L1507.2 60.2L1512.6 47L1509.6 49ZM1589.7 50.4L1593.2 60.3L1591.2 59L1594.9 68L1592 66.7L1596.5 76.3L1590.6 76L1590.6 82.9L1588.7 82.9L1588.7 76L1582.8 76.3L1587.3 66.7L1584.4 68L1588.2 59L1586.1 60.3ZM1660.5 52.2L1664.1 62.2L1662 60.8L1665.8 70L1662.9 68.6L1667.5 78.4L1661.5 78.1L1661.5 85.1L1659.5 85.1L1659.5 78.1L1653.5 78.4L1658.1 68.6L1655.2 70L1659 60.8L1656.9 62.2ZM1754.4 48L1758.7 59.9L1756.2 58.2L1760.6 69.1L1757.2 67.5L1762.6 79L1755.5 78.7L1755.5 86L1753.2 86L1753.2 78.7L1746.1 79L1751.6 67.5L1748.1 69.1L1752.6 58.2L1750.1 59.9ZM1801.9 41.9L1806.9 55.9L1804 53.9L1809.3 66.7L1805.2 64.8L1811.6 78.3L1803.3 77.9L1803.3 85.7L1800.5 85.7L1800.5 77.9L1792.2 78.3L1798.6 64.8L1794.5 66.7L1799.8 53.9L1796.9 55.9ZM1848.6 50.8L1852.3 61.2L1850.2 59.8L1854.1 69.4L1851 67.9L1855.8 78.1L1849.6 77.8L1849.6 84.8L1847.5 84.8L1847.5 77.8L1841.3 78.1L1846.1 67.9L1843 69.4L1847 59.8L1844.8 61.2ZM1891.1 41.4L1896 54.8L1893.2 52.9L1898.2 65.3L1894.3 63.4L1900.5 76.5L1892.4 76.1L1892.4 83.7L1889.8 83.7L1889.8 76.1L1881.8 76.5L1888 63.4L1884 65.3L1889.1 52.9L1886.3 54.8ZM1939.4 43.7L1943.8 55.7L1941.2 54.1L1945.8 65.1L1942.3 63.4L1947.8 75.1L1940.6 74.8L1940.6 82.1L1938.2 82.1L1938.2 74.8L1931 75.1L1936.6 63.4L1933.1 65.1L1937.6 54.1L1935.1 55.7ZM1986.3 42.8L1990.5 54.6L1988.1 52.9L1992.5 63.7L1989.1 62.1L1994.5 73.5L1987.4 73.2L1987.4 80.5L1985.2 80.5L1985.2 73.2L1978.1 73.5L1983.5 62.1L1980.1 63.7L1984.5 52.9L1982.1 54.6ZM2072.6 38.7L2077 50.8L2074.5 49.1L2079 60.2L2075.5 58.5L2081.1 70.3L2073.8 69.9L2073.8 77.3L2071.5 77.3L2071.5 69.9L2064.2 70.3L2069.8 58.5L2066.3 60.2L2070.8 49.1L2068.3 50.8Z'/%3E%3Cpath fill-opacity='0.3' d='M0 120L0 88.7L40 90.2L80 91.5L120 92.4L160 93L200 93.3L240 93.2L280 92.8L320 92.1L360 91.2L400 90.1L440 88.9L480 87.6L520 86.4L560 85.2L600 84.2L640 83.3L680 82.5L720 82L760 81.7L800 81.5L840 81.5L880 81.7L920 81.9L960 82.1L1000 82.3L1040 82.4L1080 82.5L1120 82.3L1160 82L1200 81.5L1240 80.8L1280 80L1320 78.9L1360 77.8L1400 76.5L1440 75.3L1480 74.1L1520 73L1560 72L1600 71.3L1640 70.9L1680 70.7L1720 70.9L1760 71.5L1800 72.4L1840 73.6L1880 75.1L1920 76.8L1960 78.8L2000 80.8L2040 82.9L2080 85L2120 86.9L2160 88.7V120ZM42 61.6L46 72.6L43.7 71.1L47.8 81.3L44.6 79.7L49.7 90.5L43.1 90.2L43.1 97.3L40.9 97.3L40.9 90.2L34.3 90.5L39.4 79.7L36.2 81.3L40.3 71.1L38 72.6ZM121.2 61.7L125.5 73.5L123 71.9L127.5 82.7L124 81L129.4 92.5L122.4 92.2L122.4 99.5L120.1 99.5L120.1 92.2L113.1 92.5L118.5 81L115 82.7L119.4 71.9L117 73.5ZM174.6 64.6L178.6 75.6L176.3 74.1L180.4 84.2L177.2 82.6L182.2 93.3L175.7 93L175.7 100.2L173.5 100.2L173.5 93L167 93.3L172 82.6L168.8 84.2L172.9 74.1L170.6 75.6ZM238.7 57.6L243.6 71.1L240.7 69.3L245.8 81.7L241.9 79.8L248.1 92.9L240 92.6L240 100.2L237.4 100.2L237.4 92.6L229.3 92.9L235.5 79.8L231.5 81.7L236.6 69.3L233.8 71.1ZM355.9 70.1L358.9 78.4L357.1 77.3L360.3 84.9L357.8 83.8L361.7 91.9L356.7 91.6L356.7 98.3L355.1 98.3L355.1 91.6L350.1 91.9L353.9 83.8L351.5 84.9L354.6 77.3L352.8 78.4ZM412.9 57L417.4 69.5L414.8 67.8L419.5 79.2L415.8 77.5L421.6 89.6L414.1 89.3L414.1 96.7L411.7 96.7L411.7 89.3L404.2 89.6L409.9 77.5L406.3 79.2L411 67.8L408.4 69.5ZM502.3 66.6L505.2 74.6L503.5 73.5L506.5 80.9L504.2 79.8L507.9 87.6L503.1 87.4L503.1 93.9L501.5 93.9L501.5 87.4L496.7 87.6L500.4 79.8L498.1 80.9L501.1 73.5L499.4 74.6ZM601.8 47.1L606.9 61.2L603.9 59.2L609.2 72.1L605.1 70.1L611.5 83.8L603.2 83.4L603.2 91.1L600.4 91.1L600.4 83.4L592 83.8L598.5 70.1L594.4 72.1L599.6 59.2L596.7 61.2ZM680 56.3L683.6 66.5L681.5 65L685.3 74.4L682.4 73L687 82.8L681 82.6L681 89.5L679 89.5L679 82.6L672.9 82.8L677.6 73L674.6 74.4L678.4 65L676.3 66.5ZM769.2 44.7L774.3 58.7L771.4 56.8L776.6 69.6L772.5 67.7L778.9 81.3L770.6 80.9L770.6 88.6L767.9 88.6L767.9 80.9L759.5 81.3L765.9 67.7L761.8 69.6L767.1 56.8L764.2 58.7ZM835.3 56.1L838.9 66L836.9 64.6L840.6 73.7L837.7 72.3L842.2 81.9L836.3 81.6L836.3 88.5L834.4 88.5L834.4 81.6L828.5 81.9L833 72.3L830.1 73.7L833.8 64.6L831.8 66ZM895.8 50.4L900.1 62.4L897.6 60.8L902.1 71.7L898.6 70.1L904.1 81.7L897 81.4L897 88.7L894.6 88.7L894.6 81.4L887.5 81.7L893 70.1L889.5 71.7L894 60.8L891.5 62.4ZM977.5 57.6L980.9 67.2L979 65.8L982.5 74.6L979.7 73.3L984.1 82.6L978.4 82.3L978.4 89.2L976.6 89.2L976.6 82.3L970.8 82.6L975.2 73.3L972.4 74.6L976 65.8L974 67.2ZM1053 61.8L1056 70L1054.3 68.9L1057.3 76.3L1054.9 75.2L1058.7 83.1L1053.8 82.9L1053.8 89.5L1052.2 89.5L1052.2 82.9L1047.4 83.1L1051.1 75.2L1048.7 76.3L1051.8 68.9L1050.1 70ZM1122.8 44.6L1128 58.9L1125 56.9L1130.4 70L1126.2 68.1L1132.8 81.9L1124.2 81.5L1124.2 89.3L1121.4 89.3L1121.4 81.5L1112.9 81.9L1119.5 68.1L1115.3 70L1120.7 56.9L1117.7 58.9ZM1213.3 56.2L1216.9 66L1214.8 64.6L1218.5 73.6L1215.6 72.2L1220.1 81.7L1214.3 81.4L1214.3 88.3L1212.4 88.3L1212.4 81.4L1206.6 81.7L1211 72.2L1208.2 73.6L1211.8 64.6L1209.8 66ZM1330.3 52.2L1334 62.4L1331.9 61L1335.7 70.4L1332.7 69L1337.4 78.9L1331.3 78.7L1331.3 85.6L1329.3 85.6L1329.3 78.7L1323.2 78.9L1327.9 69L1324.9 70.4L1328.7 61L1326.6 62.4ZM1395.5 56L1398.5 64.2L1396.8 63.1L1399.8 70.5L1397.4 69.4L1401.2 77.3L1396.3 77.1L1396.3 83.7L1394.7 83.7L1394.7 77.1L1389.9 77.3L1393.6 69.4L1391.2 70.5L1394.3 63.1L1392.6 64.2ZM1452.8 51.3L1456.1 60.5L1454.2 59.2L1457.6 67.7L1455 66.4L1459.2 75.4L1453.7 75.1L1453.7 81.9L1451.9 81.9L1451.9 75.1L1446.4 75.4L1450.6 66.4L1447.9 67.7L1451.4 59.2L1449.5 60.5ZM1516.4 37.3L1521.3 50.9L1518.4 49L1523.5 61.5L1519.6 59.6L1525.8 72.8L1517.7 72.4L1517.7 80.1L1515 80.1L1515 72.4L1506.9 72.8L1513.2 59.6L1509.2 61.5L1514.3 49L1511.5 50.9ZM1582.6 47.1L1586 56.6L1584 55.3L1587.6 64.1L1584.8 62.7L1589.2 72L1583.5 71.7L1583.5 78.6L1581.6 78.6L1581.6 71.7L1576 72L1580.3 62.7L1577.5 64.1L1581.1 55.3L1579.1 56.6ZM1674.4 34.2L1679.4 48.1L1676.5 46.2L1681.7 58.9L1677.7 56.9L1684.1 70.4L1675.8 70L1675.8 77.7L1673.1 77.7L1673.1 70L1664.8 70.4L1671.2 56.9L1667.1 58.9L1672.3 46.2L1669.4 48.1ZM1742.7 37.5L1747.3 50.3L1744.6 48.6L1749.4 60.3L1745.7 58.6L1751.6 71L1743.9 70.7L1743.9 78.2L1741.4 78.2L1741.4 70.7L1733.7 71L1739.6 58.6L1735.9 60.3L1740.7 48.6L1738 50.3ZM1816.7 42.7L1820.9 54.3L1818.5 52.7L1822.8 63.3L1819.5 61.7L1824.8 72.9L1817.9 72.6L1817.9 79.8L1815.6 79.8L1815.6 72.6L1808.7 72.9L1814 61.7L1810.6 63.3L1815 52.7L1812.6 54.3ZM1908 39.3L1913 53.4L1910.1 51.4L1915.4 64.3L1911.3 62.3L1917.7 76L1909.3 75.6L1909.3 83.3L1906.6 83.3L1906.6 75.6L1898.2 76L1904.7 62.3L1900.6 64.3L1905.8 51.4L1902.9 53.4ZM2011.4 52.3L2015.5 63.5L2013.1 61.9L2017.3 72.2L2014.1 70.7L2019.2 81.6L2012.5 81.2L2012.5 88.4L2010.3 88.4L2010.3 81.2L2003.6 81.6L2008.8 70.7L2005.5 72.2L2009.7 61.9L2007.4 63.5ZM2121.2 60.4L2125 70.7L2122.8 69.3L2126.7 78.7L2123.7 77.3L2128.4 87.3L2122.2 87L2122.2 94L2120.2 94L2120.2 87L2114.1 87.3L2118.8 77.3L2115.8 78.7L2119.7 69.3L2117.5 70.7Z'/%3E%3Cpath fill-opacity='1' d='M0 120L0 100.4L40 99.8L80 99L120 98L160 97.1L200 96.1L240 95.1L280 94.2L320 93.5L360 92.9L400 92.5L440 92.3L480 92.4L520 92.8L560 93.5L600 94.4L640 95.6L680 96.9L720 98.4L760 100L800 101.6L840 103.2L880 104.7L920 106.1L960 107.3L1000 108.3L1040 109L1080 109.5L1120 109.7L1160 109.6L1200 109.3L1240 108.7L1280 108L1320 107.1L1360 106.2L1400 105.2L1440 104.2L1480 103.3L1520 102.4L1560 101.7L1600 101.2L1640 100.8L1680 100.6L1720 100.5L1760 100.5L1800 100.7L1840 100.9L1880 101.1L1920 101.3L1960 101.5L2000 101.5L2040 101.5L2080 101.3L2120 100.9L2160 100.4V120ZM50 68.3L54.3 80.3L51.8 78.6L56.3 89.6L52.8 87.9L58.3 99.6L51.2 99.2L51.2 106.6L48.8 106.6L48.8 99.2L41.7 99.6L47.2 87.9L43.7 89.6L48.2 78.6L45.7 80.3ZM154.1 69.3L158 80.1L155.8 78.6L159.8 88.5L156.7 87L161.6 97.4L155.2 97.1L155.2 104.2L153.1 104.2L153.1 97.1L146.7 97.4L151.6 87L148.4 88.5L152.5 78.6L150.2 80.1ZM237.4 64.7L241.7 76.4L239.2 74.8L243.6 85.5L240.2 83.9L245.6 95.2L238.6 94.9L238.6 102.2L236.3 102.2L236.3 94.9L229.3 95.2L234.7 83.9L231.3 85.5L235.6 74.8L233.2 76.4ZM347.6 74.6L350.2 81.9L348.7 80.9L351.5 87.7L349.3 86.6L352.7 93.8L348.3 93.6L348.3 100L346.9 100L346.9 93.6L342.5 93.8L345.8 86.6L343.7 87.7L346.5 80.9L344.9 81.9ZM486.6 70L489.8 78.8L488 77.6L491.3 85.7L488.7 84.5L492.7 93L487.5 92.8L487.5 99.5L485.8 99.5L485.8 92.8L480.5 93L484.5 84.5L482 85.7L485.3 77.6L483.4 78.8ZM572.2 75L574.9 82.5L573.3 81.4L576.1 88.3L573.9 87.2L577.3 94.5L572.9 94.3L572.9 100.7L571.4 100.7L571.4 94.3L567 94.5L570.4 87.2L568.2 88.3L571 81.4L569.5 82.5ZM636.4 77.8L639 84.9L637.5 83.9L640.2 90.4L638.1 89.4L641.4 96.3L637.1 96.1L637.1 102.4L635.8 102.4L635.8 96.1L631.5 96.3L634.8 89.4L632.7 90.4L635.4 83.9L633.9 84.9ZM753.8 83.2L756.2 89.9L754.8 88.9L757.3 95.1L755.3 94.1L758.4 100.6L754.4 100.4L754.4 106.7L753.1 106.7L753.1 100.4L749.1 100.6L752.2 94.1L750.2 95.1L752.7 88.9L751.3 89.9ZM832 80.9L835.2 89.5L833.4 88.3L836.6 96.2L834.1 95L838 103.5L832.9 103.2L832.9 109.9L831.2 109.9L831.2 103.2L826 103.5L830 95L827.5 96.2L830.7 88.3L828.9 89.5ZM936.1 85.8L939 94L937.3 92.9L940.4 100.4L938 99.3L941.8 107.3L936.9 107L936.9 113.6L935.3 113.6L935.3 107L930.3 107.3L934.1 99.3L931.7 100.4L934.8 92.9L933.1 94ZM1061.7 90.7L1064.4 98.1L1062.9 97.1L1065.6 103.9L1063.5 102.9L1066.9 110.1L1062.4 109.9L1062.4 116.3L1061 116.3L1061 109.9L1056.6 110.1L1060 102.9L1057.8 103.9L1060.6 97.1L1059 98.1ZM1149.9 88L1153 96.5L1151.2 95.3L1154.4 103.1L1151.9 101.9L1155.8 110.2L1150.7 110L1150.7 116.6L1149.1 116.6L1149.1 110L1144 110.2L1147.9 101.9L1145.4 103.1L1148.6 95.3L1146.8 96.5ZM1216.5 91.1L1219.1 98.3L1217.6 97.3L1220.3 103.9L1218.2 102.9L1221.5 109.9L1217.2 109.7L1217.2 116.1L1215.8 116.1L1215.8 109.7L1211.5 109.9L1214.8 102.9L1212.7 103.9L1215.4 97.3L1213.9 98.3ZM1284.7 80.8L1288.5 91.3L1286.3 89.8L1290.2 99.4L1287.1 98L1291.9 108.1L1285.7 107.9L1285.7 114.9L1283.7 114.9L1283.7 107.9L1277.4 108.1L1282.2 98L1279.2 99.4L1283.1 89.8L1280.9 91.3ZM1352.9 80.3L1356.5 90.4L1354.4 89L1358.2 98.2L1355.2 96.8L1359.9 106.7L1353.8 106.4L1353.8 113.3L1351.9 113.3L1351.9 106.4L1345.9 106.7L1350.5 96.8L1347.5 98.2L1351.3 89L1349.2 90.4ZM1427.8 78.8L1431.4 88.8L1429.4 87.4L1433.1 96.5L1430.2 95.1L1434.8 104.8L1428.8 104.5L1428.8 111.5L1426.9 111.5L1426.9 104.5L1420.9 104.8L1425.5 95.1L1422.6 96.5L1426.3 87.4L1424.3 88.8ZM1541.9 81.7L1544.8 89.7L1543.2 88.6L1546.2 96L1543.8 94.9L1547.5 102.7L1542.7 102.5L1542.7 109L1541.2 109L1541.2 102.5L1536.3 102.7L1540 94.9L1537.7 96L1540.7 88.6L1539 89.7ZM1680.9 74.7L1684.5 84.7L1682.4 83.4L1686.2 92.5L1683.3 91.1L1687.9 100.9L1681.9 100.6L1681.9 107.6L1679.9 107.6L1679.9 100.6L1674 100.9L1678.5 91.1L1675.6 92.5L1679.4 83.4L1677.3 84.7ZM1786.1 85.8L1788.3 91.8L1787 91L1789.3 96.5L1787.5 95.7L1790.3 101.6L1786.7 101.4L1786.7 107.6L1785.5 107.6L1785.5 101.4L1781.9 101.6L1784.6 95.7L1782.9 96.5L1785.1 91L1783.9 91.8ZM1877.7 82.3L1880.4 89.8L1878.8 88.7L1881.6 95.6L1879.4 94.6L1882.9 101.8L1878.4 101.6L1878.4 108.1L1876.9 108.1L1876.9 101.6L1872.5 101.8L1875.9 94.6L1873.7 95.6L1876.5 88.7L1875 89.8ZM1974.9 70.7L1979.2 82.5L1976.7 80.9L1981.2 91.7L1977.7 90.1L1983.1 101.5L1976.1 101.2L1976.1 108.5L1973.8 108.5L1973.8 101.2L1966.7 101.5L1972.2 90.1L1968.7 91.7L1973.1 80.9L1970.7 82.5ZM2107.7 85.9L2109.9 92.1L2108.6 91.2L2111 96.9L2109.2 96L2112 102L2108.3 101.9L2108.3 108.1L2107.1 108.1L2107.1 101.9L2103.4 102L2106.2 96L2104.4 96.9L2106.8 91.2L2105.5 92.1Z'/%3E%3C/svg%3E");
@@ -6974,8 +7361,9 @@ body.hero-ready .stat-pill:nth-child(4) {
 
 .metrics-section { --gecis-renk: #103826; }
 .places-section,
-.discover-section { --gecis-renk: #113b29; }
-.economy-section { --gecis-renk: #0f3423; }
+.discover-section,
+.sport-section,
+.economy-section { --gecis-renk: #113b29; }
 
 .bolu-kinetic-ribbon {
   border-top: 0;
@@ -6994,6 +7382,8 @@ main > section[id] + section[id],
   .places-section,
   .festivals-section,
   .discover-section,
+  .gift-section,
+  .sport-section,
   .education-section,
   .economy-section {
     --gecis-h: 56px;

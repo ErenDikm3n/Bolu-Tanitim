@@ -10,6 +10,23 @@ window.BOLU_EN = {
 
   // Turkish alt / aria-label / title / meta values -> English
   attributes: {
+    "Abant Gölü için yol tarifi al": "Get directions to Lake Abant",
+    "Yedigöller için yol tarifi al": "Get directions to Yedigöller",
+    "Gölcük için yol tarifi al": "Get directions to Gölcük",
+    "Göynük için yol tarifi al": "Get directions to Göynük",
+    "Mudurnu için yol tarifi al": "Get directions to Mudurnu",
+    "Kartalkaya için yol tarifi al": "Get directions to Kartalkaya",
+    "Akkaya Travertenleri için yol tarifi al": "Get directions to Akkaya Travertines",
+    "Sünnet Gölü için yol tarifi al": "Get directions to Lake Sünnet",
+    "Yol tarifi al": "Get directions",
+    "Bolu’dan ne alınır": "What to buy in Bolu",
+    "Sık sorulan sorular": "Frequently asked questions",
+    "Renkli badem şekerleri": "Colorful sugared almonds",
+    "Fındıklı ve fıstıklı sütlü, bitter ve beyaz Bolçi çikolataları": "Bolçi milk, dark and white chocolates with hazelnuts and pistachios",
+    "Dalında kırmızı kızılcık meyveleri": "Red cornelian cherries on the branch",
+    "Üst üste dizilmiş sarı peynir tekerlekleri": "Stacked wheels of yellow cheese",
+    "Kenarları renkli iğne oyası işlenmiş yazmalar": "Scarves edged with colorful needle lace",
+    "Kırmızı beyaz desenli el dokuması kumaş": "Handwoven cloth with a red and white pattern",
     "Spor ve Boluspor": "Sports and Boluspor",
     "Bolu Atatürk Stadyumu’nun genel görünümü": "General view of Bolu Atatürk Stadium",
     "Bolu’nun tarihi, Abant ve Yedigöller gibi doğa rotaları, 9 ilçesi, mutfağı, BAİBÜ ve sanayisini keşfedin.": "Discover Bolu's history, nature routes such as Abant and Yedigöller, its 9 districts, cuisine, university and industry.",
@@ -62,7 +79,7 @@ window.BOLU_EN = {
     "Festival Mevsim Filtreleri": "Festival season filters",
     "Bolu Merkez kent meydanı ve şehir dokusu": "Bolu city square and townscape",
     "Gerede ilçe merkezi genel görünümü": "General view of Gerede town centre",
-    "Mengen ilçe merkezi ve meydan görünümü": "Mengen town centre and square",
+    "Kış günü Mengen’de Çayyolu, dere kenarı ve ilçe evleri": "Çayyolu in Mengen on a winter day, with the stream and houses of the town",
     "Tarihi Mudurnu konakları ve vadi manzarası": "Historic Mudurnu mansions and valley view",
     "Göynük Zafer Kulesi ve Osmanlı evleri": "Göynük Victory Tower and Ottoman houses",
     "Seben ilçe merkezi ve vadi görünümü": "Seben town centre and valley view",
@@ -973,12 +990,23 @@ window.BOLU_EN = {
     { title: "Outdoor Sports & Nature Trails", sub: "Camping, Ski, Thermal, Cycling", kwEn: "outdoor sports nature hiking trekking camp ski cycling thermal birding" },
     { title: "Industry & Bolu Technopark", sub: "OIZ • Production & R&D", kwEn: "economy industry oiz technopark employment poultry timber leather" },
     { title: "Boluspor", sub: "Football • Red & White • 1965", kwEn: "sports football soccer club team stadium league cup red white" },
-    { title: "Other Sports in Bolu", sub: "Volleyball • Handball • Hockey • Skiing", kwEn: "sports volleyball handball indoor hockey cross country skiing olympics" }
+    { title: "Other Sports in Bolu", sub: "Volleyball • Handball • Hockey • Skiing", kwEn: "sports volleyball handball indoor hockey cross country skiing olympics" },
+    { title: "What to Buy in Bolu", sub: "Candy • Cheese • Lace • Weaving", kwEn: "gifts souvenirs shopping hazelnut candy chocolate cornelian cherry tarhana mengen cheese needle lace weaving" },
+    { title: "Frequently Asked Questions", sub: "Getting There • Seasons • Camping • Skiing", kwEn: "faq questions answers transport how to get bus train airport road closed camping tent caravan barbecue how many days" }
   ],
 
   staticDom: {
     brandSubtitles: ["Capital of Green", "City Breathing with Nature"],
-    navLinks: ["Discover", "History", "Places", "Festivals", "Sports", "Districts & Cuisine", "Education", "Economy"],
+    navLinks: [
+      "Discover",
+      "History",
+      "Places",
+      "Festivals",
+      "Districts & Cuisine",
+      "Sports",
+      "Education",
+      "Economy"
+    ],
     navCta: "Plan Route",
     mobileDrawerTitle: "Quick Shortcuts",
     mobileLinks: [
@@ -989,12 +1017,14 @@ window.BOLU_EN = {
       "Bolu Map",
       "4-Season Slider",
       "Festivals",
-      "Sports in Bolu",
       "9 Districts",
       "Bolu Cuisine",
+      "What to Buy",
+      "Sports in Bolu",
       "Outdoor Sports",
       "BAİBÜ & Education",
-      "Industry & Economy"
+      "Industry & Economy",
+      "FAQ"
     ],
     dotLabels: [
       "Discover",
@@ -1002,10 +1032,12 @@ window.BOLU_EN = {
       "History",
       "Nature & Travel",
       "Festivals",
-      "Sports",
       "Districts & Food",
+      "Gifts",
+      "Sports",
       "Education",
-      "Economy"
+      "Economy",
+      "FAQ"
     ],
     heroBadge: "Bolu, Heart of Nature",
     heroTitleHtml: `<span class="line-mask"><span class="line-inner delay-1">Heart of Nature,</span></span>
@@ -1320,7 +1352,17 @@ window.BOLU_EN = {
 
     footerDesc: "With forests spanning every shade of green and a culture uniting science, industry, and nature, Bolu leaves a lasting mark on every heart.",
     footerLinksTitle: "Quick Explore",
-    footerLinks: ["Bolu History", "Places to Visit", "Festivals & Calendar", "Sports & Boluspor", "9 Districts & Cuisine", "BAİBÜ & Education", "Industry & Economy"],
+    footerLinks: [
+      "Bolu History",
+      "Places to Visit",
+      "Festivals & Calendar",
+      "9 Districts & Cuisine",
+      "What to Buy in Bolu",
+      "Sports & Boluspor",
+      "BAİBÜ & Education",
+      "Industry & Economy",
+      "Frequently Asked Questions"
+    ],
     footerQuoteTitle: "From Köroğlu to İzzet Baysal",
     footerQuoteText: "“Where nature's generosity meets the grace of human effort, that place is called Bolu.”",
     footerQuoteSmall: "Turkey's 4th Greenest Province • 65% Forest Cover",
@@ -1335,6 +1377,7 @@ window.BOLU_EN = {
       "Ovmaç Soup (illustrative)",
       "Saray Halva (illustrative)",
       "İzzet Baysal Street",
+      "Çayyolu, Mengen",
       "Bolu Atatürk Stadium",
       "Boluspor logo",
       "Boluspor team bus",
@@ -1343,6 +1386,12 @@ window.BOLU_EN = {
       "Indoor hockey (illustrative)",
       "Cross-country skiing (illustrative)",
       "Kartalkaya ski slope",
+      "Hazelnut candy (illustrative)",
+      "Bolçi chocolates",
+      "Cornelian cherry (illustrative)",
+      "Cheese (illustrative)",
+      "Needle lace (illustrative)",
+      "Handwoven cloth (illustrative)",
       "Faculty of Medicine and hospital photos"
     ],
     dishIllustrative: "Illustrative photo",
@@ -1396,6 +1445,77 @@ window.BOLU_EN = {
       "Kartalkaya, 2011"
     ],
     sportMoreHtml: 'For skiing, cycling and hiking routes, see the <a href="#outdoor-grid">Outdoor Sports</a> section.',
+
+    giftTag: "LOCAL GIFTS",
+    giftTitleHtml: "What to <em>Buy in Bolu?</em>",
+    giftDesc: "Don't head home empty-handed. Six local products to take back from Bolu, from candy and cheese to lace and handwoven cloth.",
+    giftNames: [
+      "Bolu Hazelnut Candy",
+      "Bolu Chocolate (Bolçi)",
+      "Bolu Cornelian Cherry Tarhana",
+      "Mengen Cheese",
+      "Mudurnu Needle Lace",
+      "Göynük Tokalı Örtme"
+    ],
+    giftLocs: [
+      "Bolu Center",
+      "Bolu Center",
+      "Across Bolu",
+      "Mengen",
+      "Mudurnu",
+      "Göynük"
+    ],
+    giftDescs: [
+      "A white, glossy, hard candy made by coating small hazelnut kernels with sugar. It has been produced since the 1920s.",
+      "The chocolate that carries the city's name, also sold under the Bolçi brand. Milk, dark and white varieties come with hazelnuts and pistachios.",
+      "Local cornelian cherries are kneaded with flour and salt, then dried in the shade. Its pink-red color sets it apart from classic tarhana.",
+      "A pale yellow, hard cheese made from cow or sheep milk. It resembles kashar and is also fried in a pan or on the grill.",
+      "Handmade by the women of Mudurnu. Once sewn onto the edges of scarves, it is now also made into necklaces, earrings and rings.",
+      "A patterned cover made of two pieces of fine cotton weave. It takes its name from its red tassels, called “toka” in the region."
+    ],
+    giftTips: [
+      "Goes with tea and coffee",
+      "Keep away from heat",
+      "Makes a soup at home",
+      "Keep it cool",
+      "A light, special gift",
+      "For lovers of weaving"
+    ],
+    giftPhotoNotes: [
+      "Illustrative • Sugared almonds",
+      "Bolçi chocolates",
+      "Cornelian cherry, the source of the color",
+      "Illustrative photo",
+      "Illustrative • Scarves with needle lace",
+      "Illustrative • Beledi weave"
+    ],
+    giftBadge: "Geographical Indication",
+    giftNote: "Products marked “Geographical Indication” are registered as local to the region by the Turkish Patent and Trademark Office.",
+    faqTag: "BEFORE YOU GO",
+    faqTitleHtml: "Frequently Asked <em>Questions</em>",
+    faqDesc: "Short answers to what people ask most before coming to Bolu.",
+    faqQuestions: [
+      "How do I get to Bolu?",
+      "Is Yedigöller open in winter?",
+      "What is the best season to visit Bolu?",
+      "How many days do I need?",
+      "Can I get around without a car?",
+      "Are tents, caravans and barbecues allowed?",
+      "When is the ski season at Kartalkaya?",
+      "What should I buy in Bolu?"
+    ],
+    faqAnswersHtml: [
+      "By road is easiest. The drive takes about 3 hours from Istanbul and about 2 hours from Ankara, and buses run from both cities. Bolu has no airport with scheduled passenger flights and no direct train line.",
+      "The Bolu–Yedigöller road can be closed when there is snow and ice. On those days access is usually through Mengen. If you go in winter, always check the road conditions before setting off and carry winter tires and chains.",
+      "It depends on what you want to see. Autumn is for the colors of Yedigöller, summer for the cool highlands, spring for lakeside walks and winter for skiing. Compare them in the <a href=\"#dort-mevsim\">seasons</a> section.",
+      "Two days is a good start. Spend one on Abant and Mudurnu, and the other on Gölcük and the city center. The road to Yedigöller is long and winding, so give it a day of its own.",
+      "Reaching the city center by bus is easy. The lakes and towns are far apart, so renting a car or joining a day tour is the most comfortable option. Yedigöller in particular is hard to reach without a car.",
+      "Not everywhere. A decision announced by the Governor's Office in March 2025 banned caravans from entering Yedigöller and tent camping at Gölcük. Barbecues are also banned, except in the permitted area on the Mengen side of Yedigöller and at the Kökez picnic area in Gölcük. Rules can change, so check the latest announcements from the Bolu Governor's Office before you go.",
+      "It usually runs from December to April, and dates depend on the snow. Check that the slopes and facilities are open before you go.",
+      "Hazelnut candy, cornelian cherry tarhana and Mengen cheese are among the most local choices. If you like handicrafts, look for Mudurnu needle lace and the Göynük tokalı örtme. See them all under <a href=\"#hediyelik\">What to Buy in Bolu</a>."
+    ],
+    routeBtn: "Get Directions From My Location",
+    routeNote: "Your location is not stored on this site. It is only passed to Google Maps to draw the route.",
 
     placeModalHighlightsTitle: "Featured Experiences",
     districtStatLabels: ["Population", "Altitude", "Distance to Center", "Identity"],
