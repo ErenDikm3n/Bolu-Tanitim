@@ -4,7 +4,7 @@
    ========================================================================== */
 window.BOLU_EN = {
   meta: {
-    title: "Heart of Nature, Capital of Green: Bolu",
+    title: "Things to Do in Bolu: Abant, Yedigöller, Gölcük | Bolu Guide",
     preloaderBrand: "BOLU <span>• Heart of Nature</span>"
   },
 
@@ -29,7 +29,7 @@ window.BOLU_EN = {
     "Kırmızı beyaz desenli el dokuması kumaş": "Handwoven cloth with a red and white pattern",
     "Spor ve Boluspor": "Sports and Boluspor",
     "Bolu Atatürk Stadyumu’nun genel görünümü": "General view of Bolu Atatürk Stadium",
-    "Bolu’nun tarihi, Abant ve Yedigöller gibi doğa rotaları, 9 ilçesi, mutfağı, BAİBÜ ve sanayisini keşfedin.": "Discover Bolu's history, nature routes such as Abant and Yedigöller, its 9 districts, cuisine, university and industry.",
+    "Bolu gezi rehberi: Abant, Yedigöller, Gölcük, Mudurnu, Göynük ve Kartalkaya’da gezilecek yerler, 9 ilçe, yöresel yemekler, festivaller ve ne alınır.": "Bolu travel guide: places to visit at Abant, Yedigöller, Gölcük, Mudurnu, Göynük and Kartalkaya, plus 9 districts, local food, festivals and gifts.",
     "Menü": "Menu",
     "Bolu Ana Sayfa": "Bolu home page",
     "Ana Menü": "Main menu",

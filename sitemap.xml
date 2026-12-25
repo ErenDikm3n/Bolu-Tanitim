@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://erendikm3n.github.io/Bolu-Tanitim/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://erendikm3n.github.io/Bolu-Tanitim/assets/images/hero-golcuk.jpg</image:loc></image:image>
+    <image:image><image:loc>https://erendikm3n.github.io/Bolu-Tanitim/assets/images/abant-lake.jpg</image:loc></image:image>
+    <image:image><image:loc>https://erendikm3n.github.io/Bolu-Tanitim/assets/images/yedigoller.jpg</image:loc></image:image>
+    <image:image><image:loc>https://erendikm3n.github.io/Bolu-Tanitim/assets/images/goynuk-mudurnu.jpg</image:loc></image:image>
+    <image:image><image:loc>https://erendikm3n.github.io/Bolu-Tanitim/assets/images/mudurnu-konaklar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://erendikm3n.github.io/Bolu-Tanitim/assets/images/kartalkaya-nature.jpg</image:loc></image:image>
+    <image:image><image:loc>https://erendikm3n.github.io/Bolu-Tanitim/assets/images/akkaya-traverten.jpg</image:loc></image:image>
+    <image:image><image:loc>https://erendikm3n.github.io/Bolu-Tanitim/assets/images/sunnet-golu.jpg</image:loc></image:image>
   </url>
 </urlset>
