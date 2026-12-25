@@ -86,12 +86,7 @@ window.BOLU_EN = {
     "Dörtdivan ilçe merkezi ve Köroğlu meydanı": "Dörtdivan town centre and Köroğlu square",
     "Yeniçağa ilçe merkezi ve Yeniçağa Gölü, havadan görünüm": "Aerial view of Yeniçağa town centre and Lake Yeniçağa",
     "Kıbrıscık ilçe merkezi, ana cadde ve kırmızı çatılı evler": "Kıbrıscık town centre, main road and red-roofed houses",
-    "Lezzet şeridini sola kaydır": "Scroll dishes left",
     "Bolu Yöresel Lezzetleri": "Local dishes of Bolu",
-    "Lezzet şeridini sağa kaydır": "Scroll dishes right",
-    "Önceki lezzet": "Previous dish",
-    "Sonraki lezzet": "Next dish",
-    "Lezzet kartını kapat": "Close dish card",
     "Doğa Sporu Kategorileri": "Outdoor sport categories",
     "BAİBÜ Üniversite Fotoğraf Galerisi": "BAİBÜ university photo gallery",
     "Spor dalları": "Sports",
@@ -1123,8 +1118,8 @@ window.BOLU_EN = {
     mapMerkezPinLabel: "Center",
 
     compareKicker: "4 SEASONS LIVE COMPARISON",
-    compareTitle: "4 Seasons of Bolu From the Same Angle",
-    compareSub: "Drag the handle left and right to see the exact same location transform across seasons.",
+    compareTitle: "Bolu From Season to Season",
+    compareSub: "Drag the handle left and right to compare the same place in different seasons.",
     compareBtns: ["Gölcük (Summer ↔ Winter)", "Abant (Summer ↔ Winter)", "Yedigöller (Summer ↔ Autumn)"],
 
     seasonsKicker: "BOLU IN 4 SEASONS",
@@ -1203,11 +1198,9 @@ window.BOLU_EN = {
     districtCtas: Array(9).fill("Open Details →"),
 
     gastronomyTitle: "From Ottoman Palaces to Your Table: Bolu & Mengen Cuisine",
-    gastronomyHint: "Continuous flow; drag, use arrows, or click any dish to inspect its story",
-    gastronomyBadge: "Culinary Capital",
+    gastronomyHint: "Choose a dish to see its story.",
+    dishFactLabels: ["Highlights", "Served"],
     dishChipNames: [
-      "Abant Kebab", "Bolu Meatballs", "Mengen Pilaf", "Ovmaç Soup",
-      "Potato Village Bread", "Göynük Uğut Dessert", "Palace Halva", "Spoon Pastry",
       "Abant Kebab", "Bolu Meatballs", "Mengen Pilaf", "Ovmaç Soup",
       "Potato Village Bread", "Göynük Uğut Dessert", "Palace Halva", "Spoon Pastry"
     ],

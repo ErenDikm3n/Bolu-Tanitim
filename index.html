@@ -294,7 +294,7 @@
           <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
           <span class="shortcut-text"><strong class="shortcut-title">9 İlçe</strong></span>
         </a>
-        <a href="#dish-strip-viewport" class="mobile-link" data-section="kesfet-bolu" style="--si:4">
+        <a href="#mutfak" class="mobile-link" data-section="kesfet-bolu" style="--si:4">
           <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M8 9c0-1.5 1-2 1-3M12 9c0-1.5 1-2 1-3M16 9c0-1.5 1-2 1-3"/></svg></span>
           <span class="shortcut-text"><strong class="shortcut-title">Bolu Mutfağı</strong></span>
         </a>
@@ -1240,8 +1240,8 @@
           <div class="compare-header">
             <div>
               <span class="mini-label">4 MEVSİM CANLI KARŞILAŞTIRMA</span>
-              <h3>Aynı Açıdan 4 Mevsim Bolu</h3>
-              <p class="compare-sub">Sürgüyü sağa-sola kaydırarak aynı noktanın farklı mevsimlerdeki değişimini net biçimde karşılaştırın.</p>
+              <h3>Mevsimden Mevsime Bolu</h3>
+              <p class="compare-sub">Sürgüyü sağa sola kaydırarak aynı yerin farklı mevsimlerdeki hâlini karşılaştırın.</p>
             </div>
             <div class="compare-scene-tabs" role="tablist" aria-label="Karşılaştırma Sahneleri">
               <button class="compare-scene-btn active" type="button" data-compare="golcuk" role="tab" aria-selected="true">
@@ -1665,133 +1665,65 @@
         </div>
 
         <!-- Continuous Interactive Bolu & Mengen Gastronomy Strip & Story -->
-        <div class="gastronomy-wrap reveal">
+        <div id="mutfak" class="gastronomy-wrap reveal">
           <div class="gastronomy-head">
-            <div>
-              <h3>Saraylardan Sofralara: Bolu &amp; Mengen Mutfağı</h3>
-              <p class="gastronomy-hint">Şerit sürekli akar; sürükleyebilir, oklarla gezebilir ve bir yemeğe tıklayarak detaylarını inceleyebilirsiniz</p>
-            </div>
-            <span>Aşçılığın Başkenti</span>
+            <h3>Saraylardan Sofralara: Bolu &amp; Mengen Mutfağı</h3>
+            <p class="gastronomy-hint">Merak ettiğiniz yemeği seçin.</p>
           </div>
 
-          <div class="dish-strip-shell">
-            <button id="dish-strip-prev" class="strip-arrow prev" type="button" aria-label="Lezzet şeridini sola kaydır">‹</button>
-            <div id="dish-strip-viewport" class="dish-strip-viewport" aria-label="Bolu Yöresel Lezzetleri">
-              <div id="dish-strip-track" class="dish-strip-track">
-                <button type="button" class="dish-chip" data-dish="abant-kebabi">
-                  <img class="dish-chip-thumb" src="assets/images/dish-abant-kebabi-thumb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
-                  <span>Abant Kebabı</span>
-                </button>
-                <button type="button" class="dish-chip" data-dish="bolu-koftesi">
-                  <img class="dish-chip-thumb" src="assets/images/dish-bolu-koftesi-thumb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
-                  <span>Bolu Köftesi</span>
-                </button>
-                <button type="button" class="dish-chip" data-dish="mengen-pilavi">
-                  <img class="dish-chip-thumb" src="assets/images/dish-mengen-pilavi-thumb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
-                  <span>Mengen Pilavı</span>
-                </button>
-                <button type="button" class="dish-chip" data-dish="ovmac-corbasi">
-                  <img class="dish-chip-thumb" src="assets/images/dish-ovmac-corbasi-thumb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
-                  <span>Ovmaç Çorbası</span>
-                </button>
-                <button type="button" class="dish-chip" data-dish="patatesli-ekmek">
-                  <img class="dish-chip-thumb" src="assets/images/bolu-patatesli-ekmek-thumb.jpg" alt="" loading="lazy" decoding="async" />
-                  <span>Patatesli Köy Ekmeği</span>
-                </button>
-                <button type="button" class="dish-chip" data-dish="ugut-tatlisi">
-                  <img class="dish-chip-thumb" src="assets/images/goynuk-ugut-tatlisi-thumb.jpg" alt="" loading="lazy" decoding="async" />
-                  <span>Göynük Uğut Tatlısı</span>
-                </button>
-                <button type="button" class="dish-chip" data-dish="saray-helvasi">
-                  <img class="dish-chip-thumb" src="assets/images/dish-saray-helvasi-thumb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
-                  <span>Saray Helvası</span>
-                </button>
-                <button type="button" class="dish-chip" data-dish="kasik-tatlisi">
-                  <img class="dish-chip-thumb" src="assets/images/bolu-kasik-tatlisi-thumb.jpg" alt="" loading="lazy" decoding="async" />
-                  <span>Kaşık Tatlısı</span>
-                </button>
+          <div class="dish-table">
+            <div id="dish-chips" class="dish-chips" role="group" aria-label="Bolu Yöresel Lezzetleri">
+              <button type="button" class="dish-chip" data-dish="abant-kebabi" aria-pressed="false">
+                <img src="assets/images/dish-abant-kebabi-thumb.jpg" alt="" width="250" height="188" loading="lazy" decoding="async" />
+                <span>Abant Kebabı</span>
+              </button>
+              <button type="button" class="dish-chip" data-dish="bolu-koftesi" aria-pressed="false">
+                <img src="assets/images/dish-bolu-koftesi-thumb.jpg" alt="" width="250" height="188" loading="lazy" decoding="async" />
+                <span>Bolu Köftesi</span>
+              </button>
+              <button type="button" class="dish-chip" data-dish="mengen-pilavi" aria-pressed="true">
+                <img src="assets/images/dish-mengen-pilavi-thumb.jpg" alt="" width="250" height="188" loading="lazy" decoding="async" />
+                <span>Mengen Pilavı</span>
+              </button>
+              <button type="button" class="dish-chip" data-dish="ovmac-corbasi" aria-pressed="false">
+                <img src="assets/images/dish-ovmac-corbasi-thumb.jpg" alt="" width="250" height="188" loading="lazy" decoding="async" />
+                <span>Ovmaç Çorbası</span>
+              </button>
+              <button type="button" class="dish-chip" data-dish="patatesli-ekmek" aria-pressed="false">
+                <img src="assets/images/bolu-patatesli-ekmek-thumb.jpg" alt="" width="250" height="188" loading="lazy" decoding="async" />
+                <span>Patatesli Köy Ekmeği</span>
+              </button>
+              <button type="button" class="dish-chip" data-dish="ugut-tatlisi" aria-pressed="false">
+                <img src="assets/images/goynuk-ugut-tatlisi-thumb.jpg" alt="" width="250" height="188" loading="lazy" decoding="async" />
+                <span>Göynük Uğut Tatlısı</span>
+              </button>
+              <button type="button" class="dish-chip" data-dish="saray-helvasi" aria-pressed="false">
+                <img src="assets/images/dish-saray-helvasi-thumb.jpg" alt="" width="250" height="188" loading="lazy" decoding="async" />
+                <span>Saray Helvası</span>
+              </button>
+              <button type="button" class="dish-chip" data-dish="kasik-tatlisi" aria-pressed="false">
+                <img src="assets/images/bolu-kasik-tatlisi-thumb.jpg" alt="" width="250" height="188" loading="lazy" decoding="async" />
+                <span>Kaşık Tatlısı</span>
+              </button>
+            </div>
 
-                <!-- Seamless loop duplicate set -->
-                <button type="button" class="dish-chip" data-dish="abant-kebabi" tabindex="-1" aria-hidden="true">
-                  <img class="dish-chip-thumb" src="assets/images/dish-abant-kebabi-thumb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
-                  <span>Abant Kebabı</span>
-                </button>
-                <button type="button" class="dish-chip" data-dish="bolu-koftesi" tabindex="-1" aria-hidden="true">
-                  <img class="dish-chip-thumb" src="assets/images/dish-bolu-koftesi-thumb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
-                  <span>Bolu Köftesi</span>
-                </button>
-                <button type="button" class="dish-chip" data-dish="mengen-pilavi" tabindex="-1" aria-hidden="true">
-                  <img class="dish-chip-thumb" src="assets/images/dish-mengen-pilavi-thumb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
-                  <span>Mengen Pilavı</span>
-                </button>
-                <button type="button" class="dish-chip" data-dish="ovmac-corbasi" tabindex="-1" aria-hidden="true">
-                  <img class="dish-chip-thumb" src="assets/images/dish-ovmac-corbasi-thumb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
-                  <span>Ovmaç Çorbası</span>
-                </button>
-                <button type="button" class="dish-chip" data-dish="patatesli-ekmek" tabindex="-1" aria-hidden="true">
-                  <img class="dish-chip-thumb" src="assets/images/bolu-patatesli-ekmek-thumb.jpg" alt="" loading="lazy" decoding="async" />
-                  <span>Patatesli Köy Ekmeği</span>
-                </button>
-                <button type="button" class="dish-chip" data-dish="ugut-tatlisi" tabindex="-1" aria-hidden="true">
-                  <img class="dish-chip-thumb" src="assets/images/goynuk-ugut-tatlisi-thumb.jpg" alt="" loading="lazy" decoding="async" />
-                  <span>Göynük Uğut Tatlısı</span>
-                </button>
-                <button type="button" class="dish-chip" data-dish="saray-helvasi" tabindex="-1" aria-hidden="true">
-                  <img class="dish-chip-thumb" src="assets/images/dish-saray-helvasi-thumb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
-                  <span>Saray Helvası</span>
-                </button>
-                <button type="button" class="dish-chip" data-dish="kasik-tatlisi" tabindex="-1" aria-hidden="true">
-                  <img class="dish-chip-thumb" src="assets/images/bolu-kasik-tatlisi-thumb.jpg" alt="" loading="lazy" decoding="async" />
-                  <span>Kaşık Tatlısı</span>
-                </button>
+            <article class="dish-main" aria-live="polite">
+              <div id="dish-photo-frame" class="dish-photo-frame">
+                <img id="dish-photo" src="assets/images/dish-mengen-pilavi.jpg" alt="Mengen Pilavı" width="960" height="720" loading="lazy" decoding="async" />
+                <small id="dish-illustrative" class="dish-illustrative-note">Temsili görsel</small>
               </div>
-            </div>
-            <button id="dish-strip-next" class="strip-arrow next" type="button" aria-label="Lezzet şeridini sağa kaydır">›</button>
-          </div>
-
-          <div id="dish-drawer" class="dish-drawer" aria-live="polite" aria-hidden="true">
-            <div class="dish-drawer-inner">
-              <article id="dish-detail-card" class="dish-detail-card">
-                <div class="dish-card-glow" aria-hidden="true"></div>
-                <div class="dish-visual-col">
-                  <div class="dish-steam" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="dish-photo-frame">
-                    <img
-                      id="dish-photo"
-                      src="assets/images/dish-abant-kebabi.jpg"
-                      alt="Abant Kebabı"
-                      loading="lazy"
-                      decoding="async"
-                      referrerpolicy="no-referrer"
-                      onerror="this.onerror=null;this.src='assets/images/mudurnu-konaklar.jpg';"
-                    />
-                  </div>
-                  <span id="dish-serving" class="dish-serving-note"></span>
-                  <small id="dish-illustrative" class="dish-illustrative-note" hidden>Temsili görsel</small>
-                </div>
-
-                <div class="dish-info-col">
-                  <div class="dish-top-row">
-                    <div class="dish-badges">
-                      <span id="dish-origin" class="dish-origin-badge"></span>
-                      <span id="dish-category" class="dish-category-badge"></span>
-                    </div>
-                    <div class="dish-controls">
-                      <button id="dish-prev" class="dish-nav-btn" type="button" aria-label="Önceki lezzet">‹</button>
-                      <button id="dish-next" class="dish-nav-btn" type="button" aria-label="Sonraki lezzet">›</button>
-                      <button id="dish-close" class="dish-nav-btn dish-close-btn" type="button" aria-label="Lezzet kartını kapat">✕</button>
-                    </div>
-                  </div>
-
-                  <h4 id="dish-name"></h4>
-                  <p id="dish-desc"></p>
-
-                  <div id="dish-features" class="dish-features"></div>
-                </div>
-              </article>
-            </div>
+              <div class="dish-info">
+                <h4 id="dish-name">Mengen Pilavı</h4>
+                <p class="dish-origin"><span id="dish-origin">Mengen (Aşçılığın Başkenti)</span><span id="dish-category">Osmanlı Saray Mirası</span></p>
+                <p id="dish-desc" class="dish-desc">Osmanlı saray mutfağına başaşçılar yetiştiren Mengen’in tescilli şaheseri; kuzu eti, doğranmış mantar, ceviz içi, dereotu, domates ve köy tereyağıyla ağır ateşte demlenerek festival ve düğün sofralarının baş tacı olur.</p>
+                <dl class="dish-facts">
+                  <dt>Öne çıkan</dt>
+                  <dd id="dish-features">Kuzu Eti &amp; Mantar, İri Kıyılmış Ceviz, Taze Dereotu &amp; Tereyağı, Saray Aşçısı Tekniği</dd>
+                  <dt>Sunum</dt>
+                  <dd id="dish-serving">Bakır Sahan &amp; Tereyağlı Sunum</dd>
+                </dl>
+              </div>
+            </article>
           </div>
         </div>
       </div>
@@ -2762,10 +2694,8 @@
         <span id="modal-badge" class="place-badge"></span>
       </div>
       <div class="modal-body">
-        <div class="modal-meta-top">
-          <span id="modal-best-time" class="modal-season-pill"></span>
-        </div>
         <h3 id="modal-title"></h3>
+        <p id="modal-best-time" class="modal-subtitle"></p>
         <p id="modal-desc"></p>
         <div id="place-route" class="route-box" hidden>
           <button class="route-btn" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7.5 3L13.5 21 21 3z"/></svg><span class="route-btn-label">Konumumdan Yol Tarifi Al</span></button>

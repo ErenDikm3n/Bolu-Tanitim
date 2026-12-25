@@ -84,13 +84,26 @@
     }
   });
 
+  // iOS can still drag the page behind a window: allow touches only where the window itself scrolls
+  document.querySelectorAll(".modal-backdrop").forEach((dialog) => {
+    dialog.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches.length > 1) return; // pinch zoom
+        const card = e.target.closest(".modal-card");
+        if (e.cancelable && (!card || card.scrollHeight <= card.clientHeight)) e.preventDefault();
+      },
+      { passive: false }
+    );
+  });
+
   function showDialog(dialog, focusTarget) {
     const card = dialog.querySelector(".modal-card");
     const wasOpen = dialog.classList.contains("is-open");
     if (!wasOpen) dialogReturnFocus = document.activeElement;
     dialog.classList.add("is-open");
     dialog.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    document.documentElement.classList.add("dialog-open");
     if (card) card.scrollTop = 0; // also when "next district" swaps the content
     if (!wasOpen && focusTarget) focusTarget.focus({ preventScroll: true });
     overlayChanged();
@@ -99,7 +112,7 @@
   function hideDialog(dialog) {
     dialog.classList.remove("is-open");
     dialog.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    document.documentElement.classList.remove("dialog-open");
     if (dialogReturnFocus && dialogReturnFocus.isConnected) {
       dialogReturnFocus.focus({ preventScroll: true });
     }
@@ -502,6 +515,8 @@
   let timelineInView = false;
   let lastScrolledState = null;
   let lastBackToTopState = null;
+  let backToTopAnchorY = 0;
+  let backToTopScrollingUp = false;
   let lastHeroPy = "";
   let lastEconPy = "";
   let lastTimelineProgress = "";
@@ -557,7 +572,14 @@
       lastScrolledState = isScrolled;
       navbar.classList.toggle("is-scrolled", isScrolled);
     }
-    const showBackToTop = scrollY > 520;
+    // On phones the button covers content, so it only shows while scrolling up or at the page end
+    if (Math.abs(scrollY - backToTopAnchorY) > 12) {
+      backToTopScrollingUp = scrollY < backToTopAnchorY;
+      backToTopAnchorY = scrollY;
+    }
+    const showBackToTop =
+      scrollY > 520 &&
+      (window.innerWidth > 768 || backToTopScrollingUp || scrollY > cachedDocHeight - 80);
     if (backToTopBtn && showBackToTop !== lastBackToTopState) {
       lastBackToTopState = showBackToTop;
       backToTopBtn.classList.toggle("is-visible-btn", showBackToTop);
@@ -2609,22 +2631,11 @@
   /* ------------------------------------------------------------------------
      11B. INTERACTIVE BOLU & MENGEN GASTRONOMY SHOWCASE
      ------------------------------------------------------------------------ */
-  const DISHES_ORDER = [
-    "abant-kebabi",
-    "bolu-koftesi",
-    "mengen-pilavi",
-    "ovmac-corbasi",
-    "patatesli-ekmek",
-    "ugut-tatlisi",
-    "saray-helvasi",
-    "kasik-tatlisi"
-  ];
 
   const DISHES_DATA = {
     "abant-kebabi": {
       name: "Abant Kebabı",
       img: "assets/images/dish-abant-kebabi.jpg",
-      fallback: "assets/images/dish-abant-kebabi.jpg",
       illustrative: true,
       origin: "Bolu Merkez & Abant",
       category: "Saray & Doğa Mutfağı",
@@ -2635,7 +2646,6 @@
     "bolu-koftesi": {
       name: "Bolu Köftesi",
       img: "assets/images/dish-bolu-koftesi.jpg",
-      fallback: "assets/images/dish-bolu-koftesi.jpg",
       illustrative: true,
       origin: "Bolu Merkez",
       category: "Izgara Klasiği",
@@ -2646,7 +2656,6 @@
     "mengen-pilavi": {
       name: "Mengen Pilavı",
       img: "assets/images/dish-mengen-pilavi.jpg",
-      fallback: "assets/images/dish-mengen-pilavi.jpg",
       illustrative: true,
       origin: "Mengen (Aşçılığın Başkenti)",
       category: "Osmanlı Saray Mirası",
@@ -2657,7 +2666,6 @@
     "ovmac-corbasi": {
       name: "Ovmaç Çorbası",
       img: "assets/images/dish-ovmac-corbasi.jpg",
-      fallback: "assets/images/dish-ovmac-corbasi.jpg",
       illustrative: true,
       origin: "Bolu & Batı Karadeniz Köyleri",
       category: "Geleneksel Köy Çorbası",
@@ -2668,7 +2676,6 @@
     "patatesli-ekmek": {
       name: "Patatesli Köy Ekmeği",
       img: "assets/images/bolu-patatesli-ekmek.jpg",
-      fallback: "assets/images/bolu-patatesli-ekmek.jpg",
       origin: "Bolu Merkez & Kıbrıscık Köyleri",
       category: "Coğrafi İşaretli Lezzet",
       serving: "Taş Fırından Sıcak Dilim",
@@ -2678,7 +2685,6 @@
     "ugut-tatlisi": {
       name: "Göynük Uğut Tatlısı",
       img: "assets/images/goynuk-ugut-tatlisi.jpg",
-      fallback: "assets/images/goynuk-ugut-tatlisi.jpg",
       origin: "Göynük",
       category: "Coğrafi İşaretli Doğal Tatlı",
       serving: "Ceviz & Kaymak Eşliğinde",
@@ -2688,7 +2694,6 @@
     "saray-helvasi": {
       name: "Saray Helvası",
       img: "assets/images/dish-saray-helvasi.jpg",
-      fallback: "assets/images/dish-saray-helvasi.jpg",
       illustrative: true,
       origin: "Mudurnu",
       category: "Coğrafi İşaretli Saray Tatlısı",
@@ -2699,7 +2704,6 @@
     "kasik-tatlisi": {
       name: "Kaşık Tatlısı (Kaşık Sapı)",
       img: "assets/images/bolu-kasik-tatlisi.jpg",
-      fallback: "assets/images/bolu-kasik-tatlisi.jpg",
       origin: "Bolu & Mengen Mutfağı",
       category: "Yöresel Hamur Lezzeti",
       serving: "Ceviz & Tereyağı Eşliğinde",
@@ -2708,8 +2712,7 @@
     }
   };
 
-  const dishDrawer = document.getElementById("dish-drawer");
-  const dishDetailCard = document.getElementById("dish-detail-card");
+  const dishPhotoFrame = document.getElementById("dish-photo-frame");
   const dishPhoto = document.getElementById("dish-photo");
   const dishServing = document.getElementById("dish-serving");
   const dishIllustrative = document.getElementById("dish-illustrative");
@@ -2718,287 +2721,69 @@
   const dishName = document.getElementById("dish-name");
   const dishDesc = document.getElementById("dish-desc");
   const dishFeatures = document.getElementById("dish-features");
-  const dishPrevBtn = document.getElementById("dish-prev");
-  const dishNextBtn = document.getElementById("dish-next");
-  const dishCloseBtn = document.getElementById("dish-close");
-  const dishStripViewport = document.getElementById("dish-strip-viewport");
-  const dishStripTrack = document.getElementById("dish-strip-track");
-  const dishStripPrev = document.getElementById("dish-strip-prev");
-  const dishStripNext = document.getElementById("dish-strip-next");
+  const dishChipRow = document.getElementById("dish-chips");
   const dishChips = document.querySelectorAll(".dish-chip");
-  let activeDishKey = null;
-  let stripHoverPaused = false;
-  let stripDragging = false;
-  let stripDragged = false;
-  const STRIP_SPEED = 58; // px per second
-  let stripAnim = null;
-  let stripNudge = 0;
-  let cachedStripPeriod = 0;
-  let stripVisible = false;
-  let stripNudgeRaf = null;
+  let activeDishKey = "mengen-pilavi"; // the dish written in index.html
 
-  function measureStripPeriod() {
-    if (!dishStripTrack) {
-      cachedStripPeriod = 0;
-      return 0;
-    }
-    if (dishChips.length >= 16) {
-      const period = dishChips[8].offsetLeft - dishChips[0].offsetLeft;
-      if (period > 0) {
-        cachedStripPeriod = period;
-        return period;
-      }
-    }
-    cachedStripPeriod = dishStripTrack.scrollWidth * 0.5;
-    return cachedStripPeriod;
-  }
-
-  function normalizeOffset(val, period) {
-    if (!period || period <= 0) return 0;
-    return ((val % period) + period) % period;
-  }
-
-  // The strip runs as a compositor animation, so it costs no main-thread frames.
-  // Its position lives in the animation clock: offset (px) = currentTime * speed.
-  function getStripOffset() {
-    if (!stripAnim) return 0;
-    return normalizeOffset(((stripAnim.currentTime || 0) / 1000) * STRIP_SPEED, cachedStripPeriod);
-  }
-
-  function setStripOffset(px) {
-    if (stripAnim) stripAnim.currentTime = (normalizeOffset(px, cachedStripPeriod) / STRIP_SPEED) * 1000;
-  }
-
-  function syncStrip() {
-    if (!stripAnim) return;
-    const run = stripVisible && !stripHoverPaused && !stripDragging && !stripNudge && !prefersReducedMotion;
-    if (run) stripAnim.play();
-    else stripAnim.pause();
-  }
-
-  function buildStrip() {
-    const before = cachedStripPeriod;
-    const offset = getStripOffset();
-    const period = measureStripPeriod();
-    if (period <= 10 || (stripAnim && Math.abs(period - before) < 0.5)) return;
-    if (stripAnim) stripAnim.cancel();
-    stripAnim = dishStripTrack.animate(
-      [{ transform: "translate3d(0, 0, 0)" }, { transform: `translate3d(${-period}px, 0, 0)` }],
-      { duration: (period / STRIP_SPEED) * 1000, iterations: Infinity }
-    );
-    setStripOffset(offset);
-    syncStrip();
+  function showDishPhoto(key, data) {
+    if (!dishPhoto || dishPhoto.getAttribute("src") === data.img) return;
+    // The small photo is already loaded, so it stands in until the large one is ready
+    const chip = Array.from(dishChips).find((c) => c.dataset.dish === key);
+    const thumb = chip && chip.querySelector("img");
+    if (dishPhotoFrame && thumb) dishPhotoFrame.style.backgroundImage = `url("${thumb.getAttribute("src")}")`;
+    dishPhoto.classList.remove("is-photo-enter");
+    dishPhoto.style.opacity = "0";
+    dishPhoto.src = data.img;
+    const reveal = () => {
+      if (activeDishKey !== key) return; // another dish was chosen meanwhile
+      dishPhoto.style.opacity = "";
+      dishPhoto.classList.add("is-photo-enter");
+    };
+    dishPhoto.decode().then(reveal, reveal);
   }
 
   function openDish(key) {
     const base = DISHES_DATA[key];
-    if (!base || !dishDrawer) return;
+    if (!base) return;
     const en = getEn();
     const override = en && en.dishesData && en.dishesData[key] ? en.dishesData[key] : null;
     const data = override ? { ...base, ...override } : base;
     activeDishKey = key;
 
     dishChips.forEach((chip) => {
-      chip.classList.toggle("active", chip.dataset.dish === key);
+      const isActive = chip.dataset.dish === key;
+      chip.setAttribute("aria-pressed", String(isActive));
+      if (isActive && dishChipRow && dishChipRow.scrollWidth > dishChipRow.clientWidth) {
+        dishChipRow.scrollTo({
+          left: chip.offsetLeft - (dishChipRow.clientWidth - chip.offsetWidth) / 2,
+          behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+      }
     });
 
-    if (dishPhoto) {
-      dishPhoto.referrerPolicy = data.img.startsWith("http") ? "no-referrer" : "";
-      dishPhoto.onerror = () => {
-        dishPhoto.onerror = null;
-        dishPhoto.src = data.fallback;
-      };
-      dishPhoto.src = data.img;
-      dishPhoto.alt = data.name;
-      dishPhoto.classList.remove("is-photo-enter");
-      void dishPhoto.offsetWidth;
-      dishPhoto.classList.add("is-photo-enter");
-    }
-
+    showDishPhoto(key, data);
+    if (dishPhoto) dishPhoto.alt = data.name;
     if (dishServing) dishServing.textContent = data.serving;
     if (dishIllustrative) dishIllustrative.hidden = !data.illustrative;
     if (dishOrigin) dishOrigin.textContent = data.origin;
     if (dishCategory) dishCategory.textContent = data.category;
     if (dishName) dishName.textContent = data.name;
     if (dishDesc) dishDesc.textContent = data.desc;
-
-    if (dishFeatures) {
-      dishFeatures.innerHTML = data.features
-        .map((feat, idx) => `<span class="dish-feature-pill" style="--i:${idx}">${feat}</span>`)
-        .join("");
-    }
-
-    dishDrawer.classList.add("is-open");
-    dishDrawer.setAttribute("aria-hidden", "false");
-    overlayChanged();
-
-    if (dishDetailCard) {
-      dishDetailCard.classList.remove("is-swapping-dish");
-      void dishDetailCard.offsetWidth;
-      dishDetailCard.classList.add("is-swapping-dish");
-    }
+    if (dishFeatures) dishFeatures.textContent = data.features.join(", ");
   }
 
-  function closeDishDrawer() {
-    if (!dishDrawer) return;
-    if (dishDrawer.contains(document.activeElement)) {
-      const chip = Array.from(dishChips).find((c) => c.dataset.dish === activeDishKey);
-      if (chip) chip.focus({ preventScroll: true });
-    }
-    activeDishKey = null;
-    dishDrawer.classList.remove("is-open");
-    dishDrawer.setAttribute("aria-hidden", "true");
-    dishChips.forEach((chip) => chip.classList.remove("active"));
-    overlayChanged();
-  }
+  dishChips.forEach((chip) => {
+    chip.addEventListener("click", () => openDish(chip.dataset.dish));
+  });
 
   // Bottom to top: the back button closes the last one that is open
   [
-    [dishDrawer, closeDishDrawer],
     [mobileDrawer, () => setDrawerOpen(false)],
     [modalBackdrop, closePlaceModal],
     [districtModal, closeDistrictModal]
   ].forEach(([el, close]) => {
     if (el) overlays.push({ isOpen: () => el.classList.contains("is-open"), close });
   });
-
-  function nudgeStrip(px) {
-    stripNudge += px;
-    syncStrip();
-    if (stripNudgeRaf) return;
-    let last = 0;
-    const step = (now) => {
-      const dt = last ? Math.min(48, now - last) : 16;
-      last = now;
-      const move = Math.abs(stripNudge) > 0.25 ? stripNudge * Math.min(1, dt * 0.014) : stripNudge;
-      setStripOffset(getStripOffset() + move);
-      stripNudge -= move;
-      if (stripNudge) {
-        stripNudgeRaf = requestAnimationFrame(step);
-      } else {
-        stripNudgeRaf = null;
-        syncStrip();
-      }
-    };
-    stripNudgeRaf = requestAnimationFrame(step);
-  }
-
-  if (dishStripViewport && dishStripTrack && dishStripTrack.animate) {
-    buildStrip();
-    if ("ResizeObserver" in window) {
-      // Late fonts, rotation and a language switch all change the chip widths
-      new ResizeObserver(buildStrip).observe(dishStripTrack);
-    } else {
-      window.addEventListener("load", buildStrip);
-      window.addEventListener("resize", buildStrip);
-    }
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(
-        (entries) => {
-          stripVisible = entries[entries.length - 1].isIntersecting;
-          syncStrip();
-        },
-        { rootMargin: "120px 0px", threshold: 0.01 }
-      ).observe(dishStripViewport);
-    } else {
-      stripVisible = true;
-      syncStrip();
-    }
-  }
-
-  if (dishStripPrev) {
-    dishStripPrev.addEventListener("click", () => {
-      nudgeStrip(-280);
-    });
-  }
-
-  if (dishStripNext) {
-    dishStripNext.addEventListener("click", () => {
-      nudgeStrip(280);
-    });
-  }
-
-  if (dishStripViewport) {
-    let startX = 0;
-    let startOffset = 0;
-
-    dishStripViewport.addEventListener("pointerenter", (e) => {
-      if (e.pointerType !== "mouse") return;
-      stripHoverPaused = true;
-      syncStrip();
-    });
-    dishStripViewport.addEventListener("pointerleave", (e) => {
-      if (e.pointerType !== "mouse") return;
-      stripHoverPaused = false;
-      syncStrip();
-    });
-
-    dishStripViewport.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0 && e.pointerType === "mouse") return;
-      stripDragging = true;
-      stripDragged = false;
-      stripNudge = 0;
-      startX = e.clientX;
-      startOffset = getStripOffset();
-      syncStrip();
-      dishStripViewport.classList.add("is-dragging");
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!stripDragging) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 6) stripDragged = true;
-      if (stripDragged) {
-        setStripOffset(startOffset - dx);
-      }
-    });
-
-    function endStripDrag() {
-      if (!stripDragging) return;
-      stripDragging = false;
-      syncStrip();
-      if (dishStripViewport) dishStripViewport.classList.remove("is-dragging");
-      setTimeout(() => {
-        stripDragged = false;
-      }, 60);
-    }
-
-    window.addEventListener("pointerup", endStripDrag);
-    window.addEventListener("pointercancel", endStripDrag);
-  }
-
-  dishChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      if (stripDragged) return;
-      const key = chip.dataset.dish;
-      if (!key) return;
-      if (activeDishKey === key && dishDrawer && dishDrawer.classList.contains("is-open")) {
-        closeDishDrawer();
-      } else {
-        openDish(key);
-      }
-    });
-  });
-
-  if (dishPrevBtn) {
-    dishPrevBtn.addEventListener("click", () => {
-      const idx = DISHES_ORDER.indexOf(activeDishKey);
-      const prevIdx = idx <= 0 ? DISHES_ORDER.length - 1 : idx - 1;
-      openDish(DISHES_ORDER[prevIdx]);
-    });
-  }
-
-  if (dishNextBtn) {
-    dishNextBtn.addEventListener("click", () => {
-      const idx = DISHES_ORDER.indexOf(activeDishKey);
-      const nextIdx = idx < 0 || idx >= DISHES_ORDER.length - 1 ? 0 : idx + 1;
-      openDish(DISHES_ORDER[nextIdx]);
-    });
-  }
-
-  if (dishCloseBtn) {
-    dishCloseBtn.addEventListener("click", closeDishDrawer);
-  }
 
   /* ------------------------------------------------------------------------
      12. BOLU DOĞA SPORLARI & AÇIK HAVA FİLTRE + İPUCU KARTLARI
@@ -3190,7 +2975,7 @@
     { id: "#egitim", title: "BAİBÜ & Üniversite Hastanesi", sub: "Gölköy Kampüsü • Eğitim", catTr: "Bölüm", catEn: "Section", kw: "universite baibu hastane tip kutuphane kampus ogrenci yurt kyk burs" },
     { id: "#egitim", title: "Mengen Aşçılık Lisesi (1985)", sub: "Mengen • Türkiye’nin İlk Aşçılık Lisesi", catTr: "Eğitim", catEn: "Education", kw: "mengen ascilik lisesi asci meslek lisesi 1985 gastronomi" },
     { id: "#bolu-harita", title: "Bolu İlçe ve Doğa Haritası", sub: "14 Nokta & Rota Çizimi", catTr: "Harita", catEn: "Map", kw: "harita map ilceler rota pin" },
-    { id: "#mevsim-karsilastir", title: "Aynı Açıdan Mevsim Karşılaştırma", sub: "Canlı Sürgü", catTr: "Görsel", catEn: "Compare", kw: "mevsim karsilastir surgu yaz kis sonbahar" },
+    { id: "#mevsim-karsilastir", title: "Mevsim Karşılaştırma", sub: "Canlı Sürgü", catTr: "Görsel", catEn: "Compare", kw: "mevsim karsilastir surgu yaz kis sonbahar" },
     { id: "#outdoor-grid", title: "Doğa Sporları & Açık Hava", sub: "Kamp, Kayak, Termal, Bisiklet", catTr: "Aktivite", catEn: "Outdoor", kw: "doga spor kamp kayak bisiklet trekking termal" },
     { id: "#ekonomi", title: "Sanayi & Bolu Teknokent", sub: "OSB • Üretim & Ar-Ge", catTr: "Ekonomi", catEn: "Economy", kw: "ekonomi sanayi osb teknokent arge istihdam fabrika arcelik beko gerede deri beyaz et tavuk tarim orman urunleri mobilya turizm" },
     { id: "#spor", title: "Boluspor", sub: "Futbol • Kırmızı Beyaz • 1965", catTr: "Spor", catEn: "Sports", kw: "spor futbol takim kulup stadyum stat ataturk stadyumu mac lig kupa kirmizi beyaz ridvan dilmen recep cetin" },
@@ -3246,7 +3031,7 @@
       openDistrictModal(item.key);
     } else if (item.type === "dish") {
       const gastro = document.querySelector(".gastronomy-wrap");
-      if (gastro) gastro.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+      if (gastro) gastro.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
       openDish(item.key);
     } else if (item.type === "festival") {
       filterFestivals(item.key);
@@ -3576,7 +3361,7 @@
 
     setTextCached(document.querySelector(".gastronomy-head h3"), d.gastronomyTitle);
     setTextCached(document.querySelector(".gastronomy-hint"), d.gastronomyHint);
-    setTextCached(document.querySelector(".gastronomy-head > span"), d.gastronomyBadge);
+    applyPairMap(".dish-facts dt", d.dishFactLabels);
     applyPairMap(".dish-chip span", d.dishChipNames);
 
     setTextCached(document.querySelector(".outdoor-box .mini-label"), d.outdoorKicker);
@@ -3660,9 +3445,7 @@
     goToEduSlide(eduSlideIndex, true);
     renderEduTab(activeEduTabKey, true);
     renderSectorTab(activeSectorKey);
-    if (dishDrawer && dishDrawer.classList.contains("is-open") && activeDishKey) {
-      openDish(activeDishKey);
-    }
+    openDish(activeDishKey);
     if (districtModal && districtModal.classList.contains("is-open") && activeDistrictKey) {
       openDistrictModal(activeDistrictKey);
     }
