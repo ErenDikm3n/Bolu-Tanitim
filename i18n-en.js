@@ -30,7 +30,7 @@ window.BOLU_EN = {
     "Spor ve Boluspor": "Sports and Boluspor",
     "Bolu Atatürk Stadyumu’nun genel görünümü": "General view of Bolu Atatürk Stadium",
     "Bolu’nun tarihi, Abant ve Yedigöller gibi doğa rotaları, 9 ilçesi, mutfağı, BAİBÜ ve sanayisini keşfedin.": "Discover Bolu's history, nature routes such as Abant and Yedigöller, its 9 districts, cuisine, university and industry.",
-    "Hızlı Kısayol Menüsü": "Quick shortcuts menu",
+    "Menü": "Menu",
     "Bolu Ana Sayfa": "Bolu home page",
     "Ana Menü": "Main menu",
     "Site içi arama": "Search the site",
@@ -46,7 +46,7 @@ window.BOLU_EN = {
     "Eğitim": "Education",
     "Sanayi ve Ekonomi": "Industry and economy",
     "Bolu Gölcük Tabiat Parkı sabah sisi ve göl manzarası": "Morning mist over the lake at Gölcük Nature Park, Bolu",
-    "Abant Gölü Tabiat Parkı çam ormanları ve göl panoraması": "Pine forests and lake panorama at Lake Abant Nature Park",
+    "Abant Gölü Milli Parkı çam ormanları ve göl panoraması": "Pine forests and lake panorama at Lake Abant National Park",
     "Yedigöller Milli Parkı kayın ormanları ve şelaleler": "Beech forests and waterfalls in Yedigöller National Park",
     "Göynük ve Mudurnu tarihi Osmanlı konakları panoraması": "Panorama of historic Ottoman mansions in Göynük and Mudurnu",
     "Bolu Öne Çıkan Veriler": "Bolu key facts",
@@ -58,7 +58,7 @@ window.BOLU_EN = {
     "Bolu Köroğlu Heykeli ve anıtı": "Köroğlu statue and monument in Bolu",
     "Bolu’nun Babası merhum hayırsever İzzet Baysal portresi": "Portrait of the late philanthropist İzzet Baysal, the Father of Bolu",
     "Gezilecek yer kategorileri": "Place categories",
-    "Abant Gölü Tabiat Parkı ve yürüyüş yolu": "Lake Abant Nature Park and its walking trail",
+    "Abant Gölü Milli Parkı ve yürüyüş yolu": "Lake Abant National Park and its walking trail",
     "Yedigöller Milli Parkı şelalesi ve orman gölü": "Waterfall and forest lake in Yedigöller National Park",
     "Gölcük Tabiat Parkı ahşap konukevi ve göl yansıması": "Wooden guesthouse reflected in the lake at Gölcük Nature Park",
     "Göynük tarihi Osmanlı konakları ve Zafer Kulesi": "Historic Ottoman mansions and Victory Tower in Göynük",
@@ -81,11 +81,11 @@ window.BOLU_EN = {
     "Gerede ilçe merkezi genel görünümü": "General view of Gerede town centre",
     "Kış günü Mengen’de Çayyolu, dere kenarı ve ilçe evleri": "Çayyolu in Mengen on a winter day, with the stream and houses of the town",
     "Tarihi Mudurnu konakları ve vadi manzarası": "Historic Mudurnu mansions and valley view",
-    "Göynük Zafer Kulesi ve Osmanlı evleri": "Göynük Victory Tower and Ottoman houses",
-    "Seben ilçe merkezi ve vadi görünümü": "Seben town centre and valley view",
+    "Göynük ilçe merkezi, yamaca yayılan kırmızı çatılı Osmanlı evleri": "Göynük town centre, red-roofed Ottoman houses spread across the hillside",
+    "Seben ilçe merkezi, cami ve arkasındaki dağlar": "Seben town centre with its mosque and the mountains behind",
     "Dörtdivan ilçe merkezi ve Köroğlu meydanı": "Dörtdivan town centre and Köroğlu square",
-    "Yeniçağa ilçe merkezi ve Yeniçağa Gölü kıyısı görünümü": "Yeniçağa town centre and the shore of Lake Yeniçağa",
-    "Kıbrıscık ilçe merkezi ve Köroğlu dağları görünümü": "Kıbrıscık town centre and the Köroğlu Mountains",
+    "Yeniçağa ilçe merkezi ve Yeniçağa Gölü, havadan görünüm": "Aerial view of Yeniçağa town centre and Lake Yeniçağa",
+    "Kıbrıscık ilçe merkezi, ana cadde ve kırmızı çatılı evler": "Kıbrıscık town centre, main road and red-roofed houses",
     "Lezzet şeridini sola kaydır": "Scroll dishes left",
     "Bolu Yöresel Lezzetleri": "Local dishes of Bolu",
     "Lezzet şeridini sağa kaydır": "Scroll dishes right",
@@ -153,8 +153,8 @@ window.BOLU_EN = {
 
   placesData: {
     abant: {
-      title: "Lake Abant Nature Park",
-      badge: "Nature Park",
+      title: "Lake Abant National Park",
+      badge: "National Park",
       coords: "40°36'N • 31°16'E",
       bestTime: "All Four Seasons",
       desc: "Situated 34 km from Bolu center at an altitude of 1,328 meters, Lake Abant is one of Turkey's most beloved lakeside retreats—framed by dense pine and fir forests, white water lilies along the shore, and a 7 km walking and cycling loop.",
@@ -253,7 +253,7 @@ window.BOLU_EN = {
         "Tranquil lakeside serenity away from crowds",
         "Trekking across Sarıalan & Aladağ highlands",
         "Healing thermal & physiotherapy waters in Karacasu",
-        "Camping, caravan stays & lakeside angling"
+        "Camping & angling in permitted areas"
       ]
     }
   },
@@ -273,7 +273,7 @@ window.BOLU_EN = {
     },
     aksemseddin: {
       title: "Akşemseddin Commemoration Day",
-      badge: "Spring • Late May",
+      badge: "Late May – Early June",
       bestTime: "Göynük • Historic Center",
       desc: "Annual gatherings celebrating the scholarly and spiritual heritage of Akşemseddin, mentor to Sultan Mehmed II, in Göynük. Visitors fill streets lined with historic timber mansions for recitals, panels, and traditional treats.",
       highlights: [
@@ -285,9 +285,9 @@ window.BOLU_EN = {
     },
     koroglu: {
       title: "International Köroğlu Festival",
-      badge: "Summer • August",
+      badge: "Summer • Dates Vary",
       bestTime: "Bolu Center & Dörtdivan",
-      desc: "Bolu's flagship summer festival honoring folk hero Köroğlu's legend of courage, justice, and freedom. Events across Bolu Center and Dörtdivan turn the highlands into a lively cultural gathering.",
+      desc: "Bolu's flagship summer festival honoring folk hero Köroğlu's legend of courage, justice, and freedom. Events across Bolu Center and Dörtdivan turn the highlands into a lively cultural gathering. It may not take place every year and dates vary, so check Bolu Municipality announcements first.",
       highlights: [
         "Equestrian jereed & traditional archery shows",
         "Köroğlu epic storytelling & folk bards",
@@ -297,9 +297,9 @@ window.BOLU_EN = {
     },
     "mengen-ascilik": {
       title: "International Mengen Culinary Festival",
-      badge: "Autumn • September",
+      badge: "Summer • August",
       bestTime: "Mengen",
-      desc: "Hosted every first week of September in Mengen—homeland of royal Ottoman chefs—this beloved culinary gathering unites giant cauldron dishes, cooking contests, and hands-on gastronomy workshops.",
+      desc: "A tradition since 1981 in Mengen, homeland of royal Ottoman chefs. It was last held in August 2024 and cancelled in 2025 and 2026 for budget reasons, so follow Mengen Municipality for the next date. The gathering unites giant cauldron dishes, cooking contests, and hands-on gastronomy workshops.",
       highlights: [
         "Cauldron dishes & Mengen Pilaf by master chefs",
         "National & international cooking contests",
@@ -309,9 +309,9 @@ window.BOLU_EN = {
     },
     "gerede-panayiri": {
       title: "Centuries-Old Gerede Fair",
-      badge: "Autumn • September",
+      badge: "Autumn • Sep – Oct",
       bestTime: "Gerede",
-      desc: "One of the Western Black Sea's oldest living trade and culture fairs, the Gerede Fair runs through mid-to-late September, drawing visitors from across the region for local goods and crafts.",
+      desc: "One of the Western Black Sea's oldest living trade and culture fairs, the Gerede Fair is held in two rounds (18–20 September and 2–4 October in 2026), drawing visitors from across the region for local goods and crafts.",
       highlights: [
         "Centuries-old regional goods & produce market",
         "Famous roasted goose & şakşak halva",
@@ -338,7 +338,7 @@ window.BOLU_EN = {
       tag: "PROVINCIAL CAPITAL • HEART OF LIFE",
       name: "Bolu Center",
       subtitle: "Green valley capital uniting university life, thermal wellness, and Bolu's iconic nature routes.",
-      population: "~222,000",
+      population: "~222,600",
       altitude: "",
       distance: "Center",
       identity: "Education & Thermal",
@@ -355,7 +355,7 @@ window.BOLU_EN = {
       tag: "INDUSTRY & HIGHLAND GATEWAY",
       name: "Gerede",
       subtitle: "Blending centuries-old leather craftsmanship with high-altitude pine plateaus and cross-country ski trails.",
-      population: "~35,500",
+      population: "~37,200",
       altitude: "1,450 m",
       distance: "52 km (East)",
       identity: "Industry & Winter Sports",
@@ -372,7 +372,7 @@ window.BOLU_EN = {
       tag: "CULINARY CAPITAL",
       name: "Mengen",
       subtitle: "Homeland of royal Ottoman palace chefs and modern gastronomy academies.",
-      population: "~14,000",
+      population: "~14,200",
       altitude: "610 m",
       distance: "58 km (Northeast)",
       identity: "Gastronomy & Forests",
@@ -389,7 +389,7 @@ window.BOLU_EN = {
       tag: "HISTORIC MANSIONS",
       name: "Mudurnu",
       subtitle: "A living Ottoman heritage town of Ahi guild culture, whitewashed mansions, and Sülüklü Lake.",
-      population: "~18,600",
+      population: "~18,100",
       altitude: "840 m",
       distance: "52 km (Southwest)",
       identity: "Historic Mansions & Ahi Guild",
@@ -406,7 +406,7 @@ window.BOLU_EN = {
       tag: "OTTOMAN HERITAGE",
       name: "Göynük",
       subtitle: "Historic Ottoman valley town beneath the Victory Tower, home to Akşemseddin's legacy and serene lakes.",
-      population: "~14,500",
+      population: "~14,300",
       altitude: "720 m",
       distance: "98 km (West)",
       identity: "History & Spirituality",
@@ -423,7 +423,7 @@ window.BOLU_EN = {
       tag: "ROCK DWELLINGS & FOSSIL FOREST",
       name: "Seben",
       subtitle: "Ancient rock-carved cliff dwellings, a million-year-old fossilized forest, and crisp mountain orchards.",
-      population: "~4,700",
+      population: "~4,400",
       altitude: "770 m",
       distance: "55 km (South)",
       identity: "Archaeology & Agriculture",
@@ -440,7 +440,7 @@ window.BOLU_EN = {
       tag: "HOMELAND OF KÖROĞLU",
       name: "Dörtdivan",
       subtitle: "Expansive highlands at the foothills of the Köroğlu Mountains, alive with Anatolian folk traditions.",
-      population: "~6,500",
+      population: "~6,200",
       altitude: "1,120 m",
       distance: "43 km (East)",
       identity: "Highlands & Folk Culture",
@@ -457,7 +457,7 @@ window.BOLU_EN = {
       tag: "BIRD SANCTUARY & LAKESIDE",
       name: "Yeniçağa",
       subtitle: "Peaceful wetland shores beside Lake Yeniçağa, a haven for birdwatchers and nature photographers.",
-      population: "~6,700",
+      population: "~6,400",
       altitude: "1,000 m",
       distance: "38 km (East)",
       identity: "Wetlands & Birding",
@@ -474,7 +474,7 @@ window.BOLU_EN = {
       tag: "SERENE HIGHLANDS & KARAGÖL",
       name: "Kıbrıscık",
       subtitle: "Untouched alpine nature behind the Köroğlu peaks, Karagöl Nature Park, and stone plateau villages.",
-      population: "~2,900",
+      population: "~3,800",
       altitude: "1,140 m",
       distance: "71 km (Southeast)",
       identity: "Ecotourism & Tranquil Nature",
@@ -562,7 +562,7 @@ window.BOLU_EN = {
       distance: "Starting Point",
       title: "Bolu Center",
       desc: "Green valley hub where routes to Abant, Gölcük, and Yedigöller converge—home to BAİBÜ Campus, Karacasu Thermal Springs, and İzzet Baysal Street.",
-      tags: ["~222,000 Pop.", "Abant & Gölcük Gateway", "Main Hub"],
+      tags: ["~222,600 Pop.", "Abant & Gölcük Gateway", "Main Hub"],
       actionLabel: "View in District Guide →"
     },
     gerede: {
@@ -642,7 +642,7 @@ window.BOLU_EN = {
       distance: "~10 km to Center",
       title: "BAİBÜ Gölköy Campus",
       desc: "Pine-surrounded Gölköy Main Campus hosting 16 faculties, University Research Hospital, and Bolu Technopark.",
-      tags: ["35,600+ Students", "University Hospital", "Gölköy"],
+      tags: ["30,600+ Students", "University Hospital", "Gölköy"],
       actionLabel: "Go to Education →"
     },
     golcuk: {
@@ -695,7 +695,7 @@ window.BOLU_EN = {
   seasonsData: {
     ilkbahar: {
       title: "Spring: Emerald Awakening & Waterfalls",
-      desc: "Flowing waterfalls in Yedigöller as mountain snow melts, water lilies along Abant's shores, and Bolu's freshest oxygen-rich pine forests.",
+      desc: "Flowing waterfalls in Yedigöller as mountain snow melts, fresh green shores around Abant, and Bolu's freshest oxygen-rich pine forests.",
       tags: ["Yedigöller Trekking", "Lake Abant Cycling", "Akkaya Travertines"],
       badge: "April – June",
       spot: "Suggested Stop: Abant & Gölcük",
@@ -703,7 +703,7 @@ window.BOLU_EN = {
     },
     yaz: {
       title: "Summer: Cool Highlands & Forest Lakes",
-      desc: "A refreshing mountain climate across Sarıalan and Aladağ plateaus under dense pine canopies, ideal for camping and cycling.",
+      desc: "A refreshing mountain climate across Sarıalan and Aladağ plateaus under dense pine canopies, plus water lilies in bloom at Abant and Gölcük.",
       tags: ["Aladağ & Sarıalan Plateaus", "Sünnet Lake Camping", "Göynük & Mudurnu Heritage"],
       badge: "July – August",
       spot: "Suggested Stop: Highlands & Sünnet Lake",
@@ -756,7 +756,7 @@ window.BOLU_EN = {
       caption: "BAİBÜ Faculty of Medicine Morphology & Deanery",
       kicker: "ACADEMIC QUALITY & RESEARCH",
       title: "Accredited Programs, Strong Faculty & 24/7 Library",
-      desc: "Delivers education across 16 faculties, 8 vocational schools, and 1 institute with 1,482 faculty members, backed by 5-year YÖKAK Full Accreditation.",
+      desc: "Delivers education across 16 faculties, 8 vocational schools, and 1 institute with 1,477 faculty members, backed by 5-year YÖKAK Full Accreditation.",
       bullets: [
         "Fuat Sezgin Library: 14,100 m² complex, 1,000+ seats & 24/7 access during exams",
         "120,000+ print books, 800,000+ e-books & 70+ international research databases",
@@ -884,16 +884,11 @@ window.BOLU_EN = {
     osb: {
       kicker: "MANUFACTURING & EXPORT POWER",
       title: "Bolu Mixed OIZ & Major Industrial Plants",
-      desc: "Bolu Mixed & Textile OIZ, Gerede OIZ, and Yeniçağa OIZ operate near full capacity alongside ongoing 2nd OIZ expansions. Flagship plants such as the Arçelik Cooking Appliances Facility provide employment for thousands.",
+      desc: "Bolu Mixed & Textile OIZ, Gerede OIZ, and Yeniçağa OIZ operate near full capacity alongside ongoing 2nd OIZ expansions. Beko's (Arçelik) Cooking Appliances Plant, which makes ovens and cooktops, is also in Bolu.",
       bullets: [
-        "Arçelik Cooking Appliances Plant (ovens and cooktops)",
+        "Beko Cooking Appliances Plant (ovens and cooktops)",
         "Bolu Mixed & Textile, Gerede, and Yeniçağa OIZ zones",
         "Seamless freight logistics along D-100 & TEM Highway"
-      ],
-      meters: [
-        { label: "Employment Contribution", val: 92 },
-        { label: "Export & Market Reach", val: 88 },
-        { label: "Green & Sustainable Infra", val: 85 }
       ]
     },
     deri: {
@@ -904,11 +899,6 @@ window.BOLU_EN = {
         "1,315,000 m² purpose-built specialized industrial park",
         "Central modern wastewater treatment & green compliance",
         "Centuries-old Gerede leathercraft & international exports"
-      ],
-      meters: [
-        { label: "Sector Specialization", val: 95 },
-        { label: "Environmental Treatment", val: 90 },
-        { label: "Export Capacity", val: 86 }
       ]
     },
     tarim: {
@@ -919,11 +909,6 @@ window.BOLU_EN = {
         "Major integrated poultry, feed, and food processing plants",
         "Highland Bolu potatoes, sugar beets & fertile plains",
         "Seben-Mudurnu Livestock & Geothermal Greenhouse OIZ vision"
-      ],
-      meters: [
-        { label: "National Production Share", val: 96 },
-        { label: "Integrated Plant Infra", val: 91 },
-        { label: "Geothermal Agro Vision", val: 84 }
       ]
     },
     orman: {
@@ -934,11 +919,6 @@ window.BOLU_EN = {
         "Sustainable raw material base from 65% forest cover",
         "Furniture, engineered wood, timber & packaging plants",
         "Planned sustainable forestry balancing nature & industry"
-      ],
-      meters: [
-        { label: "Natural Resource Wealth", val: 98 },
-        { label: "Value-Added Wood Output", val: 87 },
-        { label: "Sustainability Balance", val: 93 }
       ]
     },
     teknokent: {
@@ -949,11 +929,6 @@ window.BOLU_EN = {
         "Direct university–industry collaboration with BAİBÜ",
         "Software, informatics, engineering & R&D startups",
         "Focused nature-side campus R&D and incubation spaces"
-      ],
-      meters: [
-        { label: "University–Industry Synergy", val: 90 },
-        { label: "R&D & Innovation Pace", val: 85 },
-        { label: "Founder Support", val: 88 }
       ]
     },
     turizm: {
@@ -964,35 +939,33 @@ window.BOLU_EN = {
         "12-month ecotourism, camping, caravan & winter ski season",
         "Growing wellness & thermal tourism in Karacasu",
         "Culinary economy driven by Mengen chef heritage"
-      ],
-      meters: [
-        { label: "4-Season Visitor Demand", val: 94 },
-        { label: "Gastronomy Brand Value", val: 95 },
-        { label: "Service Sector Employment", val: 89 }
       ]
     }
   },
 
   searchFestivals: [
     { title: "İzzet Baysal Appreciation Days", sub: "May • Bolu Center", kwEn: "izzet baysal appreciation days may bolu" },
-    { title: "Akşemseddin Commemoration Day", sub: "May • Göynük", kwEn: "aksemseddin commemoration may goynuk" },
-    { title: "International Köroğlu Festival", sub: "August • Dörtdivan & Center", kwEn: "koroglu festival august dortdivan summer" },
-    { title: "International Mengen Culinary Festival", sub: "September • Mengen", kwEn: "mengen culinary chef festival september autumn" },
-    { title: "Centuries-Old Gerede Fair", sub: "September • Gerede", kwEn: "gerede fair panayir september autumn" },
+    { title: "Akşemseddin Commemoration Day", sub: "Late May – June • Göynük", kwEn: "aksemseddin commemoration may goynuk" },
+    { title: "International Köroğlu Festival", sub: "Summer • Dörtdivan & Center", kwEn: "koroglu festival august dortdivan summer" },
+    { title: "International Mengen Culinary Festival", sub: "August • Mengen", kwEn: "mengen culinary chef festival august summer" },
+    { title: "Centuries-Old Gerede Fair", sub: "Sep – Oct • Gerede", kwEn: "gerede fair panayir september october autumn" },
     { title: "Kartalkaya & Arkut Winter Season", sub: "Dec – Mar • Köroğlu", kwEn: "kartalkaya arkut ski snow winter season" }
   ],
 
   searchSections: [
-    { title: "BAİBÜ & University Hospital", sub: "Gölköy Campus • Education", kwEn: "education baibu university hospital library campus medicine" },
+    { title: "BAİBÜ & University Hospital", sub: "Gölköy Campus • Education", kwEn: "education baibu university hospital library campus medicine student dorm scholarship" },
     { title: "Mengen Culinary High School (1985)", sub: "Mengen • Turkey's First Culinary High School", kwEn: "mengen culinary high school 1985 gastronomy chef" },
     { title: "Bolu District & Nature Map", sub: "14 Pins & Route Line", kwEn: "map interactive districts nature pins" },
     { title: "Same-Angle Seasonal Comparison", sub: "Live Slider", kwEn: "season comparison slider summer winter autumn" },
     { title: "Outdoor Sports & Nature Trails", sub: "Camping, Ski, Thermal, Cycling", kwEn: "outdoor sports nature hiking trekking camp ski cycling thermal birding" },
-    { title: "Industry & Bolu Technopark", sub: "OIZ • Production & R&D", kwEn: "economy industry oiz technopark employment poultry timber leather" },
+    { title: "Industry & Bolu Technopark", sub: "OIZ • Production & R&D", kwEn: "economy industry oiz technopark employment factory arcelik beko poultry timber furniture leather tourism" },
     { title: "Boluspor", sub: "Football • Red & White • 1965", kwEn: "sports football soccer club team stadium league cup red white" },
     { title: "Other Sports in Bolu", sub: "Volleyball • Handball • Hockey • Skiing", kwEn: "sports volleyball handball indoor hockey cross country skiing olympics" },
-    { title: "What to Buy in Bolu", sub: "Candy • Cheese • Lace • Weaving", kwEn: "gifts souvenirs shopping hazelnut candy chocolate cornelian cherry tarhana mengen cheese needle lace weaving" },
-    { title: "Frequently Asked Questions", sub: "Getting There • Seasons • Camping • Skiing", kwEn: "faq questions answers transport how to get bus train airport road closed camping tent caravan barbecue how many days" }
+    { title: "What to Buy in Bolu", sub: "Candy • Cheese • Lace • Weaving", kwEn: "gifts souvenirs shopping hazelnut candy chocolate bolci cornelian cherry tarhana mengen cheese needle lace weaving" },
+    { title: "Frequently Asked Questions", sub: "Getting There • Seasons • Camping • Skiing", kwEn: "faq questions answers transport how to get bus train airport road closed camping tent caravan barbecue how many days" },
+    { title: "History of Bolu", sub: "From Antiquity to Today", kwEn: "history ancient roman ottoman claudiopolis koroglu izzet baysal" },
+    { title: "Bolu in Numbers", sub: "Forest • Lakes • Students • Landmarks", kwEn: "numbers statistics forest lakes students landmarks" },
+    { title: "Population of Bolu", sub: "327,173 people", kwEn: "population how many people" }
   ],
 
   staticDom: {
@@ -1008,20 +981,15 @@ window.BOLU_EN = {
       "Economy"
     ],
     navCta: "Plan Route",
-    mobileDrawerTitle: "Quick Shortcuts",
+    mobileDrawerTitle: "Menu",
     mobileLinks: [
-      "Discover",
-      "Numbers",
       "Bolu History",
       "Places to Visit",
-      "Bolu Map",
-      "4-Season Slider",
       "Festivals",
       "9 Districts",
       "Bolu Cuisine",
       "What to Buy",
       "Sports in Bolu",
-      "Outdoor Sports",
       "BAİBÜ & Education",
       "Industry & Economy",
       "FAQ"
@@ -1045,7 +1013,7 @@ window.BOLU_EN = {
 <span class="line-mask"><span class="line-inner delay-3">Bolu</span></span>`,
     heroSubtitle: "Surrounded 65% by pine and beech forests, lakes shifting colors through four seasons, heritage from Claudiopolis to Köroğlu, İzzet Baysal's educational legacy, and nature-conscious industry.",
     heroCtas: ["Explore Bolu", "Explore 9 Districts"],
-    heroStatStrong: ["65% Forest Cover", "326,409 Population", "146+ Landmarks"],
+    heroStatStrong: ["65% Forest Cover", "327,173 Population", "146+ Landmarks"],
     heroStatSmall: ["4th Greenest Province", "9 Distinct Districts", "İzzet Baysal Foundation Legacy"],
     heroSlideMeta: [
       `<em class="mono-text">01</em> Gölcük`,
@@ -1060,7 +1028,7 @@ window.BOLU_EN = {
     metricDescs: [
       "According to Forestry Directorate data, 65% of Bolu's territory is forested—4th highest in Turkey.",
       "Seven landslide lakes stretching from Büyükgöl to Sazlıgöl, waterfalls, and vibrant seasonal palettes.",
-      "Over 35,600 students studying across the 3,926-decare forest campus in Gölköy and district units.",
+      "Over 30,600 students studying across the 3,926-decare forest campus in Gölköy and district units.",
       "Over 146 permanent schools, hospitals, dormitories, and university buildings shaping modern Bolu."
     ],
 
@@ -1085,24 +1053,24 @@ window.BOLU_EN = {
 
     historyTag: "HISTORY",
     historyTitleHtml: "Four Milestones in <em>Bolu History</em>",
-    historyDesc: "Key milestones from ancient Claudiopolis and Mengen's royal palace chefs to Köroğlu's legend and İzzet Baysal's enduring philanthropy.",
-    timelineEras: ["Antiquity – 11th Century", "Ottoman Palace Heritage", "Folk Epic", "Republic & Modern Bolu"],
+    historyDesc: "From ancient Claudiopolis to Köroğlu's legend, and from Mengen's palace chefs to İzzet Baysal's enduring works: Bolu's milestones in chronological order.",
+    timelineEras: ["Antiquity – 11th Century", "16th Century • Folk Epic", "17th – 19th Century", "20th Century • Republic"],
     timelineTitles: [
       "From Claudiopolis to Bolu",
-      "Culinary Capital Mengen",
       "Land of Köroğlu",
+      "Culinary Capital Mengen",
       "Father of Bolu: İzzet Baysal"
     ],
     timelineDescsHtml: [
       "Founded in the Bithynian and Roman era as <strong>Claudiopolis</strong>, the settlement became a Turkmen heartland in the 11th century and evolved into today's <strong>Bolu</strong>.",
-      "<strong>Mengen</strong>, which trained head chefs for the Ottoman Imperial Palace kitchens for centuries, remains the living heart of Turkish gastronomy today.",
       "Immortalized by the verse <em>“Greetings from me to the Bey of Bolu”</em>, folk hero <strong>Köroğlu</strong> stands across Bolu's mountains as a timeless symbol of courage, justice, and freedom.",
+      "<strong>Mengen</strong>, which trained cooks for the Ottoman palace kitchens, remains the living heart of Turkish gastronomy today.",
       "Having gifted over <strong>146 permanent landmarks</strong> in education, healthcare, and higher learning, beloved philanthropist İzzet Baysal is the architect of modern Bolu."
     ],
     timelineShowcaseCaptions: [
       "Claudiopolis • Ancient Heritage",
-      "Mengen • Chef Monument",
       "Bolu • Köroğlu Statue",
+      "Mengen • Chef Monument",
       "Father of Bolu • İzzet Baysal"
     ],
 
@@ -1113,7 +1081,7 @@ window.BOLU_EN = {
     placeBadges: ["Nature Park", "National Park", "Iconic Landmark", "Historic Town", "Historic Town", "Winter Tourism", "Geological Wonder", "Nature & Thermal"],
     placeSeasonTags: ["4 Seasons", "Autumn Icon", "Morning Mist", "Ottoman Heritage", "Ahi Culture", "Dec – April", "Mineral Waters", "Peace & Wellness"],
     placeCardTitles: [
-      "Lake Abant Nature Park",
+      "Lake Abant National Park",
       "Yedigöller National Park",
       "Gölcük Nature Park",
       "Göynük",
@@ -1167,8 +1135,8 @@ window.BOLU_EN = {
     festivalsTitleHtml: "Year-Round Bolu: <em>Festivals & Traditions</em>",
     festivalsDesc: "From İzzet Baysal Appreciation Days to the Mengen Culinary Festival and centuries-old Gerede Fair, every season brings a gathering in Bolu.",
     festivalFilters: ["All (6)", "Spring", "Summer", "Autumn", "Winter"],
-    festivalMonths: ["May • Annual", "Late May", "August", "September • 1st Week", "Mid & Late September", "December – March"],
-    festivalSeasonPills: ["Spring", "Spring", "Summer", "Autumn", "Autumn", "Winter"],
+    festivalMonths: ["May • Annual", "Late May – June", "Dates Vary", "August", "September – Early October", "December – March"],
+    festivalSeasonPills: ["Spring", "Spring", "Summer", "Summer", "Autumn", "Winter"],
     festivalLocs: [
       "Bolu Center & BAİBÜ",
       "Göynük • Historic Center",
@@ -1222,7 +1190,7 @@ window.BOLU_EN = {
     ],
     districtTitles: ["Bolu Center", "Gerede", "Mengen", "Mudurnu", "Göynük", "Seben", "Dörtdivan", "Yeniçağa", "Kıbrıscık"],
     districtMetas: [
-      "~222,000 Pop. • Provincial Center",
+      "~222,600 Pop. • Provincial Center",
       "Arkut Mt. • Leather OIZ",
       "Palace Cuisine • Şirinyazı Pond",
       "Ottoman Mansions • Sülüklü Lake",
@@ -1253,14 +1221,14 @@ window.BOLU_EN = {
     outdoorLocs: [
       "Aladağ & Sarıalan Highlands",
       "Yedigöller & Sünnet Lake",
-      "Lake Abant Nature Park",
+      "Lake Abant National Park",
       "Kartalkaya & Arkut Mountain",
       "Karacasu Thermal Springs",
       "Lake Yeniçağa & Seben–Kıbrıscık"
     ],
     outdoorTitles: [
       "Highland Hiking & Trekking",
-      "Forest Camping & Caravanning",
+      "Forest Camping & Stargazing",
       "Lakeside Cycling & Running",
       "Skiing, Snowboard & Cross-Country",
       "Thermal Healing & Recovery",
@@ -1268,7 +1236,7 @@ window.BOLU_EN = {
     ],
     outdoorDescs: [
       "Day hikes along marked forest trails through pine highlands and waterfalls.",
-      "Tent and caravan stays at designated lakeside forest campsites under starry skies.",
+      "Overnight stays in the forest at sites where tents are permitted, under starry skies.",
       "Cycling, walking, and morning runs along the flat 7 km loop around Lake Abant.",
       "Ski and snowboard slopes at Kartalkaya plus forest cross-country trails at Arkut.",
       "Year-round wellness and recovery in Karacasu's natural mineral-rich thermal pools.",
@@ -1276,7 +1244,7 @@ window.BOLU_EN = {
     ],
     outdoorFacts: [
       "1,450 m Avg. Alt.", "Marked Highland Trails",
-      "Designated Camp Zones", "Photo Safari & Stargazing",
+      "Designated Camp Zones", "Photo Safari",
       "~7 km Flat Trail", "Lakeside Bike Rentals",
       "2,200 m Summit Alt.", "Alpine & Cross-Country",
       "42–44°C Mineral Spring", "5 km to Center",
@@ -1285,7 +1253,7 @@ window.BOLU_EN = {
     outdoorTipCues: Array(6).fill("Practical Tip ▾"),
     outdoorTips: [
       "Pack waterproof hiking boots and a light windbreaker; plateau weather cools quickly in the afternoon.",
-      "Camping in Yedigöller is allowed only in designated areas; night temperatures can drop below 10°C even in summer.",
+      "In Yedigöller tents are allowed only in designated areas and caravans may not enter; night temperatures can drop below 10°C even in summer.",
       "The lake road is quietest between 08:00 and 10:00 AM; hourly bike rentals are available right at the entrance.",
       "Gerede Arkut Mountain is a premier cross-country ski venue; carry winter tires and snow chains in winter.",
       "For muscle recovery after trekking or skiing, stick to 15–20 minute thermal sessions and stay well hydrated.",
@@ -1294,10 +1262,10 @@ window.BOLU_EN = {
 
     eduTag: "EDUCATION, CAMPUS & STUDENT LIFE",
     eduTitleHtml: "In the Heart of the Forests: <em>Bolu Abant İzzet Baysal University</em>",
-    eduLeadHtml: "Founded in 1992 with backing from philanthropist <strong>İzzet Baysal</strong>'s foundation, <strong>BAİBÜ</strong> teaches <strong>35,691 students</strong> across its <strong>3,926-decare</strong> Gölköy forest campus. Alongside it stands <strong>Mengen Culinary High School (1985)</strong>, Turkey's first and most established culinary high school.",
+    eduLeadHtml: "Founded in 1992 with backing from philanthropist <strong>İzzet Baysal</strong>'s foundation, <strong>BAİBÜ</strong> teaches <strong>30,647 students</strong> across its <strong>3,926-decare</strong> Gölköy forest campus. Alongside it stands <strong>Mengen Culinary High School (1985)</strong>, Turkey's first and most established culinary high school.",
     eduFloatingStrong: "July 3, 1992",
     eduFloatingSpan: "Turkey's First Foundation-Supported Public University",
-    eduQuickStrong: ["35,691", "1,482", "3,926 Decares", "5-Year"],
+    eduQuickStrong: ["30,647", "1,477", "3,926 Decares", "5-Year"],
     eduQuickSpan: [
       "Total Students",
       "Academic Faculty",
@@ -1348,7 +1316,6 @@ window.BOLU_EN = {
       "Bolu Technopark & R&D",
       "Tourism & Gastronomy"
     ],
-    sectorMetersHeading: "Sector Performance Profile",
 
     footerDesc: "With forests spanning every shade of green and a culture uniting science, industry, and nature, Bolu leaves a lasting mark on every heart.",
     footerLinksTitle: "Quick Explore",
@@ -1369,7 +1336,7 @@ window.BOLU_EN = {
     footerBottom: ["City Breathing with Nature — Bolu Discovery Guide", "Turkey • Western Black Sea"],
 
     creditsTitle: "Photo Credits",
-    creditsNote: "Wikimedia Commons images have been resized.",
+    creditsNote: "Wikimedia Commons images have been resized and some cropped.",
     creditSubjects: [
       "Abant Kebab (illustrative)",
       "Bolu Köfte (illustrative)",
@@ -1378,6 +1345,10 @@ window.BOLU_EN = {
       "Saray Halva (illustrative)",
       "İzzet Baysal Street",
       "Çayyolu, Mengen",
+      "Göynük",
+      "Seben",
+      "Yeniçağa",
+      "Kıbrıscık",
       "Bolu Atatürk Stadium",
       "Boluspor logo",
       "Boluspor team bus",
@@ -1510,7 +1481,7 @@ window.BOLU_EN = {
       "It depends on what you want to see. Autumn is for the colors of Yedigöller, summer for the cool highlands, spring for lakeside walks and winter for skiing. Compare them in the <a href=\"#dort-mevsim\">seasons</a> section.",
       "Two days is a good start. Spend one on Abant and Mudurnu, and the other on Gölcük and the city center. The road to Yedigöller is long and winding, so give it a day of its own.",
       "Reaching the city center by bus is easy. The lakes and towns are far apart, so renting a car or joining a day tour is the most comfortable option. Yedigöller in particular is hard to reach without a car.",
-      "Not everywhere. A decision announced by the Governor's Office in March 2025 banned caravans from entering Yedigöller and tent camping at Gölcük. Barbecues are also banned, except in the permitted area on the Mengen side of Yedigöller and at the Kökez picnic area in Gölcük. Rules can change, so check the latest announcements from the Bolu Governor's Office before you go.",
+      "Not everywhere. A decision announced by the Governor's Office in March 2025 banned caravans from entering Yedigöller and tent camping at Gölcük. Barbecues are also banned, except in the permitted area on the Mengen side of Yedigöller and at the Kökez picnic area in Gölcük. In Abant, smoky fires such as barbecues and samovars are not allowed. Rules can change, so check the latest announcements from the Bolu Governor's Office before you go.",
       "It usually runs from December to April, and dates depend on the snow. Check that the slopes and facilities are open before you go.",
       "Hazelnut candy, cornelian cherry tarhana and Mengen cheese are among the most local choices. If you like handicrafts, look for Mudurnu needle lace and the Göynük tokalı örtme. See them all under <a href=\"#hediyelik\">What to Buy in Bolu</a>."
     ],

@@ -99,8 +99,8 @@
         id="mobile-menu-toggle"
         class="hamburger-btn"
         type="button"
-        title="Hızlı Kısayol Menüsü"
-        aria-label="Hızlı Kısayol Menüsü"
+        title="Menü"
+        aria-label="Menü"
         aria-expanded="false"
         aria-controls="mobile-drawer"
       >
@@ -189,89 +189,54 @@
       </div>
     </div>
 
-    <!-- Top-Left Quick Shortcut Drawer -->
+    <!-- Top-Left Menu -->
     <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
       <div class="mobile-drawer-head">
         <div class="mobile-drawer-heading">
-          <span id="mobile-drawer-title" class="mobile-drawer-title">Hızlı Kısayollar</span>
+          <span id="mobile-drawer-title" class="mobile-drawer-title">Menü</span>
         </div>
         <button id="mobile-drawer-close" class="mobile-drawer-close" type="button" aria-label="Menüyü kapat">✕</button>
       </div>
-      <nav class="mobile-nav-links" aria-label="Hızlı Kısayol Menüsü">
-        <a href="#hero" class="mobile-link" data-section="hero" style="--si:0">
-          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14 14 7.8 16.2 10 10 16.2 7.8"/></svg></span>
-          <span class="shortcut-text"><strong class="shortcut-title">Keşfet</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="#rakamlarla-bolu" class="mobile-link" data-section="rakamlarla-bolu" style="--si:1">
-          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8" rx="1"/><rect x="10.5" y="8" width="3" height="12" rx="1"/><rect x="15" y="4" width="3" height="16" rx="1"/></svg></span>
-          <span class="shortcut-text"><strong class="shortcut-title">Rakamlar</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="#tarih" class="mobile-link" data-section="tarih" style="--si:2">
+      <nav class="mobile-nav-links" aria-label="Menü">
+        <a href="#tarih" class="mobile-link" data-section="tarih" style="--si:0">
           <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-6a3 3 0 0 1 6 0v6"/></svg></span>
           <span class="shortcut-text"><strong class="shortcut-title">Bolu Tarihi</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="#gezilecek-yerler" class="mobile-link" data-section="gezilecek-yerler" style="--si:3">
+        <a href="#gezilecek-yerler" class="mobile-link" data-section="gezilecek-yerler" style="--si:1">
           <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l-5 7h3l-4 7h12l-4-7h3z"/><path d="M12 17v4"/></svg></span>
           <span class="shortcut-text"><strong class="shortcut-title">Gezilecek Yerler</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="#bolu-harita" class="mobile-link" data-section="gezilecek-yerler" style="--si:4">
-          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg></span>
-          <span class="shortcut-text"><strong class="shortcut-title">Bolu Haritası</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="#mevsim-karsilastir" class="mobile-link" data-section="gezilecek-yerler" style="--si:5">
-          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/></svg></span>
-          <span class="shortcut-text"><strong class="shortcut-title">4 Mevsim Sürgü</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="#festivaller" class="mobile-link" data-section="festivaller" style="--si:6">
+        <a href="#festivaller" class="mobile-link" data-section="festivaller" style="--si:2">
           <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2"/></svg></span>
           <span class="shortcut-text"><strong class="shortcut-title">Festivaller</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="#kesfet-bolu" class="mobile-link" data-section="kesfet-bolu" style="--si:7">
+        <a href="#kesfet-bolu" class="mobile-link" data-section="kesfet-bolu" style="--si:3">
           <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
           <span class="shortcut-text"><strong class="shortcut-title">9 İlçe</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="#dish-strip-viewport" class="mobile-link" data-section="kesfet-bolu" style="--si:8">
+        <a href="#dish-strip-viewport" class="mobile-link" data-section="kesfet-bolu" style="--si:4">
           <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M8 9c0-1.5 1-2 1-3M12 9c0-1.5 1-2 1-3M16 9c0-1.5 1-2 1-3"/></svg></span>
           <span class="shortcut-text"><strong class="shortcut-title">Bolu Mutfağı</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="#hediyelik" class="mobile-link" data-section="hediyelik" style="--si:9">
+        <a href="#hediyelik" class="mobile-link" data-section="hediyelik" style="--si:5">
           <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4z"/><path d="M3 7h18v4H3zM12 7v13"/><path d="M12 7c-2-4-6-4-6-1.500S9 7 12 7zM12 7c2-4 6-4 6-1.500S15 7 12 7z"/></svg></span>
           <span class="shortcut-text"><strong class="shortcut-title">Ne Alınır?</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="#spor" class="mobile-link" data-section="spor" style="--si:10">
+        <a href="#spor" class="mobile-link" data-section="spor" style="--si:6">
           <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.8 2.8-1.4 4.4H9.6l-1.4-4.4z"/><path d="M12 8V3M15.8 10.8l4.8-1.6M14.4 15.2l3 4.1M9.6 15.2l-3 4.1M8.2 10.8L3.4 9.2"/></svg></span>
           <span class="shortcut-text"><strong class="shortcut-title">Bolu’da Spor</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="#outdoor-grid" class="mobile-link" data-section="spor" style="--si:11">
-          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l9-14 9 14H3z"/><path d="M9 19l3-5 3 5"/></svg></span>
-          <span class="shortcut-text"><strong class="shortcut-title">Doğa Sporları</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="#egitim" class="mobile-link" data-section="egitim" style="--si:12">
+        <a href="#egitim" class="mobile-link" data-section="egitim" style="--si:7">
           <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
           <span class="shortcut-text"><strong class="shortcut-title">BAİBÜ &amp; Eğitim</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="#ekonomi" class="mobile-link" data-section="ekonomi" style="--si:13">
+        <a href="#ekonomi" class="mobile-link" data-section="ekonomi" style="--si:8">
           <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10l6 3v-3l6 3V7l6 3v10H3z"/><path d="M7 20v-3M11 20v-3M15 20v-3"/></svg></span>
           <span class="shortcut-text"><strong class="shortcut-title">Sanayi &amp; Ekonomi</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
         </a>
-        <a href="#sorular" class="mobile-link" data-section="sorular" style="--si:14">
+        <a href="#sorular" class="mobile-link" data-section="sorular" style="--si:9">
           <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700"/><path d="M12 16.800v.1"/></svg></span>
           <span class="shortcut-text"><strong class="shortcut-title">Sık Sorulanlar</strong></span>
-          <span class="shortcut-arrow" aria-hidden="true">→</span>
         </a>
       </nav>
     </div>
@@ -338,7 +303,7 @@
         />
         <img
           src="assets/images/abant-lake.jpg"
-          alt="Abant Gölü Tabiat Parkı çam ormanları ve göl panoraması"
+          alt="Abant Gölü Milli Parkı çam ormanları ve göl panoraması"
           class="hero-slide"
           loading="lazy"
           decoding="async"
@@ -405,7 +370,7 @@
           <div class="stat-pill">
             
             <div>
-              <strong>326.409 Nüfus</strong>
+              <strong>327.173 Nüfus</strong>
               <small>9 Özgün İlçe</small>
             </div>
           </div>
@@ -501,10 +466,10 @@
           <article class="metric-card reveal" data-delay="200">
             <span class="metric-kicker">AKADEMİK DİNAMİZM</span>
             <div class="metric-value">
-              <span class="counter" data-target="35" data-prefix="" data-suffix=".000+">0</span>
+              <span class="counter" data-target="30" data-prefix="" data-suffix=".000+">0</span>
             </div>
             <h3>BAİBÜ Öğrencisi</h3>
-            <p>Çam ormanlarının içindeki 3.926 dönümlük Gölköy Yerleşkesi ve ilçe kampüslerinde 35.600’ü aşkın öğrenci eğitim görüyor.</p>
+            <p>Çam ormanlarının içindeki 3.926 dönümlük Gölköy Yerleşkesi ve ilçe kampüslerinde 30.600’ü aşkın öğrenci eğitim görüyor.</p>
           </article>
 
           <article class="metric-card reveal" data-delay="300">
@@ -565,8 +530,8 @@
           <span class="section-tag">TARİHÇE</span>
           <h2>Bolu Tarihinden <em>Dört Dönüm Noktası</em></h2>
           <p>
-            Claudiopolis’ten Mengen’in saray aşçılarına, Köroğlu’nun destanından İzzet Baysal’ın eserlerine
-            Bolu’yu Bolu yapan en özel dönüm noktaları.
+            Claudiopolis’ten Köroğlu’nun destanına, Mengen’in saray aşçılarından İzzet Baysal’ın eserlerine
+            Bolu’yu Bolu yapan dönüm noktaları, tarih sırasıyla.
           </p>
         </div>
 
@@ -599,23 +564,23 @@
           </div>
 
           <div class="timeline-row row-even">
-            <figure class="timeline-showcase from-left" data-monument="mengen">
+            <figure class="timeline-showcase from-left" data-monument="koroglu">
               <div class="timeline-showcase-stage">
                 <div class="timeline-showcase-glow" aria-hidden="true"></div>
                 <div class="timeline-showcase-frame">
-                  <img src="assets/images/history-mengen-asci.jpg" alt="Mengen Aşçı Heykeli — 15,5 metrelik anıt" loading="lazy" decoding="async" />
+                  <img src="assets/images/history-koroglu-kart.jpg" alt="Bolu Köroğlu Heykeli ve anıtı" loading="lazy" decoding="async" />
                 </div>
-                <figcaption class="timeline-showcase-caption">Mengen • Aşçı Heykeli</figcaption>
+                <figcaption class="timeline-showcase-caption">Bolu • Köroğlu Anıtı</figcaption>
               </div>
             </figure>
             <article class="timeline-item right reveal-right">
               <div class="timeline-dot" aria-hidden="true"><span>02</span></div>
               <div class="timeline-card">
-                <span class="era-badge">Osmanlı Saray Mirası</span>
-                <h3>Aşçılığın Başkenti Mengen</h3>
+                <span class="era-badge">16. Yüzyıl • Halk Destanı</span>
+                <h3>Köroğlu’nun Diyarı</h3>
                 <p>
-                  Yüzyıllar boyunca Osmanlı saray mutfağına başaşçılar yetiştiren <strong>Mengen</strong>,
-                  usta-çırak geleneğiyle bugün hâlâ Türk gastronomisinin kalbidir.
+                  <em>“Benden selam olsun Bolu Beyi’ne”</em> dizeleriyle simgeleşen <strong>Köroğlu</strong>,
+                  Bolu dağlarında adaletin, mertliğin ve özgürlüğün ölümsüz halk kahramanıdır.
                 </p>
               </div>
             </article>
@@ -625,21 +590,21 @@
             <article class="timeline-item left reveal-left">
               <div class="timeline-dot" aria-hidden="true"><span>03</span></div>
               <div class="timeline-card">
-                <span class="era-badge">Halk Destanı</span>
-                <h3>Köroğlu’nun Diyarı</h3>
+                <span class="era-badge">17. – 19. Yüzyıl</span>
+                <h3>Aşçılığın Başkenti Mengen</h3>
                 <p>
-                  <em>“Benden selam olsun Bolu Beyi’ne”</em> dizeleriyle simgeleşen <strong>Köroğlu</strong>,
-                  Bolu dağlarında adaletin, mertliğin ve özgürlüğün ölümsüz halk kahramanıdır.
+                  Osmanlı saray mutfağına aşçılar yetiştiren <strong>Mengen</strong>,
+                  usta-çırak geleneğiyle bugün hâlâ Türk gastronomisinin kalbidir.
                 </p>
               </div>
             </article>
-            <figure class="timeline-showcase from-right" data-monument="koroglu">
+            <figure class="timeline-showcase from-right" data-monument="mengen">
               <div class="timeline-showcase-stage">
                 <div class="timeline-showcase-glow" aria-hidden="true"></div>
                 <div class="timeline-showcase-frame">
-                  <img src="assets/images/history-koroglu-kart.jpg" alt="Bolu Köroğlu Heykeli ve anıtı" loading="lazy" decoding="async" />
+                  <img src="assets/images/history-mengen-asci.jpg" alt="Mengen Aşçı Heykeli — 15,5 metrelik anıt" loading="lazy" decoding="async" />
                 </div>
-                <figcaption class="timeline-showcase-caption">Bolu • Köroğlu Anıtı</figcaption>
+                <figcaption class="timeline-showcase-caption">Mengen • Aşçı Heykeli</figcaption>
               </div>
             </figure>
           </div>
@@ -657,7 +622,7 @@
             <article class="timeline-item right reveal-right">
               <div class="timeline-dot" aria-hidden="true"><span>04</span></div>
               <div class="timeline-card">
-                <span class="era-badge">Cumhuriyet &amp; Modern Bolu</span>
+                <span class="era-badge">20. Yüzyıl • Modern Bolu</span>
                 <h3>Bolu’nun Babası İzzet Baysal</h3>
                 <p>
                   Eğitim, sağlık ve üniversite alanında <strong>146’yı aşkın kalıcı eser</strong> kazandıran
@@ -709,13 +674,13 @@
           <article class="place-card tilt-card reveal" data-category="goller" data-place="abant">
             <div class="card-spotlight" aria-hidden="true"></div>
             <div class="place-media">
-              <img src="assets/images/abant-lake.jpg" srcset="assets/images/abant-lake-kart.jpg 580w, assets/images/abant-lake.jpg 1080w" sizes="(max-width: 700px) 58vw, 288px" alt="Abant Gölü Tabiat Parkı ve yürüyüş yolu" loading="lazy" decoding="async" />
-              <span class="place-badge">Tabiat Parkı</span>
+              <img src="assets/images/abant-lake.jpg" srcset="assets/images/abant-lake-kart.jpg 580w, assets/images/abant-lake.jpg 1080w" sizes="(max-width: 700px) 58vw, 288px" alt="Abant Gölü Milli Parkı ve yürüyüş yolu" loading="lazy" decoding="async" />
+              <span class="place-badge">Milli Park</span>
               <span class="place-season-tag">4 Mevsim</span>
               <button class="card-route-btn" type="button" data-route="abant" aria-label="Abant Gölü için yol tarifi al" title="Yol tarifi al"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7.5 3L13.5 21 21 3z"/></svg></button>
             </div>
             <div class="place-body">
-              <h3>Abant Gölü Tabiat Parkı</h3>
+              <h3>Abant Gölü Milli Parkı</h3>
               <p>
                 Çevresindeki yaklaşık 7 km’lik yürüyüş ve bisiklet parkuru, nilüfer çiçekleri ve çam ormanlarıyla
                 Bolu’nun dünyaca ünlü göl cenneti.
@@ -1174,7 +1139,7 @@
                 Karacasu Termal ve İzzet Baysal Caddesi ile ilin yaşam merkezi.
               </p>
               <div id="map-tags" class="map-tags">
-                <span>~222.000 Nüfus</span>
+                <span>~222.600 Nüfus</span>
                 <span>Abant &amp; Gölcük Kapısı</span>
                 <span>Ana Kavşak</span>
               </div>
@@ -1277,7 +1242,7 @@
             <div class="season-info">
               <h4 id="season-title">İlkbahar: Şelaleler &amp; Çam Kokusu</h4>
               <p id="season-desc">
-                Karların erimesiyle coşan Yedigöller şelaleleri, Abant kıyısında açan nilüferler ve taze çam
+                Karların erimesiyle coşan Yedigöller şelaleleri, Abant çevresinde yeşeren kıyılar ve taze çam
                 filizleriyle Bolu’nun en taze, oksijeni en yüksek dönemi.
               </p>
               <div id="season-highlights" class="season-tags">
@@ -1349,7 +1314,7 @@
 
           <article class="festival-card reveal" data-fseason="ilkbahar" data-festival="aksemseddin" tabindex="0" role="button">
             <div class="festival-top">
-              <span class="festival-month">Mayıs Sonu</span>
+              <span class="festival-month">Mayıs Sonu – Haziran</span>
               <span class="festival-season-pill">İlkbahar</span>
             </div>
             <span class="festival-loc">Göynük • Tarihi Merkez</span>
@@ -1369,7 +1334,7 @@
 
           <article class="festival-card reveal" data-fseason="yaz" data-festival="koroglu" tabindex="0" role="button">
             <div class="festival-top">
-              <span class="festival-month">Ağustos</span>
+              <span class="festival-month">Tarihi Değişken</span>
               <span class="festival-season-pill">Yaz</span>
             </div>
             <span class="festival-loc">Bolu Merkez &amp; Dörtdivan</span>
@@ -1387,10 +1352,10 @@
             </div>
           </article>
 
-          <article class="festival-card reveal" data-fseason="sonbahar" data-festival="mengen-ascilik" tabindex="0" role="button">
+          <article class="festival-card reveal" data-fseason="yaz" data-festival="mengen-ascilik" tabindex="0" role="button">
             <div class="festival-top">
-              <span class="festival-month">Eylül • İlk Hafta</span>
-              <span class="festival-season-pill">Sonbahar</span>
+              <span class="festival-month">Ağustos</span>
+              <span class="festival-season-pill">Yaz</span>
             </div>
             <span class="festival-loc">Mengen</span>
             <h3>Uluslararası Mengen Aşçılık Festivali</h3>
@@ -1409,7 +1374,7 @@
 
           <article class="festival-card reveal" data-fseason="sonbahar" data-festival="gerede-panayiri" tabindex="0" role="button">
             <div class="festival-top">
-              <span class="festival-month">Eylül Ortası &amp; Sonu</span>
+              <span class="festival-month">Eylül – Ekim Başı</span>
               <span class="festival-season-pill">Sonbahar</span>
             </div>
             <span class="festival-loc">Gerede</span>
@@ -1484,7 +1449,7 @@
               <span class="district-card-tag">İL MERKEZİ</span>
               <div class="district-card-overlay">
                 <h3>Bolu Merkez</h3>
-                <p class="district-card-meta">~222.000 Nüfus • İl Merkezi</p>
+                <p class="district-card-meta">~222.600 Nüfus • İl Merkezi</p>
                 <span class="district-card-cta">Detayları Aç →</span>
               </div>
             </article>
@@ -1539,8 +1504,8 @@
 
             <article class="district-photo-card" data-district="goynuk" tabindex="0" role="button" aria-label="Göynük ilçesini detaylı incele">
               <img
-                src="assets/images/goynuk-mudurnu.jpg" srcset="assets/images/goynuk-mudurnu-kart.jpg 740w, assets/images/goynuk-mudurnu.jpg 1080w" sizes="(max-width: 700px) 58vw, 371px"
-                alt="Göynük Zafer Kulesi ve Osmanlı evleri"
+                src="assets/images/district-goynuk.jpg" srcset="assets/images/district-goynuk-kart.jpg 740w, assets/images/district-goynuk.jpg 1000w" sizes="(max-width: 700px) 58vw, 371px"
+                alt="Göynük ilçe merkezi, yamaca yayılan kırmızı çatılı Osmanlı evleri"
                 loading="lazy"
                 decoding="async"
                 onerror="this.onerror=null;this.removeAttribute('srcset');this.src='assets/images/goynuk-mudurnu.jpg';"
@@ -1555,8 +1520,8 @@
 
             <article class="district-photo-card" data-district="seben" tabindex="0" role="button" aria-label="Seben ilçesini detaylı incele">
               <img
-                src="assets/images/district-seben.jpg" srcset="assets/images/district-seben-kart.jpg 740w, assets/images/district-seben.jpg 960w" sizes="(max-width: 700px) 58vw, 371px"
-                alt="Seben ilçe merkezi ve vadi görünümü"
+                src="assets/images/district-seben-kart.jpg"
+                alt="Seben ilçe merkezi, cami ve arkasındaki dağlar"
                 loading="lazy"
                 decoding="async"
                 onerror="this.onerror=null;this.removeAttribute('srcset');this.src='assets/images/akkaya-traverten.jpg';"
@@ -1587,11 +1552,11 @@
 
             <article class="district-photo-card" data-district="yenicaga" tabindex="0" role="button" aria-label="Yeniçağa ilçesini detaylı incele">
               <img
-                src="assets/images/district-yenicaga.jpg"
-                alt="Yeniçağa ilçe merkezi ve Yeniçağa Gölü kıyısı görünümü"
+                src="assets/images/district-yenicaga.jpg" srcset="assets/images/district-yenicaga-kart.jpg 740w, assets/images/district-yenicaga.jpg 960w" sizes="(max-width: 700px) 58vw, 371px"
+                alt="Yeniçağa ilçe merkezi ve Yeniçağa Gölü, havadan görünüm"
                 loading="lazy"
                 decoding="async"
-                onerror="this.onerror=null;this.src='assets/images/abant-lake.jpg';"
+                onerror="this.onerror=null;this.removeAttribute('srcset');this.src='assets/images/abant-lake.jpg';"
               />
               <span class="district-card-tag">KUŞ CENNETİ &amp; GÖL</span>
               <div class="district-card-overlay">
@@ -1603,8 +1568,8 @@
 
             <article class="district-photo-card" data-district="kibriscik" tabindex="0" role="button" aria-label="Kıbrıscık ilçesini detaylı incele">
               <img
-                src="assets/images/district-kibriscik.jpg" srcset="assets/images/district-kibriscik-kart.jpg 740w, assets/images/district-kibriscik.jpg 960w" sizes="(max-width: 700px) 58vw, 371px"
-                alt="Kıbrıscık ilçe merkezi ve Köroğlu dağları görünümü"
+                src="assets/images/district-kibriscik.jpg" srcset="assets/images/district-kibriscik-kart.jpg 740w, assets/images/district-kibriscik.jpg 864w" sizes="(max-width: 700px) 58vw, 371px"
+                alt="Kıbrıscık ilçe merkezi, ana cadde ve kırmızı çatılı evler"
                 loading="lazy"
                 decoding="async"
                 onerror="this.onerror=null;this.removeAttribute('srcset');this.src='assets/images/yedigoller.jpg';"
@@ -2097,16 +2062,16 @@
                 </div>
               </div>
               <span class="outdoor-loc">Yedigöller &amp; Sünnet Gölü</span>
-              <h4>Orman Kampı &amp; Karavan</h4>
-              <p>Belirlenmiş göl kıyısı kamp alanlarında çadır, karavan ve yıldız gözlemi.</p>
+              <h4>Orman Kampı &amp; Yıldız Gözlemi</h4>
+              <p>Çadıra izin verilen kamp alanlarında orman içinde konaklama ve yıldız gözlemi.</p>
               <div class="outdoor-facts">
                 <span>Belirlenmiş Kamp Alanları</span>
-                <span>Foto Safari &amp; Yıldız Gözlemi</span>
+                <span>Foto Safari</span>
               </div>
               <span class="outdoor-tip-cue">Pratik İpucu ▾</span>
               <div class="outdoor-tip">
                 <div class="outdoor-tip-inner">
-                  <p>Yedigöller’de kamp yalnızca belirlenmiş alanlarda yapılır; yaz gecelerinde bile sıcaklık 10°C’nin altına düşebilir.</p>
+                  <p>Yedigöller’de çadır yalnızca belirlenmiş alanlarda kurulur, karavanla giriş yasaktır; yaz gecelerinde bile sıcaklık 10°C’nin altına düşebilir.</p>
                 </div>
               </div>
             </article>
@@ -2121,7 +2086,7 @@
                   <span class="season-pill-mini">Dört Mevsim</span>
                 </div>
               </div>
-              <span class="outdoor-loc">Abant Gölü Tabiat Parkı</span>
+              <span class="outdoor-loc">Abant Gölü Milli Parkı</span>
               <h4>Göl Çevresi Bisiklet &amp; Koşu</h4>
               <p>Abant çevresindeki 7 km’lik düz parkurda bisiklet turu, yürüyüş ve sabah koşusu.</p>
               <div class="outdoor-facts">
@@ -2272,17 +2237,17 @@
             <h2>Ormanların Kalbinde <em>Bolu Abant İzzet Baysal Üniversitesi</em></h2>
             <p class="lead-p">
               1992’de hayırsever <strong>İzzet Baysal</strong>’ın vakıf desteğiyle kurulan <strong>BAİBÜ</strong>,
-              <strong>3.926 dönümlük</strong> Gölköy orman kampüsünde <strong>35.691 öğrenciye</strong> eğitim verir.
+              <strong>3.926 dönümlük</strong> Gölköy orman kampüsünde <strong>30.647 öğrenciye</strong> eğitim verir.
               Bunun yanında 1985’te açılan ve Türkiye’nin ilk aşçılık lisesi olan <strong>Mengen Aşçılar Mesleki
               ve Teknik Anadolu Lisesi</strong> de şehrin en köklü eğitim kurumlarından biridir.
             </p>
             <div class="edu-quick-stats">
               <div>
-                <strong>35.691</strong>
+                <strong>30.647</strong>
                 <span>Toplam Öğrenci</span>
               </div>
               <div>
-                <strong>1.482</strong>
+                <strong>1.477</strong>
                 <span>Akademik Kadro</span>
               </div>
               <div>
@@ -2338,7 +2303,7 @@
               <span id="edu-hub-kicker" class="sector-kicker">AKADEMİK KALİTE &amp; ARAŞTIRMA</span>
               <h3 id="edu-hub-title">Akredite Programlar, Güçlü Kadro ve 7/24 Kütüphane</h3>
               <p id="edu-hub-desc">
-                16 fakülte, 8 MYO ve 1 enstitüde 1.482 akademisyenle eğitim verir; YÖKAK 5 yıllık Tam Akreditasyonun
+                16 fakülte, 8 MYO ve 1 enstitüde 1.477 akademisyenle eğitim verir; YÖKAK 5 yıllık Tam Akreditasyonun
                 yanı sıra Tıp, Diş ve Sağlık programları ulusal akreditedir.
               </p>
               <ul id="edu-hub-bullets" class="edu-hub-bullets">
@@ -2529,40 +2494,16 @@
               <h3 id="sector-title">Bolu Karma OSB ve Dev Üretim Tesisleri</h3>
               <p id="sector-desc">
                 Yüksek doluluk oranına ulaşan Bolu Karma &amp; Tekstil İhtisas OSB, Gerede OSB ve Yeniçağa OSB’nin
-                yanı sıra 2. OSB genişleme projeleri yatırımcılara kapı açmaktadır. Türkiye’nin en büyük beyaz
-                eşya üretim üslerinden Arçelik Pişirici Cihazlar İşletmesi, binlerce kişiye istihdam sağlar.
+                yanı sıra 2. OSB genişleme projeleri yatırımcılara kapı açmaktadır. Beko’nun (Arçelik)
+                fırın ve ocak üreten Pişirici Cihazlar Fabrikası da Bolu’dadır.
               </p>
-              <ul id="sector-bullets" class="sector-bullets">
-                <li>Arçelik Pişirici Cihazlar İşletmesi (fırın ve ocak üretimi)</li>
-                <li>Bolu Karma &amp; Tekstil İhtisas, Gerede ve Yeniçağa OSB’leri</li>
-                <li>D-100 ve TEM Otoyolu üzerinde kesintisiz lojistik ve dağıtım ağı</li>
-              </ul>
             </div>
 
-            <div class="sector-meters">
-              <h4>Sektörel Gösterge Profili</h4>
-              <div class="meter-row">
-                <div class="meter-head">
-                  <span id="meter-label-1">İstihdam Katkısı</span>
-                  <strong id="meter-val-1">%92</strong>
-                </div>
-                <div class="meter-bar"><div id="meter-fill-1" class="meter-fill" style="width: 92%"></div></div>
-              </div>
-              <div class="meter-row">
-                <div class="meter-head">
-                  <span id="meter-label-2">İhracat &amp; Pazar Erişimi</span>
-                  <strong id="meter-val-2">%88</strong>
-                </div>
-                <div class="meter-bar"><div id="meter-fill-2" class="meter-fill" style="width: 88%"></div></div>
-              </div>
-              <div class="meter-row">
-                <div class="meter-head">
-                  <span id="meter-label-3">Çevreci &amp; Sürdürülebilir Altyapı</span>
-                  <strong id="meter-val-3">%85</strong>
-                </div>
-                <div class="meter-bar"><div id="meter-fill-3" class="meter-fill" style="width: 85%"></div></div>
-              </div>
-            </div>
+            <ul id="sector-bullets" class="sector-bullets">
+              <li>Beko Pişirici Cihazlar Fabrikası (fırın ve ocak üretimi)</li>
+              <li>Bolu Karma &amp; Tekstil İhtisas, Gerede ve Yeniçağa OSB’leri</li>
+              <li>D-100 ve TEM Otoyolu üzerinde kesintisiz lojistik ve dağıtım ağı</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -2598,7 +2539,7 @@
           </details>
           <details class="faq-item" name="sss">
             <summary><span class="faq-q">Çadır, karavan ve mangal serbest mi?</span></summary>
-            <p class="faq-a">Her yerde değil. Valiliğin Mart 2025’te duyurduğu kararla Yedigöller’e karavanla giriş, Gölcük’te çadırlı kamp yasaklandı. Mangal da Yedigöller’de Mengen tarafındaki izinli alan, Gölcük’te Kökez piknik alanı dışında yasak. Kurallar değişebilir; gitmeden önce Bolu Valiliği’nin güncel duyurularına bakın.</p>
+            <p class="faq-a">Her yerde değil. Valiliğin Mart 2025’te duyurduğu kararla Yedigöller’e karavanla giriş, Gölcük’te çadırlı kamp yasaklandı. Mangal da Yedigöller’de Mengen tarafındaki izinli alan, Gölcük’te Kökez piknik alanı dışında yasak. Abant’ta mangal, semaver gibi dumanlı ateş yakılamıyor. Kurallar değişebilir; gitmeden önce Bolu Valiliği’nin güncel duyurularına bakın.</p>
           </details>
           <details class="faq-item" name="sss">
             <summary><span class="faq-q">Kartalkaya’da kayak sezonu ne zaman?</span></summary>
@@ -2687,7 +2628,7 @@
     <div class="container">
       <details class="photo-credits">
         <summary>Fotoğraf Kaynakları</summary>
-        <p>Wikimedia Commons görselleri yeniden boyutlandırılmıştır.</p>
+        <p>Wikimedia Commons görselleri yeniden boyutlandırılmış, bazıları kırpılmıştır.</p>
         <ul>
           <li><span class="credit-subject">Abant Kebabı (temsili)</span>: <a href="https://commons.wikimedia.org/wiki/File:Patl%C4%B1can_kebap.jpg" target="_blank" rel="noopener noreferrer">Patlıcan kebap</a>, E4024, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
           <li><span class="credit-subject">Bolu Köftesi (temsili)</span>: <a href="https://commons.wikimedia.org/wiki/File:Sultanahmet_K%C3%B6ftesi.jpg" target="_blank" rel="noopener noreferrer">Sultanahmet Köftesi</a>, Tarihi Sultanahmet Köftecisi, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></li>
@@ -2696,6 +2637,10 @@
           <li><span class="credit-subject">Saray Helvası (temsili)</span>: <a href="https://commons.wikimedia.org/wiki/File:Un_helva.jpg" target="_blank" rel="noopener noreferrer">Un helva</a>, E4024, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
           <li><span class="credit-subject">İzzet Baysal Caddesi</span>: <a href="https://commons.wikimedia.org/wiki/File:Bolu_Izzet_Baysal_Caddesi_3110.jpg" target="_blank" rel="noopener noreferrer">Bolu Izzet Baysal Caddesi 3110</a>, Dosseman, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
           <li><span class="credit-subject">Mengen Çayyolu</span>: <a href="https://mengen.bel.tr/fotograf-galerisi/cayyolu-gunduz-goruntusu" target="_blank" rel="noopener noreferrer">Çayyolu Gündüz Görüntüsü</a>, Mengen Belediyesi</li>
+          <li><span class="credit-subject">Göynük</span>: <a href="https://commons.wikimedia.org/wiki/File:G%C3%B6yn%C3%BCk_-_panoramio_-_fatihset.jpg" target="_blank" rel="noopener noreferrer">Göynük - panoramio</a>, fatihset, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></li>
+          <li><span class="credit-subject">Seben</span>: <a href="https://seben.bel.tr/galeri/" target="_blank" rel="noopener noreferrer">Fotoğraf galerisi</a>, Seben Belediyesi</li>
+          <li><span class="credit-subject">Yeniçağa</span>: <a href="https://www.boluolay.com/haber/28622578/bolunun-yenicaga-ilcesinin-kalbi-ve-doganin-huzuru-ayni-kadrajda-boluda-iki-hayat-bir-arada" target="_blank" rel="noopener noreferrer">Boluda iki hayat bir arada</a>, Bolu Olay</li>
+          <li><span class="credit-subject">Kıbrıscık</span>: <a href="https://www.karar.com/guncel-haberler/kibriscik-ilce-midir-koy-mudur-bolu-kibriscikin-nufusu-ne-kadar-2015744" target="_blank" rel="noopener noreferrer">Kıbrıscık haberi</a>, Karar</li>
           <li><span class="credit-subject">Bolu Atatürk Stadyumu</span>: <a href="https://commons.wikimedia.org/wiki/File:TR_Bolu_asv2021-10_img15_Atat%C3%BCrk_Stadium.jpg" target="_blank" rel="noopener noreferrer">TR Bolu asv2021-10 img15 Atatürk Stadium</a>, A.Savin, <a href="https://artlibre.org/licence/lal/en" target="_blank" rel="noopener noreferrer">Free Art License</a></li>
           <li><span class="credit-subject">Boluspor logosu</span>: <a href="https://boluspor.org.tr/boluspor/logo-kullanimi/" target="_blank" rel="noopener noreferrer">Boluspor Kulübü</a></li>
           <li><span class="credit-subject">Boluspor takım otobüsü</span>: <a href="https://commons.wikimedia.org/wiki/File:Boluspor_tak%C4%B1m_arac%C4%B1.jpg" target="_blank" rel="noopener noreferrer">Boluspor takım aracı</a>, Merhabaviki, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>

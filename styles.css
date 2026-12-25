@@ -2744,6 +2744,7 @@ body.hero-ready .float-4 {
   overflow: hidden;
   display: grid;
   grid-template-columns: 1.35fr 1fr;
+  align-items: center;
   gap: 2rem;
   padding: 1.75rem;
   border-radius: 20px;
@@ -2766,7 +2767,6 @@ body.hero-ready .float-4 {
 
 .sector-main p {
   color: var(--text-light-muted);
-  margin-bottom: 1.15rem;
 }
 
 .sector-bullets {
@@ -2789,48 +2789,6 @@ body.hero-ready .float-4 {
   left: 0;
   color: var(--emerald-400);
   font-weight: 700;
-}
-
-.sector-meters {
-  padding: 1.35rem;
-  border-radius: 16px;
-  background: rgba(17, 56, 39, 0.45);
-  border: 1px solid rgba(52, 211, 153, 0.18);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.1rem;
-}
-
-.sector-meters h4 {
-  font-size: 0.95rem;
-  color: var(--emerald-300);
-}
-
-.meter-head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.85rem;
-  margin-bottom: 0.4rem;
-}
-
-.meter-head strong {
-  font-family: var(--font-mono);
-  color: var(--emerald-300);
-}
-
-.meter-bar {
-  height: 9px;
-  border-radius: 999px;
-  background: rgba(6, 24, 16, 0.8);
-  overflow: hidden;
-}
-
-.meter-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--emerald-500), var(--emerald-300));
-  transition: width 0.65s var(--ease-expo);
 }
 
 /* ==========================================================================
@@ -5046,13 +5004,13 @@ body.hero-ready .float-4 {
   }
 
   .edu-hub-body h3,
-  .sector-info h3 {
+  .sector-main h3 {
     font-size: 1.04rem;
   }
 
   .edu-hub-body p,
   .edu-hub-bullets li,
-  .sector-info p,
+  .sector-main p,
   .sector-bullets li {
     font-size: 0.78rem;
     line-height: 1.45;
@@ -5750,6 +5708,13 @@ body.hero-ready .stat-pill:nth-child(4) {
   animation: gentleDrift 8.5s ease-in-out 4.4s infinite;
 }
 
+/* On phones this 4px drift is barely visible but keeps the main thread busy */
+@media (max-width: 768px) {
+  body.hero-ready .stat-pill:nth-child(n) {
+    animation: none;
+  }
+}
+
 .stat-pill .pill-icon:empty {
   display: none;
 }
@@ -6186,31 +6151,6 @@ body.hero-ready .stat-pill:nth-child(4) {
   color: #1b6b47;
 }
 
-.sector-meters {
-  background: #e2e7e4;
-  border: 1px solid rgba(21, 84, 56, 0.16);
-}
-
-.sector-meters h4 {
-  color: #144d34;
-}
-
-.meter-head {
-  color: #214534;
-}
-
-.meter-head strong {
-  color: #145338;
-}
-
-.meter-bar {
-  background: #ccd6d0;
-}
-
-.meter-fill {
-  background: linear-gradient(90deg, #1b6b47, #3a8f67);
-}
-
 /* 9. FOOTER — Deep Pine Green with Faint White Pine Trees */
 .site-footer {
   margin-top: 0;
@@ -6345,162 +6285,103 @@ body.hero-ready .stat-pill:nth-child(4) {
   }
 }
 
-/* Redesigned Quick Shortcut Drawer (#mobile-drawer) */
+/* Menu (#mobile-drawer): a plain list with thin frames */
 #mobile-drawer {
-  width: min(500px, calc(100vw - 2rem));
-  padding: 1.05rem;
+  width: min(400px, calc(100vw - 2rem));
+  padding: 1.1rem 1.15rem 1rem;
   border-radius: 22px;
-  background-color: #0e3222;
-  background-image: var(--pine-bg-dark), linear-gradient(165deg, #113b29 0%, #0a2419 100%);
-  background-repeat: repeat, no-repeat;
-  background-size: 260px 220px, 100% 100%;
-  border: 1px solid rgba(185, 232, 208, 0.24);
-  border-top: 2px solid rgba(242, 201, 76, 0.55);
+  background: linear-gradient(165deg, #113b29 0%, #0a2419 100%);
+  border: 1px solid rgba(185, 232, 208, 0.2);
   box-shadow: 0 24px 52px rgba(4, 18, 12, 0.52);
 }
 
 #mobile-drawer .mobile-drawer-head {
-  padding-bottom: 0.72rem;
-  margin-bottom: 0.8rem;
-  border-bottom: 1px solid rgba(185, 232, 208, 0.16);
-}
-
-.mobile-drawer-heading {
-  display: flex;
-  flex-direction: column;
-  gap: 0.14rem;
+  padding: 0 0 0 0.25rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 0;
 }
 
 #mobile-drawer .mobile-drawer-title {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.2rem;
   font-weight: 700;
   text-transform: none;
   letter-spacing: 0.01em;
   color: #edf7f1;
 }
 
+#mobile-drawer .mobile-drawer-close {
+  background: transparent;
+  border-color: transparent;
+}
+
 #mobile-drawer .mobile-nav-links {
-  gap: 0.52rem;
+  gap: 0.45rem;
 }
 
 #mobile-drawer .mobile-link {
-  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.62rem;
-  padding: 0.62rem 0.72rem;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(185, 232, 208, 0.16);
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(185, 232, 208, 0.2);
+  border-radius: 12px;
+  background: transparent;
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.28s ease calc(var(--si, 0) * 20ms),
-    transform 0.34s var(--ease-expo) calc(var(--si, 0) * 20ms),
-    background-color 0.2s ease, border-color 0.2s ease;
+  transition: opacity 0.25s ease calc(var(--si, 0) * 18ms), background-color 0.2s ease, border-color 0.2s ease;
 }
 
 #mobile-drawer.is-open .mobile-link {
   opacity: 1;
-  transform: translateY(0);
 }
 
-#mobile-drawer .mobile-link:hover,
+#mobile-drawer .mobile-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(110, 231, 183, 0.5);
+  transform: none;
+}
+
 #mobile-drawer .mobile-link:focus-visible {
-  background: rgba(255, 255, 255, 0.13);
-  border-color: rgba(242, 201, 76, 0.55);
-  transform: translateY(-2px);
-  transition-delay: 0s;
-  outline: none;
-}
-
-#mobile-drawer .mobile-link.is-active {
-  background: rgba(168, 226, 195, 0.16);
-  border-color: rgba(242, 201, 76, 0.65);
+  outline: 2px solid var(--emerald-300);
+  outline-offset: -2px;
 }
 
 .shortcut-ico {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  flex-shrink: 0;
+  flex: none;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #bcebd2;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-#mobile-drawer .mobile-link:hover .shortcut-ico,
-#mobile-drawer .mobile-link.is-active .shortcut-ico {
-  background: rgba(242, 201, 76, 0.16);
-  border-color: rgba(242, 201, 76, 0.48);
-  color: #f6dc84;
-}
-
-.shortcut-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  flex: 1;
+  color: var(--emerald-300);
 }
 
 .shortcut-title {
-  flex: 1;
-  min-width: 0;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #f2f8f4;
+  font-size: 0.92rem;
+  font-weight: 600;
   line-height: 1.2;
+  color: #f2f8f4;
 }
 
-.shortcut-arrow {
-  font-size: 0.78rem;
-  color: rgba(188, 235, 210, 0.52);
-  flex-shrink: 0;
-  transition: transform 0.2s ease, color 0.2s ease;
+#mobile-drawer .mobile-link.is-active {
+  border-color: rgba(110, 231, 183, 0.6);
 }
 
-#mobile-drawer .mobile-link:hover .shortcut-arrow,
-#mobile-drawer .mobile-link.is-active .shortcut-arrow {
-  transform: translateX(3px);
-  color: #f2c94c;
+#mobile-drawer .mobile-link.is-active .shortcut-title {
+  color: var(--emerald-300);
 }
 
 @media (max-width: 600px) {
   #mobile-drawer {
     width: auto;
-    padding: 0.82rem;
-  }
-
-  #mobile-drawer .mobile-nav-links {
-    gap: 0.42rem;
+    padding: 0.85rem 0.8rem 0.85rem;
   }
 
   #mobile-drawer .mobile-link {
-    padding: 0.5rem 0.56rem;
-    gap: 0.48rem;
-    border-radius: 12px;
-  }
-
-  .shortcut-ico {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-  }
-
-  .shortcut-ico svg {
-    width: 15px;
-    height: 15px;
+    gap: 0.5rem;
+    padding: 0.35rem 0.55rem;
   }
 
   .shortcut-title {
-    font-size: 0.76rem;
-  }
-
-  .shortcut-arrow {
-    display: none;
+    font-size: 0.86rem;
   }
 }
 
@@ -6535,7 +6416,6 @@ body.hero-ready .stat-pill:nth-child(4) {
   .place-card .place-season-tag,
   .place-card .place-meta,
   .compare-label,
-  .district-photo-card .district-card-tag,
   .district-photo-card .district-card-meta,
   .district-photo-card .district-card-cta,
   .outdoor-card .diff-badge,
@@ -6922,7 +6802,7 @@ body.hero-ready .stat-pill:nth-child(4) {
 
 }
 
-/* Navbar room for eight links; the shortcut menu takes over when they no longer fit */
+/* Navbar room for eight links; the menu takes over when they no longer fit */
 @media (min-width: 1161px) {
   .nav-links {
     gap: 0.7rem;
@@ -7255,14 +7135,6 @@ body.hero-ready .stat-pill:nth-child(4) {
 }
 
 @media (max-width: 600px) {
-  .gift-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .gift-photo {
-    aspect-ratio: 16 / 9;
-  }
-
   .card-route-btn {
     top: 0.45rem;
     right: 0.45rem;
@@ -7312,6 +7184,601 @@ body.hero-ready .stat-pill:nth-child(4) {
   #district-modal .place-badge {
     font-size: 0.72rem;
     padding: 0.24rem 0.62rem;
+  }
+}
+
+/* Phones: same compact cards and text sizes as the places and districts */
+@media (max-width: 600px) {
+  .district-photo-card .district-card-tag {
+    padding: 0.14rem 0.4rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.02em;
+  }
+
+  .edu-split {
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .organic-frame {
+    padding: 0.4rem;
+    border-radius: 18px;
+  }
+
+  .edu-slider {
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+  }
+
+  .edu-floating-card {
+    gap: 0.55rem;
+    margin-top: 0.4rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 12px;
+  }
+
+  .edu-crest {
+    width: 30px;
+    height: 30px;
+  }
+
+  .edu-floating-card strong {
+    font-size: 0.88rem;
+    line-height: 1.25;
+  }
+
+  .edu-floating-card span {
+    display: block;
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+
+  .edu-content h2 {
+    margin-bottom: 0.45rem;
+    font-size: 1.25rem;
+  }
+
+  .edu-content .lead-p {
+    margin-bottom: 0.75rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .edu-quick-stats,
+  .edu-hub-metrics,
+  .edu-tabs {
+    gap: 0.4rem;
+  }
+
+  .edu-quick-stats > div,
+  .edu-metric-box {
+    padding: 0.45rem 0.6rem;
+    border-radius: 11px;
+  }
+
+  .edu-quick-stats strong,
+  .edu-metric-box strong {
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+
+  .edu-quick-stats span,
+  .edu-metric-box span {
+    display: block;
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+
+  .edu-hub {
+    margin-bottom: 0.7rem;
+    padding: 0.7rem;
+  }
+
+  .edu-hub-header {
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .edu-hub-header h3 {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .edu-tab {
+    min-height: 38px;
+    padding: 0.35rem 0.5rem;
+    border-radius: 11px;
+  }
+
+  .edu-hub-panel {
+    gap: 0.7rem;
+    padding: 0.65rem;
+    border-radius: 14px;
+  }
+
+  .edu-hub-media {
+    aspect-ratio: 2 / 1;
+    border-radius: 11px;
+  }
+
+  .edu-hub-caption {
+    left: 0.4rem;
+    right: 0.4rem;
+    bottom: 0.4rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 8px;
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+
+  .edu-hub-body h3 {
+    margin: 0.15rem 0 0.35rem;
+  }
+
+  .edu-hub-body p {
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-hub-bullets {
+    gap: 0.25rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .edu-hub-bullets li {
+    padding-left: 1.1rem;
+  }
+
+  .edu-gallery-strip {
+    gap: 0.45rem;
+    margin-top: 0.7rem;
+  }
+
+  .edu-gallery-card {
+    border-radius: 12px;
+  }
+
+  .edu-gallery-thumb {
+    aspect-ratio: 2 / 1;
+  }
+
+  .edu-gallery-meta {
+    padding: 0.4rem 0.55rem 0.5rem;
+  }
+
+  .edu-gallery-meta strong {
+    font-size: 0.76rem;
+  }
+
+  .edu-gallery-meta small {
+    display: block;
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+
+  .edu-spotlights {
+    gap: 0.45rem;
+  }
+
+  .spotlight-card {
+    padding: 0.65rem 0.75rem;
+    border-radius: 14px;
+  }
+
+  .spot-index {
+    display: none;
+  }
+
+  .spotlight-card h3 {
+    margin-bottom: 0.2rem;
+    font-size: 0.92rem;
+    line-height: 1.3;
+  }
+
+  .spotlight-card p {
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+
+  .economy-banner {
+    min-height: 0;
+    margin-bottom: 0.7rem;
+    border-radius: 18px;
+  }
+
+  .economy-banner-overlay {
+    padding: 0.9rem;
+  }
+
+  .economy-banner-overlay h2 {
+    margin-bottom: 0.3rem;
+    font-size: 1.2rem;
+  }
+
+  .economy-banner-overlay p {
+    line-height: 1.45;
+  }
+
+  .economy-explorer {
+    padding: 0.7rem;
+    border-radius: 18px;
+  }
+
+  .sector-tabs {
+    gap: 0.35rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .sector-tab {
+    min-height: 40px;
+    padding: 0.35rem 0.55rem;
+    border-radius: 11px;
+    font-size: 0.74rem;
+    line-height: 1.25;
+  }
+
+  .sector-detail-panel {
+    gap: 0.55rem;
+    padding: 0.8rem;
+    border-radius: 14px;
+  }
+
+  .sector-kicker {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+  }
+
+  .sector-main h3 {
+    margin: 0.15rem 0 0.35rem;
+    line-height: 1.25;
+  }
+
+  .sector-main p {
+    margin-bottom: 0;
+  }
+
+  .sector-bullets {
+    gap: 0.25rem;
+  }
+
+  .sector-bullets li {
+    padding-left: 1.1rem;
+  }
+
+  .festivals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .festival-card {
+    min-width: 0;
+    padding: 0.65rem 0.62rem;
+    border-radius: 14px;
+  }
+
+  .festival-top {
+    flex-wrap: wrap;
+    gap: 0.2rem 0.35rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .festival-month,
+  .festival-loc {
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+
+  .festival-season-pill {
+    padding: 0.06rem 0.42rem;
+    font-size: 0.6875rem;
+  }
+
+  .festival-loc {
+    margin-bottom: 0.15rem;
+  }
+
+  .festival-card h3 {
+    margin-bottom: 0.25rem;
+    font-size: 0.88rem;
+    line-height: 1.25;
+  }
+
+  .festival-card > p {
+    margin-bottom: 0.45rem;
+    font-size: 0.74rem;
+    line-height: 1.42;
+  }
+
+  .festival-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .festival-tags {
+    gap: 0.2rem;
+  }
+
+  .festival-tags span {
+    padding: 0.06rem 0.38rem;
+    font-size: 0.6875rem;
+  }
+
+  .festival-detail-btn {
+    padding: 0.2rem 0.62rem;
+    font-size: 0.72rem;
+  }
+
+  .gift-section,
+  .faq-section {
+    padding-top: 2rem;
+  }
+
+  .faq-section {
+    padding-bottom: 2.25rem;
+  }
+
+  .gift-grid {
+    gap: 0.6rem;
+  }
+
+  .gift-card {
+    border-radius: 14px;
+  }
+
+  .gift-photo {
+    aspect-ratio: 16 / 10;
+  }
+
+  .gift-photo figcaption {
+    left: 0.35rem;
+    bottom: 0.35rem;
+    max-width: calc(100% - 0.7rem);
+    padding: 0.12rem 0.42rem;
+    border-radius: 9px;
+    font-size: 0.6875rem;
+    line-height: 1.25;
+  }
+
+  .gift-body {
+    padding: 0.55rem 0.62rem 0.6rem;
+  }
+
+  .gift-meta {
+    gap: 0.2rem 0.35rem;
+    margin-bottom: 0.3rem;
+    font-size: 0.6875rem;
+  }
+
+  .gift-ci {
+    padding: 0.06rem 0.4rem;
+  }
+
+  .gift-card h3 {
+    font-size: 0.88rem;
+  }
+
+  .gift-body p {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 0.74rem;
+    line-height: 1.42;
+  }
+
+  .gift-tip {
+    padding-top: 0.4rem;
+    font-size: 0.7rem;
+  }
+
+  .gift-note {
+    margin-top: 0.8rem;
+    font-size: 0.74rem;
+  }
+
+  .sport-card,
+  .sport-show {
+    border-top-width: 4px;
+    border-radius: 18px;
+  }
+
+  .sport-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sport-photos figure {
+    aspect-ratio: 3 / 2;
+  }
+
+  .sport-photos figcaption,
+  .sport-slide figcaption {
+    left: 0.4rem;
+    bottom: 0.4rem;
+    max-width: calc(100% - 0.8rem);
+    padding: 0.14rem 0.5rem;
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+
+  .sport-body {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .sport-club-head {
+    gap: 0.55rem;
+  }
+
+  .sport-club-head img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .sport-body h3,
+  .sport-branches-head h3 {
+    font-size: 1.15rem;
+  }
+
+  .sport-lead {
+    margin: 0.45rem 0 0.75rem;
+    font-size: 0.8rem;
+    line-height: 1.48;
+  }
+
+  .sport-lead + .sport-lead {
+    margin-top: -0.35rem;
+  }
+
+  .sport-facts {
+    gap: 0.45rem 0.8rem;
+    padding: 0.6rem 0;
+  }
+
+  .sport-facts dt {
+    font-size: 0.7rem;
+  }
+
+  .sport-facts dd {
+    font-size: 0.8rem;
+  }
+
+  .sport-body h4 {
+    margin: 0.65rem 0 0.2rem;
+    font-size: 0.86rem;
+  }
+
+  .sport-honours li {
+    grid-template-columns: 5.2rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.14rem 0;
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .sport-branches {
+    margin-top: 1.4rem;
+  }
+
+  .sport-branches-head p {
+    margin-top: 0.15rem;
+    font-size: 0.8rem;
+  }
+
+  .sport-tabs {
+    gap: 0.35rem;
+    margin: 0.65rem 0;
+  }
+
+  .sport-tab {
+    min-height: 36px;
+    padding: 0.3rem 0.68rem;
+    font-size: 0.74rem;
+  }
+
+  .sport-slide figure {
+    aspect-ratio: 2 / 1;
+  }
+
+  .sport-slide-body {
+    padding: 0.75rem 0.9rem 3.3rem;
+  }
+
+  .sport-branch-kind {
+    font-size: 0.72rem;
+  }
+
+  .sport-slide-body h4 {
+    margin: 0.12rem 0 0.3rem;
+    font-size: 1.02rem;
+  }
+
+  .sport-slide-body p {
+    font-size: 0.8rem;
+    line-height: 1.48;
+  }
+
+  .sport-show-nav {
+    left: 0.9rem;
+    bottom: 0.6rem;
+    gap: 0.5rem;
+  }
+
+  .sport-show-nav .edu-slider-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  #sport-counter {
+    font-size: 0.76rem;
+  }
+
+  .sport-more {
+    margin-top: 0.7rem;
+    font-size: 0.78rem;
+  }
+
+  .sport-section .outdoor-box {
+    margin-top: 1.4rem;
+    padding: 0.8rem 0.65rem;
+  }
+
+  .outdoor-head {
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .outdoor-head .mini-label {
+    margin-bottom: 0.15rem;
+    font-size: 0.6875rem;
+  }
+
+  .outdoor-box .outdoor-head h3 {
+    font-size: 1.1rem;
+    line-height: 1.25;
+  }
+
+  .outdoor-box .outdoor-sub {
+    margin-top: 0.2rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .outdoor-card > p {
+    line-height: 1.36;
+    margin-bottom: 0.4rem;
+  }
+
+  .outdoor-facts {
+    gap: 0.2rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .outdoor-card .outdoor-facts span {
+    padding: 0.08rem 0.36rem;
+  }
+
+  .faq-list {
+    gap: 0.45rem;
+  }
+
+  .faq-item,
+  .faq-item summary {
+    border-radius: 13px;
+  }
+
+  .faq-item summary {
+    gap: 0.7rem;
+    min-height: 42px;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.84rem;
+    line-height: 1.35;
+  }
+
+  .faq-item summary::after {
+    width: 8px;
+    height: 8px;
+  }
+
+  .faq-a {
+    padding: 0 0.85rem 0.75rem;
+    font-size: 0.8rem;
+    line-height: 1.52;
   }
 }
 
@@ -7388,5 +7855,199 @@ main > section[id] + section[id],
   .economy-section {
     --gecis-h: 56px;
     padding-bottom: calc(var(--gecis-h) + 1.75rem);
+  }
+}
+
+/* Phone polish: calmer type in the guide panels, compact footer, no late cards */
+@media (max-width: 600px) {
+  .metric-card,
+  .place-card,
+  .festival-card {
+    --stagger-i: 0 !important;
+    transition-duration: 0.6s, 0.6s, 0.3s, 0.3s;
+  }
+
+  .pin-label {
+    font-size: 18px;
+  }
+
+  .map-info-card {
+    padding: 1.1rem;
+  }
+
+  .map-info-card h4,
+  .season-info h4 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+
+  .map-info-card p,
+  .season-info p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .map-action-btn {
+    padding-block: 0.7rem;
+    font-size: 0.88rem;
+  }
+
+  .season-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 0.35rem;
+    width: 100%;
+  }
+
+  .season-btn {
+    padding: 0.55rem 0.3rem;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  .season-stat-box {
+    padding: 1rem;
+  }
+
+  .season-stat-box strong {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .season-stat-box small {
+    font-size: 0.82rem;
+  }
+
+  .gastronomy-head h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .gastronomy-hint {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .economy-banner .section-tag {
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .site-footer {
+    padding-top: 2.25rem;
+  }
+
+  .footer-grid {
+    gap: 1.6rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .footer-brand .brand {
+    justify-self: start;
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+  }
+
+  .footer-links h4 {
+    grid-column: 1 / -1;
+  }
+
+  .footer-links h4,
+  .footer-quote h4 {
+    font-size: 1.02rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .footer-links a {
+    padding-block: 0.4rem;
+    font-size: 0.88rem;
+  }
+
+  .footer-quote blockquote {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .economy-banner .section-tag {
+    white-space: normal;
+  }
+}
+
+/* This photo has a caption printed along its top edge: zoom past it */
+.edu-gallery-card .edu-gallery-thumb img[src*="IB-ArastirmaVeUygulama"],
+.edu-slider img[src*="IB-ArastirmaVeUygulama"] {
+  transform: scale(1.22);
+  transform-origin: 50% 100%;
+}
+
+@media (max-width: 600px) {
+  /* The section padding already leaves room above the tree line */
+  .gastronomy-wrap {
+    margin-bottom: 0;
+  }
+
+  /* Two-line dish names: one more dish fits in the strip */
+  .dish-strip-shell {
+    gap: 0.25rem;
+    padding-inline: 0.3rem;
+  }
+
+  .dish-strip-shell .strip-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dish-strip-track {
+    gap: 0.35rem;
+  }
+
+  .dish-chip {
+    gap: 0.35rem;
+    padding: 0.25rem 0.6rem 0.25rem 0.28rem;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: left;
+  }
+
+  .dish-chip span {
+    width: min-content;
+    white-space: normal;
+  }
+
+  .dish-chip[data-dish="patatesli-ekmek"] span,
+  .dish-chip[data-dish="ugut-tatlisi"] span {
+    width: 4.5rem;
+  }
+
+  html[lang="en"] .dish-chip[data-dish="patatesli-ekmek"] span,
+  html[lang="en"] .dish-chip[data-dish="ugut-tatlisi"] span {
+    width: 5.3rem;
+  }
+
+  /* Smaller route icon on the place cards, same tap area */
+  .card-route-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .card-route-btn::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+  }
+
+  .card-route-btn svg {
+    width: 13px;
+    height: 13px;
   }
 }

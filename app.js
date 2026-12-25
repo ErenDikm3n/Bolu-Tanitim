@@ -495,8 +495,6 @@
   let cachedEconHeight = 360;
   let cachedViewMid = window.innerHeight * 0.65;
   let cachedWinHeight = window.innerHeight;
-  let lastScrollY = window.scrollY;
-  let scrollVelocity = 0;
   let scrollTicking = false;
   let isScrollingNow = false;
   let scrollIdleTimer = null;
@@ -550,9 +548,6 @@
   function updateScrollUI() {
     scrollTicking = false;
     const scrollY = window.scrollY;
-    const delta = scrollY - lastScrollY;
-    lastScrollY = scrollY;
-    scrollVelocity = Math.max(-45, Math.min(45, delta * 0.55));
 
     const ratio = Math.min(1, Math.max(0, scrollY / cachedDocHeight));
 
@@ -660,36 +655,22 @@
     });
 
   const revealEls = document.querySelectorAll(".reveal, .reveal-left, .reveal-right");
-  const revealTimers = new WeakMap();
+  // Phones scroll in fast flicks: start a little below the fold, without stagger, so no empty cards show
+  const isPhoneReveal = window.matchMedia("(max-width: 600px)").matches;
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         const el = entry.target;
-        const pending = revealTimers.get(el);
-        if (pending) {
-          clearTimeout(pending);
-          revealTimers.delete(el);
-        }
-
-        if (entry.isIntersecting) {
-          if (entry.intersectionRatio >= 0.1 || entry.boundingClientRect.height > window.innerHeight * 0.65) {
-            const delay = Number(el.dataset.delay || 0);
-            if (delay <= 0) {
-              el.classList.add("is-visible");
-              revealObserver.unobserve(el);
-            } else {
-              const timerId = setTimeout(() => {
-                el.classList.add("is-visible");
-                revealTimers.delete(el);
-                revealObserver.unobserve(el);
-              }, delay);
-              revealTimers.set(el, timerId);
-            }
-          }
-        }
+        if (!entry.isIntersecting) return;
+        if (entry.intersectionRatio < 0.1 && entry.boundingClientRect.height <= window.innerHeight * 0.65) return;
+        // Once seen, always reveal, even if the card scrolls away during its delay
+        revealObserver.unobserve(el);
+        const delay = isPhoneReveal ? 0 : Number(el.dataset.delay || 0);
+        if (delay > 0) setTimeout(() => el.classList.add("is-visible"), delay);
+        else el.classList.add("is-visible");
       });
     },
-    { threshold: [0, 0.12], rootMargin: "0px 0px -55px 0px" }
+    { threshold: [0, 0.12], rootMargin: isPhoneReveal ? "0px 0px 120px 0px" : "0px 0px -55px 0px" }
   );
 
   revealEls.forEach((el) => revealObserver.observe(el));
@@ -834,8 +815,8 @@
      ------------------------------------------------------------------------ */
   const PLACES_DATA = {
     abant: {
-      title: "Abant Gölü Tabiat Parkı",
-      badge: "Tabiat Parkı",
+      title: "Abant Gölü Milli Parkı",
+      badge: "Milli Park",
       coords: "40°36'K • 31°16'D",
       bestTime: "Dört Mevsim",
       img: "assets/images/abant-lake.jpg",
@@ -942,7 +923,7 @@
         "Kalabalıktan uzak huzurlu Sünnet Gölü",
         "Sarıalan & Aladağ yaylalarında trekking",
         "Karacasu’da şifalı termal ve rehabilitasyon suları",
-        "Kamp, karavan ve olta balıkçılığı imkanları"
+        "İzin verilen alanlarda kamp ve olta balıkçılığı"
       ]
     }
   };
@@ -1151,7 +1132,7 @@
   const SEASONS_DATA = {
     ilkbahar: {
       title: "İlkbahar: Şelaleler & Çam Kokusu",
-      desc: "Karların erimesiyle coşan Yedigöller şelaleleri, Abant kıyısında açan nilüferler ve taze çam filizleriyle Bolu’nun en taze, oksijeni en yüksek dönemi.",
+      desc: "Karların erimesiyle coşan Yedigöller şelaleleri, Abant çevresinde yeşeren kıyılar ve taze çam filizleriyle Bolu’nun en taze, oksijeni en yüksek dönemi.",
       tags: ["Yedigöller Doğa Yürüyüşü", "Abant Çevresi Bisiklet", "Akkaya Travertenleri"],
       badge: "Nisan – Haziran",
       spot: "Önerilen Durak: Abant & Gölcük",
@@ -1159,7 +1140,7 @@
     },
     yaz: {
       title: "Yaz: Serin Yaylalar & Göllerde Ferahlık",
-      desc: "Büyük şehirlerin bunaltıcı sıcaklarından kaçıp Sarıalan ve Aladağ yaylalarının serin çam gölgelerinde nefes almak, kamp ve piknik yapmak için ideal mevsim.",
+      desc: "Büyük şehirlerin bunaltıcı sıcaklarından kaçıp Sarıalan ve Aladağ yaylalarının serin çam gölgelerinde nefes almak, Abant ve Gölcük’te açan nilüferleri görmek için ideal mevsim.",
       tags: ["Aladağ & Sarıalan Yaylaları", "Sünnet Gölü Kampı", "Göynük & Mudurnu Gezisi"],
       badge: "Temmuz – Ağustos",
       spot: "Önerilen Durak: Yaylalar & Sünnet Gölü",
@@ -1426,7 +1407,7 @@
     },
     aksemseddin: {
       title: "Akşemseddin Hz. Anma Günü",
-      badge: "İlkbahar • Mayıs Sonu",
+      badge: "Mayıs Sonu – Haziran Başı",
       bestTime: "Göynük • Tarihi Merkez",
       img: "assets/images/festival-aksemseddin.jpg",
       imgPos: "50% 56%",
@@ -1440,11 +1421,11 @@
     },
     koroglu: {
       title: "Uluslararası Köroğlu Festivali",
-      badge: "Yaz • Ağustos",
+      badge: "Yaz • Tarihi Değişken",
       bestTime: "Bolu Merkez & Dörtdivan",
       img: "assets/images/festival-koroglu.jpg",
       imgPos: "50% 34%",
-      desc: "Bolu’nun efsanevi halk kahramanı Köroğlu’nun adalet, yiğitlik ve özgürlük hikayesini yaşatan en büyük yaz festivalidir. Bolu Merkez ve Köroğlu’nun memleketi Dörtdivan’da düzenlenen etkinlikler kültürel buluşmaya dönüşür.",
+      desc: "Bolu’nun efsanevi halk kahramanı Köroğlu’nun adalet, yiğitlik ve özgürlük hikayesini yaşatan en büyük yaz festivalidir. Bolu Merkez ve Köroğlu’nun memleketi Dörtdivan’da düzenlenen etkinlikler kültürel buluşmaya dönüşür. Her yıl yapılmayabilir ve tarihi değişir; gitmeden önce Bolu Belediyesi’nin duyurularına bakın.",
       highlights: [
         "Atlı cirit ve geleneksel okçuluk gösterileri",
         "Köroğlu destanı & halk ozanları",
@@ -1454,11 +1435,11 @@
     },
     "mengen-ascilik": {
       title: "Uluslararası Mengen Aşçılık Festivali",
-      badge: "Sonbahar • Eylül",
+      badge: "Yaz • Ağustos",
       bestTime: "Mengen",
       img: "assets/images/festival-mengen.webp",
       imgPos: "50% 42%",
-      desc: "Osmanlı saray mutfağından günümüze usta şefler yetiştiren Mengen’de her Eylül’ün ilk haftası düzenlenen köklü lezzet buluşmasıdır. Dev kazanlarda pişen yöresel yemekler, yarışmalar ve atölyelerle gastronomi dünyası Bolu’da toplanır.",
+      desc: "Osmanlı saray mutfağından günümüze usta şefler yetiştiren Mengen’in 1981’den beri süren köklü lezzet buluşmasıdır. Son olarak Ağustos 2024’te yapıldı, 2025 ve 2026’da bütçe nedeniyle iptal edildi; yeni tarih için Mengen Belediyesi’ni takip edin. Dev kazanlarda pişen yöresel yemekler, yarışmalar ve atölyelerle gastronomi dünyası Bolu’da toplanır.",
       highlights: [
         "Usta şeflerden kazan yemekleri & Mengen Pilavı",
         "Ulusal ve uluslararası gastronomi yarışmaları",
@@ -1468,11 +1449,11 @@
     },
     "gerede-panayiri": {
       title: "Asırlık Gerede Panayırı",
-      badge: "Sonbahar • Eylül",
+      badge: "Sonbahar • Eylül – Ekim",
       bestTime: "Gerede",
       img: "assets/images/festival-gerede.jpg",
       imgPos: "50% 58%",
-      desc: "Yüzyıllardır süren Gerede Hayvan ve Emtia Panayırı, Batı Karadeniz’in en canlı geleneksel ticaret ve kültür buluşmalarından biridir. Eylül ortasından sonuna kadar kurulan stantlar, bölge halkını ve çevre illerden gelen ziyaretçileri bir araya getirir.",
+      desc: "Yüzyıllardır süren Gerede Hayvan ve Emtia Panayırı, Batı Karadeniz’in en canlı geleneksel ticaret ve kültür buluşmalarından biridir. 2026’da 18–20 Eylül ve 2–4 Ekim’de olduğu gibi iki ayrı etapta kurulan stantlar, bölge halkını ve çevre illerden gelen ziyaretçileri bir araya getirir.",
       highlights: [
         "Asırlık geleneksel emtia ve yöresel ürün pazarı",
         "Meşhur kızarmış kaz eti ve şakşak helvası",
@@ -1702,7 +1683,7 @@
       caption: "BAİBÜ Tıp Fakültesi Morfoloji ve Dekanlık Binası",
       kicker: "AKADEMİK KALİTE & ARAŞTIRMA",
       title: "Akredite Programlar, Güçlü Kadro ve 7/24 Kütüphane",
-      desc: "16 fakülte, 8 MYO ve 1 enstitüde 1.482 akademisyenle eğitim verir; YÖKAK 5 yıllık Tam Akreditasyonun yanı sıra Tıp, Diş ve Sağlık programları ulusal akreditedir.",
+      desc: "16 fakülte, 8 MYO ve 1 enstitüde 1.477 akademisyenle eğitim verir; YÖKAK 5 yıllık Tam Akreditasyonun yanı sıra Tıp, Diş ve Sağlık programları ulusal akreditedir.",
       bullets: [
         "Fuat Sezgin Kütüphanesi: 14.100 m² alan, 1.000+ oturma ve sınav dönemlerinde 7/24 açık",
         "120.000+ basılı kitap, 800.000+ e-kitap ve 70+ uluslararası veri tabanı",
@@ -1929,16 +1910,11 @@
     osb: {
       kicker: "İMALAT & İHRACAT GÜCÜ",
       title: "Bolu Karma OSB ve Dev Üretim Tesisleri",
-      desc: "Yüksek doluluk oranına ulaşan Bolu Karma & Tekstil İhtisas OSB, Gerede OSB ve Yeniçağa OSB’nin yanı sıra 2. OSB genişleme projeleri yatırımcılara kapı açmaktadır. Türkiye’nin en büyük beyaz eşya üretim üslerinden Arçelik Pişirici Cihazlar İşletmesi, binlerce kişiye istihdam sağlar.",
+      desc: "Yüksek doluluk oranına ulaşan Bolu Karma & Tekstil İhtisas OSB, Gerede OSB ve Yeniçağa OSB’nin yanı sıra 2. OSB genişleme projeleri yatırımcılara kapı açmaktadır. Beko’nun (Arçelik) fırın ve ocak üreten Pişirici Cihazlar Fabrikası da Bolu’dadır.",
       bullets: [
-        "Arçelik Pişirici Cihazlar İşletmesi (fırın ve ocak üretimi)",
+        "Beko Pişirici Cihazlar Fabrikası (fırın ve ocak üretimi)",
         "Bolu Karma & Tekstil İhtisas, Gerede ve Yeniçağa OSB’leri",
         "D-100 ve TEM Otoyolu üzerinde kesintisiz lojistik ve dağıtım ağı"
-      ],
-      meters: [
-        { label: "İstihdam Katkısı", val: 92 },
-        { label: "İhracat & Pazar Erişimi", val: 88 },
-        { label: "Çevreci & Sürdürülebilir Altyapı", val: 85 }
       ]
     },
     deri: {
@@ -1949,11 +1925,6 @@
         "1.315.000 m² alana kurulu çevre dostu ihtisas OSB",
         "Modern ortak atık su arıtma ve çevreci üretim altyapısı",
         "Yüzyıllık Gerede deri işçiliği mirası ve ihracat ağı"
-      ],
-      meters: [
-        { label: "Sektörel Uzmanlaşma", val: 95 },
-        { label: "Çevre Arıtma Uyumu", val: 90 },
-        { label: "İhracat Potansiyeli", val: 86 }
       ]
     },
     tarim: {
@@ -1964,11 +1935,6 @@
         "Dev entegre beyaz et, yem ve gıda işleme tesisleri",
         "Bolu patatesi, şeker pancarı ve verimli tarım ovaları",
         "Seben-Mudurnu Besi OSB ve jeotermal Sera OSB vizyonu"
-      ],
-      meters: [
-        { label: "Ulusal Üretim Payı", val: 96 },
-        { label: "Entegre Tesis Altyapısı", val: 91 },
-        { label: "Jeotermal Tarım Vizyonu", val: 84 }
       ]
     },
     orman: {
@@ -1979,11 +1945,6 @@
         "%65 orman örtüsüyle sürdürülebilir hammadde gücü",
         "Mobilya, suntalam, kereste ve ahşap ambalaj tesisleri",
         "Doğal dengeyi koruyan planlı ormancılık kültürü"
-      ],
-      meters: [
-        { label: "Doğal Kaynak Zenginliği", val: 98 },
-        { label: "Katma Değerli Ahşap Üretimi", val: 87 },
-        { label: "Sürdürülebilirlik Dengesi", val: 93 }
       ]
     },
     teknokent: {
@@ -1994,11 +1955,6 @@
         "BAİBÜ ile doğrudan üniversite-sanayi iş birliği",
         "Yazılım, bilişim, mühendislik ve Ar-Ge girişimleri",
         "Doğa içinde yüksek odaklı çalışma ve kuluçka ortamı"
-      ],
-      meters: [
-        { label: "Üniversite-Sanayi İş Birliği", val: 90 },
-        { label: "Ar-Ge & İnovasyon Hızı", val: 85 },
-        { label: "Genç Girişimci Desteği", val: 88 }
       ]
     },
     turizm: {
@@ -2009,11 +1965,6 @@
         "12 ay kesintisiz ekoturizm, kamp-karavan ve kış turizmi",
         "Karacasu kaplıcalarıyla büyüyen sağlık turizmi",
         "Mengen aşçılık mirasıyla yükselen gastronomi ekonomisi"
-      ],
-      meters: [
-        { label: "4 Mevsim Ziyaretçi Talebi", val: 94 },
-        { label: "Gastronomi Marka Değeri", val: 95 },
-        { label: "Hizmet Sektörü İstihdamı", val: 89 }
       ]
     }
   };
@@ -2043,16 +1994,6 @@
     if (sectorTitle) sectorTitle.textContent = data.title;
     if (sectorDesc) sectorDesc.textContent = data.desc;
     if (sectorBullets) sectorBullets.innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join("");
-
-    data.meters.forEach((m, idx) => {
-      const i = idx + 1;
-      const lbl = document.getElementById(`meter-label-${i}`);
-      const val = document.getElementById(`meter-val-${i}`);
-      const fill = document.getElementById(`meter-fill-${i}`);
-      if (lbl) lbl.textContent = m.label;
-      if (val) val.textContent = currentLang === "en" ? `${m.val}%` : `%${m.val}`;
-      if (fill) fill.style.width = `${m.val}%`;
-    });
   }
 
   sectorTabs.forEach((tab) => {
@@ -2071,7 +2012,7 @@
       distance: "Başlangıç Noktası",
       title: "Bolu Merkez",
       desc: "Abant, Gölcük ve Yedigöller rotalarının kesiştiği yeşil vadi kalbi. BAİBÜ yerleşkesi, Karacasu Termal ve İzzet Baysal Caddesi ile ilin yaşam merkezi.",
-      tags: ["~222.000 Nüfus", "Abant & Gölcük Kapısı", "Ana Kavşak"],
+      tags: ["~222.600 Nüfus", "Abant & Gölcük Kapısı", "Ana Kavşak"],
       districtKey: "merkez",
       actionLabel: "İlçe Rehberinde Gör →"
     },
@@ -2187,10 +2128,10 @@
     },
     abant: {
       kind: "nokta",
-      badge: "TABİAT PARKI",
+      badge: "MİLLİ PARK",
       distance: "Merkeze ~34 km",
       title: "Abant Gölü",
-      desc: "1.328 metre rakımda nilüferler, fayton ve bisiklet parkurlarıyla çevrili doğal set gölü; her mevsim bambaşka bir doğa atmosferi sunar.",
+      desc: "1.328 metre rakımda nilüferler, yürüyüş ve bisiklet parkurlarıyla çevrili doğal set gölü; her mevsim bambaşka bir doğa atmosferi sunar.",
       tags: ["1.328 m Rakım", "7 km Göl Turu", "Nilüferler"],
       modalKey: "abant",
       actionLabel: "Detay Kartını Aç →"
@@ -2369,7 +2310,7 @@
       tag: "İL MERKEZİ • YAŞAM KALBİ",
       name: "Bolu Merkez",
       subtitle: "Yeşil vadide üniversite, termal şifa ve doğa rotalarının kesiştiği yönetim merkezi.",
-      population: "~222.000",
+      population: "~222.600",
       altitude: "",
       distance: "Merkez",
       identity: "Eğitim & Termal",
@@ -2388,7 +2329,7 @@
       tag: "SANAYİ VE YAYLA KAPISI",
       name: "Gerede",
       subtitle: "Köklü dericilik zanaatını yüksek rakımlı çam yaylaları ve kayak parkurlarıyla buluşturan ilçe.",
-      population: "~35.500",
+      population: "~37.200",
       altitude: "1.450 m",
       distance: "52 km (Doğu)",
       identity: "Sanayi & Kış Sporları",
@@ -2407,7 +2348,7 @@
       tag: "AŞÇILIĞIN BAŞKENTİ",
       name: "Mengen",
       subtitle: "Osmanlı saray mutfağından modern gastronomi akademilerine uzanan usta şeflerin anavatanı.",
-      population: "~14.000",
+      population: "~14.200",
       altitude: "610 m",
       distance: "58 km (Kuzeydoğu)",
       identity: "Gastronomi & Orman",
@@ -2426,7 +2367,7 @@
       tag: "TARİHİ KONAKLAR",
       name: "Mudurnu",
       subtitle: "Ahilik geleneği, korunmuş Osmanlı konakları ve Sülüklü Göl ile yaşayan tarih kasabası.",
-      population: "~18.600",
+      population: "~18.100",
       altitude: "840 m",
       distance: "52 km (Güneybatı)",
       identity: "Tarihi Konak & Ahilik",
@@ -2440,12 +2381,12 @@
       culture: "Yedi yüz yılı aşkın süredir her cuma sabahı tekrarlanan geleneksel Esnaf Duası, coğrafi işaretli Saray Helvası ve bakırcılık–demircilik zanaatları Mudurnu kimliğinin temelidir."
     },
     goynuk: {
-      img: "assets/images/goynuk-mudurnu.jpg",
+      img: "assets/images/district-goynuk.jpg",
       fallback: "assets/images/goynuk-mudurnu.jpg",
       tag: "OSMANLI MİRASI",
       name: "Göynük",
       subtitle: "Zafer Kulesi’nin gölgesinde Akşemseddin mirası ve sakin göllerle çevrili tarih ilçesi.",
-      population: "~14.500",
+      population: "~14.300",
       altitude: "720 m",
       distance: "98 km (Batı)",
       identity: "Tarih & Maneviyat",
@@ -2464,7 +2405,7 @@
       tag: "KAYA EVLERİ & FOSİL ORMANI",
       name: "Seben",
       subtitle: "Kayalara oyulmuş bin yıllık yerleşimler, milyon yıllık fosil ormanı ve elma bahçeleri.",
-      population: "~4.700",
+      population: "~4.400",
       altitude: "770 m",
       distance: "55 km (Güney)",
       identity: "Arkeoloji & Tarım",
@@ -2483,7 +2424,7 @@
       tag: "KÖROĞLU’NUN DİYARI",
       name: "Dörtdivan",
       subtitle: "Köroğlu Dağları’nın eteklerinde geniş yaylaları ve yaşayan halk kültürüyle yayla ovası.",
-      population: "~6.500",
+      population: "~6.200",
       altitude: "1.120 m",
       distance: "43 km (Doğu)",
       identity: "Yayla & Halk Kültürü",
@@ -2502,7 +2443,7 @@
       tag: "KUŞ CENNETİ & GÖL KIYISI",
       name: "Yeniçağa",
       subtitle: "Göçmen kuşların uğrak durağı Yeniçağa Gölü kıyısında doğa fotoğrafçılığı ve huzurlu yaşam.",
-      population: "~6.700",
+      population: "~6.400",
       altitude: "1.000 m",
       distance: "38 km (Doğu)",
       identity: "Sulak Alan & Kuş Gözlem",
@@ -2521,7 +2462,7 @@
       tag: "SAKİN YAYLALAR & KARAGÖL",
       name: "Kıbrıscık",
       subtitle: "Köroğlu zirvelerinin ardında el değmemiş doğa, Karagöl Tabiat Parkı ve taş yayla köyleri.",
-      population: "~2.900",
+      population: "~3.800",
       altitude: "1.140 m",
       distance: "71 km (Güneydoğu)",
       identity: "Ekoturizm & Sakin Doğa",
@@ -2789,12 +2730,12 @@
   let stripHoverPaused = false;
   let stripDragging = false;
   let stripDragged = false;
-  let stripOffset = 0;
+  const STRIP_SPEED = 58; // px per second
+  let stripAnim = null;
   let stripNudge = 0;
-  let stripLastTime = 0;
   let cachedStripPeriod = 0;
   let stripVisible = false;
-  let stripRafId = null;
+  let stripNudgeRaf = null;
 
   function measureStripPeriod() {
     if (!dishStripTrack) {
@@ -2817,9 +2758,36 @@
     return ((val % period) + period) % period;
   }
 
-  function applyStripTransform() {
-    if (!dishStripTrack) return;
-    dishStripTrack.style.transform = `translate3d(${-stripOffset.toFixed(2)}px, 0, 0)`;
+  // The strip runs as a compositor animation, so it costs no main-thread frames.
+  // Its position lives in the animation clock: offset (px) = currentTime * speed.
+  function getStripOffset() {
+    if (!stripAnim) return 0;
+    return normalizeOffset(((stripAnim.currentTime || 0) / 1000) * STRIP_SPEED, cachedStripPeriod);
+  }
+
+  function setStripOffset(px) {
+    if (stripAnim) stripAnim.currentTime = (normalizeOffset(px, cachedStripPeriod) / STRIP_SPEED) * 1000;
+  }
+
+  function syncStrip() {
+    if (!stripAnim) return;
+    const run = stripVisible && !stripHoverPaused && !stripDragging && !stripNudge && !prefersReducedMotion;
+    if (run) stripAnim.play();
+    else stripAnim.pause();
+  }
+
+  function buildStrip() {
+    const before = cachedStripPeriod;
+    const offset = getStripOffset();
+    const period = measureStripPeriod();
+    if (period <= 10 || (stripAnim && Math.abs(period - before) < 0.5)) return;
+    if (stripAnim) stripAnim.cancel();
+    stripAnim = dishStripTrack.animate(
+      [{ transform: "translate3d(0, 0, 0)" }, { transform: `translate3d(${-period}px, 0, 0)` }],
+      { duration: (period / STRIP_SPEED) * 1000, iterations: Infinity }
+    );
+    setStripOffset(offset);
+    syncStrip();
   }
 
   function openDish(key) {
@@ -2894,92 +2862,59 @@
     if (el) overlays.push({ isOpen: () => el.classList.contains("is-open"), close });
   });
 
-  function startStripRaf() {
-    if (!dishStripViewport || !dishStripTrack) return;
-    if (stripVisible && !document.hidden && !stripRafId) {
-      stripLastTime = 0;
-      stripRafId = requestAnimationFrame(stepContinuousStrip);
-    }
+  function nudgeStrip(px) {
+    stripNudge += px;
+    syncStrip();
+    if (stripNudgeRaf) return;
+    let last = 0;
+    const step = (now) => {
+      const dt = last ? Math.min(48, now - last) : 16;
+      last = now;
+      const move = Math.abs(stripNudge) > 0.25 ? stripNudge * Math.min(1, dt * 0.014) : stripNudge;
+      setStripOffset(getStripOffset() + move);
+      stripNudge -= move;
+      if (stripNudge) {
+        stripNudgeRaf = requestAnimationFrame(step);
+      } else {
+        stripNudgeRaf = null;
+        syncStrip();
+      }
+    };
+    stripNudgeRaf = requestAnimationFrame(step);
   }
 
-  function stepContinuousStrip(now) {
-    if (!dishStripViewport || !dishStripTrack || !stripVisible || document.hidden) {
-      stripRafId = null;
-      stripLastTime = 0;
-      return;
+  if (dishStripViewport && dishStripTrack && dishStripTrack.animate) {
+    buildStrip();
+    if ("ResizeObserver" in window) {
+      // Late fonts, rotation and a language switch all change the chip widths
+      new ResizeObserver(buildStrip).observe(dishStripTrack);
+    } else {
+      window.addEventListener("load", buildStrip);
+      window.addEventListener("resize", buildStrip);
     }
-    if (!stripLastTime) stripLastTime = now;
-    const dt = Math.min(48, now - stripLastTime);
-    stripLastTime = now;
-
-    const period = cachedStripPeriod > 10 ? cachedStripPeriod : measureStripPeriod();
-    if (period > 10) {
-      if (!stripHoverPaused && !stripDragging) {
-        stripOffset += (dt / 1000) * 58;
-      }
-      if (Math.abs(stripNudge) > 0.25) {
-        const step = stripNudge * Math.min(1, dt * 0.014);
-        stripOffset += step;
-        stripNudge -= step;
-      } else if (stripNudge !== 0) {
-        stripOffset += stripNudge;
-        stripNudge = 0;
-      }
-      stripOffset = normalizeOffset(stripOffset, period);
-      applyStripTransform();
-    }
-    stripRafId = requestAnimationFrame(stepContinuousStrip);
-  }
-
-  if (dishStripViewport && dishStripTrack) {
-    measureStripPeriod();
-    window.addEventListener("load", measureStripPeriod);
-    let stripResizeTimer = null;
-    window.addEventListener("resize", () => {
-      clearTimeout(stripResizeTimer);
-      stripResizeTimer = setTimeout(measureStripPeriod, 120);
-    });
     if ("IntersectionObserver" in window) {
-      const stripObs = new IntersectionObserver(
+      new IntersectionObserver(
         (entries) => {
-          stripVisible = entries[0].isIntersecting;
-          if (stripVisible) {
-            startStripRaf();
-          } else if (stripRafId) {
-            cancelAnimationFrame(stripRafId);
-            stripRafId = null;
-            stripLastTime = 0;
-          }
+          stripVisible = entries[entries.length - 1].isIntersecting;
+          syncStrip();
         },
         { rootMargin: "120px 0px", threshold: 0.01 }
-      );
-      stripObs.observe(dishStripViewport);
+      ).observe(dishStripViewport);
     } else {
       stripVisible = true;
-      startStripRaf();
+      syncStrip();
     }
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        if (stripRafId) {
-          cancelAnimationFrame(stripRafId);
-          stripRafId = null;
-          stripLastTime = 0;
-        }
-      } else {
-        startStripRaf();
-      }
-    });
   }
 
   if (dishStripPrev) {
     dishStripPrev.addEventListener("click", () => {
-      stripNudge -= 280;
+      nudgeStrip(-280);
     });
   }
 
   if (dishStripNext) {
     dishStripNext.addEventListener("click", () => {
-      stripNudge += 280;
+      nudgeStrip(280);
     });
   }
 
@@ -2987,11 +2922,15 @@
     let startX = 0;
     let startOffset = 0;
 
-    dishStripViewport.addEventListener("mouseenter", () => {
+    dishStripViewport.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
       stripHoverPaused = true;
+      syncStrip();
     });
-    dishStripViewport.addEventListener("mouseleave", () => {
+    dishStripViewport.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
       stripHoverPaused = false;
+      syncStrip();
     });
 
     dishStripViewport.addEventListener("pointerdown", (e) => {
@@ -3000,7 +2939,8 @@
       stripDragged = false;
       stripNudge = 0;
       startX = e.clientX;
-      startOffset = stripOffset;
+      startOffset = getStripOffset();
+      syncStrip();
       dishStripViewport.classList.add("is-dragging");
     });
 
@@ -3009,15 +2949,14 @@
       const dx = e.clientX - startX;
       if (Math.abs(dx) > 6) stripDragged = true;
       if (stripDragged) {
-        const period = cachedStripPeriod > 10 ? cachedStripPeriod : measureStripPeriod();
-        stripOffset = normalizeOffset(startOffset - dx, period);
-        applyStripTransform();
+        setStripOffset(startOffset - dx);
       }
     });
 
     function endStripDrag() {
       if (!stripDragging) return;
       stripDragging = false;
+      syncStrip();
       if (dishStripViewport) dishStripViewport.classList.remove("is-dragging");
       setTimeout(() => {
         stripDragged = false;
@@ -3108,52 +3047,48 @@
      13. KINETIC CITY IDENTITY RIBBON ENGINE (#kinetic-track)
      ------------------------------------------------------------------------ */
   const kineticTrack = document.getElementById("kinetic-track");
-  if (kineticTrack && !prefersReducedMotion) {
-    let kineticOffset = 0;
+  if (kineticTrack && !prefersReducedMotion && kineticTrack.animate) {
+    const KINETIC_SPEED = 26; // px per second
+    let kineticAnim = null;
     let kineticPeriod = 0;
     let kineticVisible = false;
-    let kineticRaf = null;
-    let kineticLastTime = 0;
 
-    function measureKineticPeriod() {
-      kineticPeriod = kineticTrack.scrollWidth / 2;
-    }
+    const syncKinetic = () => {
+      if (!kineticAnim) return;
+      if (kineticVisible) kineticAnim.play();
+      else kineticAnim.pause();
+    };
 
-    function tickKinetic(now) {
-      if (!kineticVisible || document.hidden) {
-        kineticRaf = null;
-        kineticLastTime = 0;
-        return;
-      }
-      if (!kineticLastTime) kineticLastTime = now;
-      const dt = Math.min(48, now - kineticLastTime);
-      kineticLastTime = now;
+    const buildKinetic = () => {
+      // Distance from the first item to its copy, so the loop has no visible jump
+      const items = kineticTrack.children;
+      const period = items.length > 1 ? items[items.length / 2].offsetLeft - items[0].offsetLeft : 0;
+      if (period <= 20 || Math.abs(period - kineticPeriod) < 0.5) return;
+      const progress = kineticAnim ? kineticAnim.effect.getComputedTiming().progress || 0 : 0;
+      if (kineticAnim) kineticAnim.cancel();
+      kineticPeriod = period;
+      const duration = (period / KINETIC_SPEED) * 1000;
+      kineticAnim = kineticTrack.animate(
+        [{ transform: "translate3d(0, 0, 0)" }, { transform: `translate3d(${-period}px, 0, 0)` }],
+        { duration, iterations: Infinity }
+      );
+      kineticAnim.currentTime = progress * duration;
+      syncKinetic();
+    };
 
-      if (kineticPeriod <= 0) measureKineticPeriod();
-      if (kineticPeriod > 20) {
-        const boost = Math.abs(scrollVelocity) * 0.85;
-        scrollVelocity *= 0.92;
-        kineticOffset = (kineticOffset + (dt / 1000) * (26 + boost)) % kineticPeriod;
-        kineticTrack.style.transform = `translate3d(${-kineticOffset.toFixed(1)}px, 0, 0)`;
-      }
-      kineticRaf = requestAnimationFrame(tickKinetic);
-    }
+    buildKinetic();
+    if ("ResizeObserver" in window) new ResizeObserver(buildKinetic).observe(kineticTrack);
+    else window.addEventListener("resize", buildKinetic);
 
-    const kineticRibbon = kineticTrack.parentElement;
-    if (kineticRibbon && "IntersectionObserver" in window) {
-      const kObs = new IntersectionObserver(
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
         (entries) => {
-          kineticVisible = entries[0].isIntersecting;
-          if (kineticVisible && !document.hidden && !kineticRaf) {
-            kineticRaf = requestAnimationFrame(tickKinetic);
-          }
+          kineticVisible = entries[entries.length - 1].isIntersecting;
+          syncKinetic();
         },
         { threshold: 0.01 }
-      );
-      kObs.observe(kineticRibbon);
+      ).observe(kineticTrack.parentElement);
     }
-
-    window.addEventListener("resize", measureKineticPeriod);
   }
 
   /* ------------------------------------------------------------------------
@@ -3232,10 +3167,10 @@
   });
   [
     { season: "ilkbahar", title: "İzzet Baysal Şükran Günleri", sub: "Mayıs • Bolu Merkez" },
-    { season: "ilkbahar", title: "Akşemseddin Hz. Anma Günü", sub: "Mayıs • Göynük" },
-    { season: "yaz", title: "Uluslararası Köroğlu Festivali", sub: "Ağustos • Dörtdivan & Merkez" },
-    { season: "sonbahar", title: "Uluslararası Mengen Aşçılık Festivali", sub: "Eylül • Mengen" },
-    { season: "sonbahar", title: "Asırlık Gerede Panayırı", sub: "Eylül • Gerede" },
+    { season: "ilkbahar", title: "Akşemseddin Hz. Anma Günü", sub: "Mayıs Sonu – Haziran • Göynük" },
+    { season: "yaz", title: "Uluslararası Köroğlu Festivali", sub: "Yaz • Dörtdivan & Merkez" },
+    { season: "yaz", title: "Uluslararası Mengen Aşçılık Festivali", sub: "Ağustos • Mengen" },
+    { season: "sonbahar", title: "Asırlık Gerede Panayırı", sub: "Eylül – Ekim • Gerede" },
     { season: "kis", title: "Kartalkaya & Arkut Kış Sezonu", sub: "Aralık – Mart • Köroğlu" }
   ].forEach((f, idx) => {
     const fEn = initEn.searchFestivals && initEn.searchFestivals[idx] ? initEn.searchFestivals[idx] : {};
@@ -3252,16 +3187,19 @@
     });
   });
   [
-    { id: "#egitim", title: "BAİBÜ & Üniversite Hastanesi", sub: "Gölköy Kampüsü • Eğitim", catTr: "Bölüm", catEn: "Section", kw: "universite baibu hastane tip kutuphane kampus" },
+    { id: "#egitim", title: "BAİBÜ & Üniversite Hastanesi", sub: "Gölköy Kampüsü • Eğitim", catTr: "Bölüm", catEn: "Section", kw: "universite baibu hastane tip kutuphane kampus ogrenci yurt kyk burs" },
     { id: "#egitim", title: "Mengen Aşçılık Lisesi (1985)", sub: "Mengen • Türkiye’nin İlk Aşçılık Lisesi", catTr: "Eğitim", catEn: "Education", kw: "mengen ascilik lisesi asci meslek lisesi 1985 gastronomi" },
     { id: "#bolu-harita", title: "Bolu İlçe ve Doğa Haritası", sub: "14 Nokta & Rota Çizimi", catTr: "Harita", catEn: "Map", kw: "harita map ilceler rota pin" },
     { id: "#mevsim-karsilastir", title: "Aynı Açıdan Mevsim Karşılaştırma", sub: "Canlı Sürgü", catTr: "Görsel", catEn: "Compare", kw: "mevsim karsilastir surgu yaz kis sonbahar" },
     { id: "#outdoor-grid", title: "Doğa Sporları & Açık Hava", sub: "Kamp, Kayak, Termal, Bisiklet", catTr: "Aktivite", catEn: "Outdoor", kw: "doga spor kamp kayak bisiklet trekking termal" },
-    { id: "#ekonomi", title: "Sanayi & Bolu Teknokent", sub: "OSB • Üretim & Ar-Ge", catTr: "Ekonomi", catEn: "Economy", kw: "ekonomi sanayi osb teknokent arge istihdam" },
+    { id: "#ekonomi", title: "Sanayi & Bolu Teknokent", sub: "OSB • Üretim & Ar-Ge", catTr: "Ekonomi", catEn: "Economy", kw: "ekonomi sanayi osb teknokent arge istihdam fabrika arcelik beko gerede deri beyaz et tavuk tarim orman urunleri mobilya turizm" },
     { id: "#spor", title: "Boluspor", sub: "Futbol • Kırmızı Beyaz • 1965", catTr: "Spor", catEn: "Sports", kw: "spor futbol takim kulup stadyum stat ataturk stadyumu mac lig kupa kirmizi beyaz ridvan dilmen recep cetin" },
     { id: "#diger-sporlar", title: "Bolu’nun Diğer Sporları", sub: "Voleybol • Hentbol • Hokey • Kayak", catTr: "Spor", catEn: "Sports", kw: "spor voleybol hentbol hokey kayakli kosu belediyespor olimpiyat irem dursun abdullah yilmaz arkut sultanlar ligi kartalkaya snowboard" },
-    { id: "#hediyelik", title: "Bolu’dan Ne Alınır?", sub: "Şekerleme • Peynir • Oya • Dokuma", catTr: "Alışveriş", catEn: "Shopping", kw: "hediyelik hediye alisveris findik sekeri cikolata kizilcik tarhanasi mengen peyniri igne oyasi tokali ortme cografi isaret" },
-    { id: "#sorular", title: "Sık Sorulan Sorular", sub: "Ulaşım • Mevsim • Kamp • Kayak", catTr: "Bilgi", catEn: "Info", kw: "sss soru cevap ulasim nasil gidilir otobus tren havalimani yol kapali kamp cadir karavan mangal kac gun" }
+    { id: "#hediyelik", title: "Bolu’dan Ne Alınır?", sub: "Şekerleme • Peynir • Oya • Dokuma", catTr: "Alışveriş", catEn: "Shopping", kw: "hediyelik hediye alisveris findik sekeri cikolata bolci kizilcik tarhanasi mengen peyniri igne oyasi mudurnu goynuk tokali ortme cografi isaret" },
+    { id: "#sorular", title: "Sık Sorulan Sorular", sub: "Ulaşım • Mevsim • Kamp • Kayak", catTr: "Bilgi", catEn: "Info", kw: "sss soru cevap ulasim nasil gidilir otobus tren havalimani yol kapali kamp cadir karavan mangal kac gun" },
+    { id: "#tarih", title: "Bolu Tarihi", sub: "Antik Çağ’dan Bugüne", catTr: "Tarih", catEn: "History", kw: "tarih gecmis antik claudiopolis bithynia osmanli koroglu izzet baysal" },
+    { id: "#rakamlarla-bolu", title: "Rakamlarla Bolu", sub: "Orman • Göller • Öğrenci • Eser", catTr: "Bilgi", catEn: "Info", kw: "rakam sayi istatistik orman orani yedigoller ogrenci izzet baysal eserleri" },
+    { id: "#hero", title: "Bolu’nun Nüfusu", sub: "327.173 kişi", catTr: "Bilgi", catEn: "Info", kw: "nufus kac kisi" }
   ].forEach((sec, idx) => {
     const secEn = initEn.searchSections && initEn.searchSections[idx] ? initEn.searchSections[idx] : {};
     SEARCH_ITEMS.push({
@@ -3694,7 +3632,6 @@
     setTextCached(document.querySelector(".economy-banner-overlay h2"), d.econTitleHtml, true);
     setTextCached(document.querySelector(".economy-banner-overlay p"), d.econDesc);
     applyPairMap(".sector-tab", d.sectorTabsHtml, true);
-    setTextCached(document.querySelector(".sector-meters h4"), d.sectorMetersHeading);
 
     // Footer & Static Modal Headings
     setTextCached(document.querySelector(".footer-brand p"), d.footerDesc);
