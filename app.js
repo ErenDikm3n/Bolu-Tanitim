@@ -2984,7 +2984,8 @@
     { id: "#sorular", title: "Sık Sorulan Sorular", sub: "Ulaşım • Mevsim • Kamp • Kayak", catTr: "Bilgi", catEn: "Info", kw: "sss soru cevap ulasim nasil gidilir otobus tren havalimani yol kapali kamp cadir karavan mangal kac gun" },
     { id: "#tarih", title: "Bolu Tarihi", sub: "Antik Çağ’dan Bugüne", catTr: "Tarih", catEn: "History", kw: "tarih gecmis antik claudiopolis bithynia osmanli koroglu izzet baysal" },
     { id: "#rakamlarla-bolu", title: "Rakamlarla Bolu", sub: "Orman • Göller • Öğrenci • Eser", catTr: "Bilgi", catEn: "Info", kw: "rakam sayi istatistik orman orani yedigoller ogrenci izzet baysal eserleri" },
-    { id: "#hero", title: "Bolu’nun Nüfusu", sub: "327.173 kişi", catTr: "Bilgi", catEn: "Info", kw: "nufus kac kisi" }
+    { id: "#hero", title: "Bolu’nun Nüfusu", sub: "327.173 kişi", catTr: "Bilgi", catEn: "Info", kw: "nufus kac kisi" },
+    { id: "#quiz", title: "Bolu Quizi", sub: "60 Soru • Mini Oyun", catTr: "Oyun", catEn: "Game", kw: "quiz test oyun soru bilgi yarismasi geyik eglence bolulu" }
   ].forEach((sec, idx) => {
     const secEn = initEn.searchSections && initEn.searchSections[idx] ? initEn.searchSections[idx] : {};
     SEARCH_ITEMS.push({
@@ -3264,6 +3265,7 @@
     setTextCached(document.querySelector(".hero-title"), d.heroTitleHtml, true);
     setTextCached(document.querySelector(".hero-subtitle"), d.heroSubtitle);
     applyPairMap(".hero-cta-group .btn span", d.heroCtas);
+    setTextCached(document.querySelector(".hero-quiz span"), d.heroQuiz);
     applyPairMap(".hero-stat-pills .stat-pill:not(.stat-pill-live) strong", d.heroStatStrong);
     applyPairMap(".hero-stat-pills .stat-pill:not(.stat-pill-live) small", d.heroStatSmall);
     applyPairMap(".slide-meta", d.heroSlideMeta, true);
@@ -3483,6 +3485,49 @@
       applyLanguage(currentLang === "tr" ? "en" : "tr");
     });
   }
+
+  /* ------------------------------------------------------------------------
+     DEER ASSISTANT BRIDGE (asistan.js)
+     ------------------------------------------------------------------------ */
+  window.BOLU_SITE = {
+    norm: normTr,
+    // Long texts of the cards in the current language, for the assistant's own search
+    texts: () => {
+      const en = currentLang === "en" ? window.BOLU_EN || {} : {};
+      const out = [];
+      [[PLACES_DATA, en.placesData], [DISTRICTS_DATA, en.districtsData], [DISHES_DATA, en.dishesData]].forEach(([data, tr]) =>
+        Object.keys(data).forEach((id) => {
+          const it = { ...data[id], ...((tr && tr[id]) || {}) };
+          [it.desc, it.culture].forEach((text) => { if (text) out.push({ id, name: it.title || it.name, text }); });
+        }));
+      return out;
+    },
+    find: (query) =>
+      SEARCH_ITEMS.map((it) => ({ it, score: scoreSearchItem(it, query) }))
+        .filter((m) => m.score > 0)
+        .sort((a, b) => b.score - a.score),
+    openResult: runSearchResult,
+    openPlace: openPlaceModal,
+    openDistrict: openDistrictModal,
+    openDish,
+    showFestivals: () => filterFestivals("all"),
+    district: (key) => DISTRICTS_DATA[key],
+    weather: () => lastWeatherData && { temp: Math.round(lastWeatherData.temp), label: mapWmoWeather(lastWeatherData.code).label },
+    // Places have their own window; districts are shown on the map
+    route: (key) => {
+      if (PLACES_DATA[key]) {
+        openPlaceModal(key);
+        startRoute(placeRouteBox, key);
+        return null;
+      }
+      selectMapPin(key);
+      startRoute(mapRouteBox, key);
+      return mapInfoCard;
+    },
+    // Below the windows, so the back button closes those first
+    addOverlay: (layer) => overlays.unshift(layer),
+    overlayChanged
+  };
 
   try {
     if (localStorage.getItem("bolu_lang_v1") === "en") {

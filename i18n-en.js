@@ -21,6 +21,7 @@ window.BOLU_EN = {
     "Yol tarifi al": "Get directions",
     "Bolu’dan ne alınır": "What to buy in Bolu",
     "Sık sorulan sorular": "Frequently asked questions",
+    "Bolu Quizi": "Bolu Quiz",
     "Renkli badem şekerleri": "Colorful sugared almonds",
     "Fındıklı ve fıstıklı sütlü, bitter ve beyaz Bolçi çikolataları": "Bolçi milk, dark and white chocolates with hazelnuts and pistachios",
     "Dalında kırmızı kızılcık meyveleri": "Red cornelian cherries on the branch",
@@ -960,7 +961,8 @@ window.BOLU_EN = {
     { title: "Frequently Asked Questions", sub: "Getting There • Seasons • Camping • Skiing", kwEn: "faq questions answers transport how to get bus train airport road closed camping tent caravan barbecue how many days" },
     { title: "History of Bolu", sub: "From Antiquity to Today", kwEn: "history ancient roman ottoman claudiopolis koroglu izzet baysal" },
     { title: "Bolu in Numbers", sub: "Forest • Lakes • Students • Landmarks", kwEn: "numbers statistics forest lakes students landmarks" },
-    { title: "Population of Bolu", sub: "327,173 people", kwEn: "population how many people" }
+    { title: "Population of Bolu", sub: "327,173 people", kwEn: "population how many people" },
+    { title: "Bolu Quiz", sub: "60 Questions • Mini Game", kwEn: "quiz test game trivia questions deer fun" }
   ],
 
   staticDom: {
@@ -987,7 +989,8 @@ window.BOLU_EN = {
       "Sports in Bolu",
       "BAİBÜ & Education",
       "Industry & Economy",
-      "FAQ"
+      "FAQ",
+      "Bolu Quiz"
     ],
     dotLabels: [
       "Discover",
@@ -1000,7 +1003,8 @@ window.BOLU_EN = {
       "Sports",
       "Education",
       "Economy",
-      "FAQ"
+      "FAQ",
+      "Quiz"
     ],
     heroBadge: "Bolu, Heart of Nature",
     heroTitleHtml: `<span class="line-mask"><span class="line-inner delay-1">Heart of Nature,</span></span>
@@ -1008,6 +1012,7 @@ window.BOLU_EN = {
 <span class="line-mask"><span class="line-inner delay-3">Bolu</span></span>`,
     heroSubtitle: "Surrounded 65% by pine and beech forests, lakes shifting colors through four seasons, heritage from Claudiopolis to Köroğlu, İzzet Baysal's educational legacy, and nature-conscious industry.",
     heroCtas: ["Explore Bolu", "Explore 9 Districts"],
+    heroQuiz: "A little quiz is waiting for you at the end!",
     heroStatStrong: ["65% Forest Cover", "327,173 Population", "146+ Landmarks"],
     heroStatSmall: ["4th Greenest Province", "9 Distinct Districts", "İzzet Baysal Foundation Legacy"],
     heroSlideMeta: [
@@ -1321,7 +1326,8 @@ window.BOLU_EN = {
       "Sports & Boluspor",
       "BAİBÜ & Education",
       "Industry & Economy",
-      "Frequently Asked Questions"
+      "Frequently Asked Questions",
+      "Bolu Quiz"
     ],
     footerQuoteTitle: "From Köroğlu to İzzet Baysal",
     footerQuoteText: "“Where nature's generosity meets the grace of human effort, that place is called Bolu.”",
@@ -1356,7 +1362,23 @@ window.BOLU_EN = {
       "Cheese (illustrative)",
       "Needle lace (illustrative)",
       "Handwoven cloth (illustrative)",
-      "Faculty of Medicine and hospital photos"
+      "Faculty of Medicine and hospital photos",
+      "Quiz: Seben cave houses",
+      "Quiz: Gerede Arasta Bazaar",
+      "Quiz: Bolu Museum",
+      "Quiz: Needle lace (illustrative)",
+      "Quiz: Water lilies at Abant",
+      "Quiz: Karacasu thermal pool",
+      "Quiz: Birds in Yeniçağa",
+      "Quiz: Hoçaş Fossil Forest",
+      "Quiz: Karagöl, Kıbrıscık",
+      "Quiz: Akşemseddin Tomb and Göynük houses",
+      "Quiz: Victory Tower",
+      "Quiz: Ovmaç soup",
+      "Quiz: Chefs in Mengen",
+      "Quiz: Bolu Belediyespor hockey team",
+      "Quiz: Bolu Belediyespor volleyball team",
+      "Quiz: Arkut Cross-Country Ski Center"
     ],
     dishIllustrative: "Illustrative photo",
 

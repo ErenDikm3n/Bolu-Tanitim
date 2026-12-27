@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210">
+  <defs>
+    <radialGradient id="pom" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fffdf8"/><stop offset="65%" stop-color="#efe5d1"/><stop offset="100%" stop-color="#cbbba0"/>
+    </radialGradient>
+    <radialGradient id="dome" cx="32%" cy="25%" r="78%">
+      <stop offset="0%" stop-color="#3a8663"/><stop offset="55%" stop-color="#1f5a3f"/><stop offset="100%" stop-color="#113625"/>
+    </radialGradient>
+    <linearGradient id="cuff" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fbf6ea"/><stop offset="55%" stop-color="#eadfc9"/><stop offset="100%" stop-color="#c9b89c"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#4e4642"/><stop offset="50%" stop-color="#2a2421"/><stop offset="100%" stop-color="#171311"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="15%" y1="10%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#ffe587"/><stop offset="48%" stop-color="#f59220"/><stop offset="100%" stop-color="#bd4513"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="domeClip"><path d="M46 156 C44 96 62 46 100 46 C138 46 156 96 154 156 Z"/></clipPath>
+  </defs>
+  <g fill="url(#pom)">
+    <circle cx="85" cy="36" r="14"/><circle cx="115" cy="36" r="14"/><circle cx="100" cy="24" r="15"/>
+    <circle cx="91" cy="28" r="14"/><circle cx="109" cy="28" r="14"/><circle cx="100" cy="37" r="16"/>
+  </g>
+  <path d="M46 156 C44 96 62 46 100 46 C138 46 156 96 154 156 Z" fill="url(#dome)"/>
+  <g clip-path="url(#domeClip)">
+    <path d="M62 156 C62 104 74 52 96 46 C80 56 72 106 72 156 Z" fill="#469671" opacity="0.28"/>
+    <path d="M126 156 C126 106 118 56 104 46 C126 52 138 104 138 156 Z" fill="#0d291c" opacity="0.32"/>
+    <path d="M42 84 Q100 94 158 84 L158 112 Q100 122 42 112 Z" fill="#174731" opacity="0.55"/>
+    <path d="M45 94 L55 86 L65 94 L75 86 L85 94 L95 86 L105 94 L115 86 L125 94 L135 86 L145 94 L155 86 L155 91 L145 99 L135 91 L125 99 L115 91 L105 99 L95 91 L85 99 L75 91 L65 99 L55 91 L45 99 Z" fill="#f3ead6" opacity="0.88"/>
+    <g fill="#f7efe0" opacity="0.92">
+      <circle cx="60" cy="105" r="2.6"/><circle cx="80" cy="107" r="3"/><circle cx="100" cy="108" r="3.2"/><circle cx="120" cy="107" r="3"/><circle cx="140" cy="105" r="2.6"/>
+      <path d="M97 108 L100 101 L103 108 L100 115 Z M77 107 L80 101 L83 107 L80 113 Z M117 107 L120 101 L123 107 L120 113 Z"/>
+    </g>
+  </g>
+  <path d="M44 150 C42 163 43 178 46 186 C72 199 128 199 154 186 C157 178 158 163 156 150 C130 161 70 161 44 150 Z" fill="url(#cuff)"/>
+  <g fill="#b5a284" opacity="0.32">
+    <path d="M58 155 C57 169 57 181 59 190 C62 191 64 191 65 190 C64 180 64 168 65 156 Z"/>
+    <path d="M77 158 C76 172 76 184 78 194 C81 195 83 195 84 194 C83 184 83 172 84 158 Z"/>
+    <path d="M97 159 C97 173 97 186 98 196 C101 196 103 196 104 196 C103 186 103 173 103 159 Z"/>
+    <path d="M117 158 C117 172 117 184 116 194 C119 195 121 195 123 194 C124 184 124 172 123 158 Z"/>
+    <path d="M136 155 C137 168 137 180 135 190 C138 191 140 191 142 190 C143 181 143 169 142 155 Z"/>
+  </g>
+  <path d="M44 134 C44 130 52 128 60 128 L60 148 C52 148 44 146 44 142 Z M156 134 C156 130 148 128 140 128 L140 148 C148 148 156 146 156 142 Z" fill="#231e1c"/>
+  <path d="M56 139 C56 122 72 118 100 118 C128 118 144 122 144 139 C144 154 131 160 115 158 C108 157 105 152 100 152 C95 152 92 157 85 158 C69 160 56 154 56 139 Z" fill="#120f0d" opacity="0.28" transform="translate(0 4)"/>
+  <path d="M56 137 C56 120 72 116 100 116 C128 116 144 120 144 137 C144 152 131 158 115 156 C108 155 105 150 100 150 C95 150 92 155 85 156 C69 158 56 152 56 137 Z" fill="url(#frame)"/>
+  <path d="M62 137 C62 124 75 121 100 121 C125 121 138 124 138 137 C138 148 128 152 114 151 C108 150 105 146 100 146 C95 146 92 150 86 151 C72 152 62 148 62 137 Z" fill="url(#lens)"/>
+  <path d="M66 136 C67 126 78 123 99 123 C91 131 82 140 72 147 C67 145 66 141 66 136 Z" fill="url(#shine)"/>
+</svg>

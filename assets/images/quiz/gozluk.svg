@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 90">
+  <defs>
+    <linearGradient id="metal" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F6DA93"/>
+      <stop offset="45%" stop-color="#C9964B"/>
+      <stop offset="100%" stop-color="#7A5224"/>
+    </linearGradient>
+    <linearGradient id="metalHi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3C8" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#E5B769" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#6B441B" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="lensTint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="100%" stop-color="#CFE6F7"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clipL"><circle cx="58" cy="45" r="31.5"/></clipPath>
+    <clipPath id="clipR"><circle cx="142" cy="45" r="31.5"/></clipPath>
+  </defs>
+  <!-- Temple stubs & hinges -->
+  <path d="M12,41.5 Q18,40.5 25,41.5 L25,46.5 Q18,46 12,45.2 Z" fill="url(#metal)"/>
+  <path d="M188,41.5 Q182,40.5 175,41.5 L175,46.5 Q182,46 188,45.2 Z" fill="url(#metal)"/>
+  <rect x="21" y="41" width="5.5" height="6" rx="2" fill="url(#metalHi)"/>
+  <rect x="173.5" y="41" width="5.5" height="6" rx="2" fill="url(#metalHi)"/>
+  <!-- Nose bridge & pads -->
+  <path d="M89.5,43.5 Q100,32.5 110.5,43.5 L110,47 Q100,37 90,47 Z" fill="url(#metal)"/>
+  <path d="M90.5,43.5 Q100,34 109.5,43.5 Q100,36 90.5,43.5 Z" fill="#FFF2C6" opacity="0.55"/>
+  <ellipse cx="91.5" cy="49.5" rx="2.6" ry="4.5" transform="rotate(-14 91.5 49.5)" fill="#EED7A8" opacity="0.75"/>
+  <ellipse cx="108.5" cy="49.5" rx="2.6" ry="4.5" transform="rotate(14 108.5 49.5)" fill="#C9A26B" opacity="0.75"/>
+  <!-- Lenses -->
+  <circle cx="58" cy="45" r="32" fill="url(#lensTint)" fill-opacity="0.12"/>
+  <circle cx="142" cy="45" r="32" fill="url(#lensTint)" fill-opacity="0.12"/>
+  <!-- Soft diagonal shines -->
+  <g clip-path="url(#clipL)">
+    <path d="M32,20 L48,14 L78,70 L62,76 Z" fill="url(#shine)"/>
+    <path d="M53,13 L60,12 L86,65 L79,68 Z" fill="url(#shine)" opacity="0.65"/>
+  </g>
+  <g clip-path="url(#clipR)">
+    <path d="M116,20 L132,14 L162,70 L146,76 Z" fill="url(#shine)"/>
+    <path d="M137,13 L144,12 L170,65 L163,68 Z" fill="url(#shine)" opacity="0.65"/>
+  </g>
+<g id="kalin" fill="none" stroke="#4a2c10" stroke-width="7"><circle cx="58" cy="45" r="34"/><circle cx="142" cy="45" r="34"/><path d="M90,44 Q100,34 110,44"/><path d="M24,43 L10,42 M176,43 L190,42"/></g>
+  <!-- Thin gold-brown metal rims -->
+  <path fill-rule="evenodd" fill="url(#metal)" d="M58,10.5 A34.5,34.5 0 1,0 58,79.5 A34.5,34.5 0 1,0 58,10.5 Z M58,13.5 A31.5,31.5 0 1,1 58,76.5 A31.5,31.5 0 1,1 58,13.5 Z"/>
+  <path fill-rule="evenodd" fill="url(#metal)" d="M142,10.5 A34.5,34.5 0 1,0 142,79.5 A34.5,34.5 0 1,0 142,10.5 Z M142,13.5 A31.5,31.5 0 1,1 142,76.5 A31.5,31.5 0 1,1 142,13.5 Z"/>
+  <path fill-rule="evenodd" fill="url(#metalHi)" d="M58,11.2 A33.8,33.8 0 1,0 58,78.8 A33.8,33.8 0 1,0 58,11.2 Z M58,12.8 A32.2,32.2 0 1,1 58,77.2 A32.2,32.2 0 1,1 58,12.8 Z"/>
+  <path fill-rule="evenodd" fill="url(#metalHi)" d="M142,11.2 A33.8,33.8 0 1,0 142,78.8 A33.8,33.8 0 1,0 142,11.2 Z M142,12.8 A32.2,32.2 0 1,1 142,77.2 A32.2,32.2 0 1,1 142,12.8 Z"/>
+</svg>

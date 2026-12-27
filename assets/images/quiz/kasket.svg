@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210">
+  <defs>
+    <linearGradient id="crownG" x1="20%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#B8A99A"/>
+      <stop offset="48%" stop-color="#8F7F71"/>
+      <stop offset="100%" stop-color="#5E5147"/>
+    </linearGradient>
+    <linearGradient id="panelL" x1="15%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#C8BAAB" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#7B6C5F" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="panelR" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#6B5C50" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#453A32" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="visorG" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#5C4E44"/>
+      <stop offset="55%" stop-color="#3E342D"/>
+      <stop offset="100%" stop-color="#29221D"/>
+    </linearGradient>
+    <linearGradient id="btnG" x1="20%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#C9BBB0"/>
+      <stop offset="100%" stop-color="#5A4D43"/>
+    </linearGradient>
+    <pattern id="tweed" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 4L4 0L8 4M0 8L4 4L8 8" fill="none" stroke="#3B312A" stroke-width="1.2" opacity="0.14"/>
+      <path d="M0 2L4 6L8 2" fill="none" stroke="#E5D9CC" stroke-width="0.9" opacity="0.14"/>
+    </pattern>
+  </defs>
+  <path d="M45 168 C45 152 155 152 155 168 L155 186 C135 198 65 198 45 186 Z" fill="#63554A"/>
+  <path d="M48 180 C72 192 128 192 152 180 C154 189 134 199 100 199 C66 199 46 189 48 180 Z" fill="url(#visorG)"/>
+  <path d="M52 181 C74 191 118 191 138 184 C118 189 74 189 52 181 Z" fill="#8C7B6D" opacity="0.35"/>
+  <path d="M25 156 C25 128 58 113 100 113 C142 113 175 128 175 156 C175 174 152 187 100 187 C48 187 25 174 25 156 Z" fill="url(#crownG)"/>
+  <path d="M25 156 C25 128 58 113 100 113 C142 113 175 128 175 156 C175 174 152 187 100 187 C48 187 25 174 25 156 Z" fill="url(#tweed)"/>
+  <path d="M27 154 C28 131 58 116 98 114 C75 124 62 146 66 181 C40 177 26 167 27 154 Z" fill="url(#panelL)"/>
+  <path d="M102 114 C142 116 172 131 173 154 C174 167 160 177 134 181 C138 146 125 124 102 114 Z" fill="url(#panelR)"/>
+  <path d="M62 178 C84 185 116 185 138 178 C134 144 122 122 100 114 C78 122 66 144 62 178 Z" fill="#A59586" opacity="0.22"/>
+  <path d="M34 168 C52 184 148 184 166 168 C154 182 132 188 100 188 C68 188 46 182 34 168 Z" fill="#3A3029" opacity="0.45"/>
+  <ellipse cx="100" cy="114" rx="7.5" ry="3.8" fill="url(#btnG)"/>
+  <ellipse cx="98" cy="113" rx="3" ry="1.3" fill="#E3D7CB" opacity="0.55"/>
+</svg>

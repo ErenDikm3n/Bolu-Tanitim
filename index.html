@@ -124,8 +124,12 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="quiz.css" />
+  <link rel="stylesheet" href="asistan.css" />
   <script src="i18n-en.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="quiz.js" defer></script>
+  <script src="asistan.js" defer></script>
 </head>
 <body>
   <!-- Cinematic Leaf-Draw Preloader -->
@@ -318,6 +322,10 @@
           <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700"/><path d="M12 16.800v.1"/></svg></span>
           <span class="shortcut-text"><strong class="shortcut-title">Sık Sorulanlar</strong></span>
         </a>
+        <a href="#quiz" class="mobile-link mobile-link--quiz" data-section="quiz" style="--si:10">
+          <span class="shortcut-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 12.5c0 4.5 1.5 8 3.5 8s3.5-3.5 3.5-8c-1-1.300-2-1.800-3.5-1.800s-2.5.5-3.5 1.800z"/><path d="M9.5 11C8 9 5 9.5 4 6.5M6.5 9V5M14.5 11c1.5-2 4.5-1.5 5.5-4.5M17.5 9V5"/><path d="M8.5 13.5l-3-1M15.5 13.5l3-1"/></svg></span>
+          <span class="shortcut-text"><strong class="shortcut-title">Bolu Quizi</strong></span>
+        </a>
       </nav>
     </div>
   </header>
@@ -366,6 +374,10 @@
     </a>
     <a href="#sorular" class="dot-item" data-section="sorular" aria-label="Sık sorulan sorular">
       <span class="dot-label">Sorular</span>
+      <span class="dot-pip"></span>
+    </a>
+    <a href="#quiz" class="dot-item" data-section="quiz" aria-label="Bolu Quizi">
+      <span class="dot-label">Quiz</span>
       <span class="dot-pip"></span>
     </a>
   </aside>
@@ -435,6 +447,10 @@
           </a>
           <a href="#kesfet-bolu" class="btn btn-glass magnetic-btn">
             <span>9 İlçeyi Keşfet</span>
+          </a>
+          <a href="#quiz" class="hero-quiz">
+            <i aria-hidden="true"><img src="assets/images/quiz/cam.webp" alt="" width="193" height="257" decoding="async" /></i>
+            <span>Sonda seni ufak bir test bekliyor!</span>
           </a>
         </div>
 
@@ -2564,6 +2580,20 @@
         </div>
       </div>
     </section>
+
+    <!-- 10. BOLU QUIZI (quiz.js çizer) -->
+    <section id="quiz" class="quiz-section" aria-labelledby="quiz-baslik">
+      <div class="container">
+        <div id="quiz-oyun" class="q-oyun q-giris">
+          <div class="q-bas">
+            <h2 id="quiz-baslik">Bolulu musun,<br>yoldan geçen misin?</h2>
+            <p>On kısa soru, iki dakika. Bolu’yu ne kadar tanıdığını birlikte görelim.</p>
+            <button type="button" class="q-ana" data-q="basla">Hadi başlayalım</button>
+          </div>
+        </div>
+        <p id="quiz-duyuru" class="q-gizli" aria-live="polite"></p>
+      </div>
+    </section>
   </main>
 
   <!-- POETIC FOREST FOOTER -->
@@ -2626,6 +2656,7 @@
         <a href="#egitim">BAİBÜ &amp; Eğitim</a>
         <a href="#ekonomi">Sanayi &amp; Ekonomi</a>
         <a href="#sorular">Sık Sorulan Sorular</a>
+        <a href="#quiz">Bolu Quizi</a>
       </div>
 
       <div class="footer-quote">
@@ -2668,6 +2699,22 @@
           <li><span class="credit-subject">İğne oyası (temsili)</span>: <a href="https://commons.wikimedia.org/wiki/File:%C4%B0%C4%9Fne_Oyas%C4%B1.jpeg" target="_blank" rel="noopener noreferrer">İğne Oyası</a>, Murteza 34, CC BY-SA 4.0</li>
           <li><span class="credit-subject">El dokuması (temsili)</span>: <a href="https://commons.wikimedia.org/wiki/File:Beledi_dokuma.jpg" target="_blank" rel="noopener noreferrer">Beledi dokuma</a>, Gül şahin izmir, CC BY-SA 4.0</li>
           <li><span class="credit-subject">Tıp Fakültesi ve hastane fotoğrafları</span>: <a href="https://izzetbaysalvakfi.org.tr/" target="_blank" rel="noopener noreferrer">İzzet Baysal Vakfı</a></li>
+          <li><span class="credit-subject">Quiz: Seben kaya evleri</span>: <a href="https://commons.wikimedia.org/wiki/File:Seben_Kaya_Evleri_2022-11-05_13.56.26_1791981178.jpg" target="_blank" rel="noopener noreferrer">Seben Kaya Evleri</a>, Necmettin Sobutay, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li><span class="credit-subject">Quiz: Gerede Arasta Çarşısı</span>: <a href="https://commons.wikimedia.org/wiki/File:Gerede_Arasta_%C3%87ar%C5%9F%C4%B1s%C4%B1_04.jpg" target="_blank" rel="noopener noreferrer">Gerede Arasta Çarşısı 04</a>, Mahrujan, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+          <li><span class="credit-subject">Quiz: Bolu Müzesi</span>: <a href="https://commons.wikimedia.org/wiki/File:Bolu_M%C3%BCzesi,_Turkey_(39368517161).jpg" target="_blank" rel="noopener noreferrer">Bolu Müzesi, Turkey</a>, Carole Raddato, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a></li>
+          <li><span class="credit-subject">Quiz: İğne oyası (temsili)</span>: <a href="https://commons.wikimedia.org/wiki/File:Igne_Oyasi_coin-cell_holder_(18614268755).jpg" target="_blank" rel="noopener noreferrer">Igne Oyasi</a>, Plusea, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></li>
+          <li><span class="credit-subject">Quiz: Abant nilüferleri</span>: <a href="https://www.haberturk.com/bolu-nun-tabiat-parklari-niluferle-bir-baska-guzel-2504786" target="_blank" rel="noopener noreferrer">Habertürk</a></li>
+          <li><span class="credit-subject">Quiz: Karacasu termal havuz</span>: <a href="https://www.tatilsepeti.com/bolu-termal-hotel" target="_blank" rel="noopener noreferrer">Bolu Termal Otel</a></li>
+          <li><span class="credit-subject">Quiz: Yeniçağa’da kuşlar</span>: <a href="https://www.hurriyetdailynews.com/yenicaga-lake-hosts-bird-watchers-photographers-164428" target="_blank" rel="noopener noreferrer">Hürriyet Daily News</a></li>
+          <li><span class="credit-subject">Quiz: Hoçaş Fosil Ormanı</span>: <a href="https://www.ntv.com.tr/sanat/galeri-boludaki-fosil-ormanda-19-milyon-yil-oncesine-yolculuk,NRoBp9uiMEamvco9BLYQkg" target="_blank" rel="noopener noreferrer">NTV</a></li>
+          <li><span class="credit-subject">Quiz: Karagöl, Kıbrıscık</span>: <a href="https://airial.travel/attractions/t%C3%BCrkiye/karag%C3%B6l-nature-park-k%C4%B1br%C4%B1sc%C4%B1k-gNBAUL0d" target="_blank" rel="noopener noreferrer">Tripadvisor</a></li>
+          <li><span class="credit-subject">Quiz: Akşemseddin Türbesi ve Göynük evleri</span>: <a href="https://www.istiklal.com.tr/foto-galeri/sonbahar-rotalarindan-goynuk-927263h" target="_blank" rel="noopener noreferrer">İstiklal</a></li>
+          <li><span class="credit-subject">Quiz: Zafer Kulesi</span>: <a href="https://www.enuygun.com/bilgi/goynuk-te-gezilecek-yerler/" target="_blank" rel="noopener noreferrer">Enuygun</a></li>
+          <li><span class="credit-subject">Quiz: Ovmaç çorbası</span>: <a href="https://yemek.com/tarif/ovmac-corbasi/" target="_blank" rel="noopener noreferrer">Yemek.com</a></li>
+          <li><span class="credit-subject">Quiz: Mengenli aşçılar</span>: <a href="https://www.dha.com.tr/politika/bakan-tekin-mengende-uluslararasi-ascilik-ve-turizm-festivaline-katildi-2494740" target="_blank" rel="noopener noreferrer">DHA</a></li>
+          <li><span class="credit-subject">Quiz: Bolu Belediyespor hokey takımı</span>: <a href="https://www.fanatik.com.tr/diger-sporlar/avrupa-sampiyonu-hokeyciler-odullendirildi-1358584" target="_blank" rel="noopener noreferrer">Fanatik</a></li>
+          <li><span class="credit-subject">Quiz: Bolu Belediyespor voleybol takımı</span>: <a href="https://www.fanatik.com.tr/bolu-belediyespor-sultanlar-liginde-2216418" target="_blank" rel="noopener noreferrer">Fanatik</a></li>
+          <li><span class="credit-subject">Quiz: Arkut Kayaklı Koşu Merkezi</span>: <a href="https://www.trthaber.com/haber/spor/fis-gerede-kupasi-boluda-baslayacak-547978.html" target="_blank" rel="noopener noreferrer">TRT Haber</a></li>
         </ul>
       </details>
     </div>

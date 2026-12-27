@@ -25,6 +25,8 @@ Bolu'nun köklü tarihini, eşsiz doğasını, gezilecek yerlerini, 9 ilçesini,
 - **🍽️ Yöresel Lezzetler Şeridi:** Kaydırılabilir yemek vitrini ve her lezzet için detaylı sunum/köken çekmecesi.
 - **⚽ Spor:** Boluspor’un kısa tanıtımı ve başarıları; kayaklı koşu, voleybol, salon hokeyi ve hentboldan öne çıkanlar.
 - **🎁 Ne Alınır & Sık Sorulanlar:** Bolu’dan götürülebilecek altı yöresel ürün ve yola çıkmadan önce merak edilenlerin kısa cevapları.
+- **💬 Ayvaz (Geyik Asistan):** Köşede bekleyen geyik, adını Köroğlu’nun yoldaşından alır; yazılan soruyu sitedeki bilgilerle cevaplar, "Mengen" gibi bir ad yazınca o karta götürür. Türkçe ve İngilizce, yapay zekâ ya da sunucu kullanmaz.
+- **🦌 Bolu Quizi:** Ayvaz’ın sunduğu 60 soruluk mini oyun; her turda 10 soru, dört oyun türü ve sonunda bir unvan. Bağlantı gönderilen arkadaş aynı soruları çözer, puanlar yan yana gelir.
 - **🧭 Konumdan Yol Tarifi:** Ziyaretçinin izniyle bulunduğu yerden seçilen durağa Google Haritalar rotası.
 - **🎪 Festivaller, Doğa & Eğitim Rehberi:** Yıl boyu şenlik takvimi, filtrelenebilir açık hava aktiviteleri, BAİBÜ eğitim bölümü ve doğaya saygılı sanayi alanları.
 - **🌍 TR / EN Anlık Dil Desteği & Arama:** Sayfayı yenilemeden Türkçe / İngilizce geçişi (`i18n-en.js`), anlık site içi arama ve Bolu hava durumu göstergesi.
@@ -50,6 +52,14 @@ Bolu/
 ├── styles.css      # Tema stilleri, responsive kurallar ve animasyonlar
 ├── app.js          # Harita, slider, arama, modal ve arayüz etkileşimleri
 ├── i18n-en.js      # İngilizce çeviri sözlüğü
+├── asistan.js      # Geyik asistan: soruyu anlar, cevaplar, sayfada götürür
+├── asistan.css     # Geyik asistan stilleri
+├── asistan-cevaplar.js # Asistanın bildikleri (Türkçe ve İngilizce)
+├── asistan-sohbet.js   # Asistanın günlük sohbeti (örnek sözler ve cevaplar)
+├── asistan-hafiza.js   # Asistanın hafızası ve gezi planı
+├── quiz.js         # Bolu Quizi oyun motoru
+├── quiz.css        # Bolu Quizi stilleri
+├── quiz-sorular.js # 60 soru (Türkçe ve İngilizce)
 ├── assets/
 │   └── images/     # Doğa, ilçe ve yöresel lezzet görselleri
 └── README.md       # Proje tanıtım dosyası

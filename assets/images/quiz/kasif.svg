@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210">
+  <defs>
+    <linearGradient id="crown" x1="0.2" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#C8B68E"/>
+      <stop offset="50%" stop-color="#A69369"/>
+      <stop offset="100%" stop-color="#7D6C49"/>
+    </linearGradient>
+    <linearGradient id="crownLit" x1="0.1" y1="0.1" x2="0.8" y2="0.9">
+      <stop offset="0%" stop-color="#DDD0AE" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#A69369" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="brimTop" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#CBB990"/>
+      <stop offset="55%" stop-color="#A49166"/>
+      <stop offset="100%" stop-color="#786744"/>
+    </linearGradient>
+    <linearGradient id="brimEdge" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#9A875F"/>
+      <stop offset="55%" stop-color="#766543"/>
+      <stop offset="100%" stop-color="#5B4D31"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0.15" y1="0.2" x2="0.9" y2="0.8">
+      <stop offset="0%" stop-color="#6B4A35"/>
+      <stop offset="50%" stop-color="#4D3222"/>
+      <stop offset="100%" stop-color="#332015"/>
+    </linearGradient>
+    <linearGradient id="pine" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+      <stop offset="0%" stop-color="#7BA35E"/>
+      <stop offset="100%" stop-color="#3E6132"/>
+    </linearGradient>
+  </defs>
+  <path d="M12,167 C42,150 158,150 188,167 C194,171 192,178 184,181 C164,189 152,191 140,193 C114,197 86,197 60,193 C48,191 36,189 16,181 C8,178 6,171 12,167 Z" fill="url(#brimEdge)"/>
+  <path d="M10,164 C38,146 162,146 190,164 C194,167 190,174 180,178 C156,187 128,192 100,192 C72,192 44,187 20,178 C10,174 6,167 10,164 Z" fill="url(#brimTop)"/>
+  <path d="M44,158 C46,120 53,86 72,74 C83,68 92,76 100,76 C108,76 117,68 128,74 C147,86 154,120 156,158 C134,168 66,168 44,158 Z" fill="url(#crown)"/>
+  <path d="M49,148 C52,116 58,88 73,77 C83,71 91,78 97,79 C84,96 76,124 74,154 C64,153 55,151 49,148 Z" fill="url(#crownLit)"/>
+  <path d="M77,77 C88,83 112,83 123,77 C116,89 108,95 100,95 C92,95 84,89 77,77 Z" fill="#6F5F3F" opacity="0.35"/>
+  <path d="M124,78 C140,90 148,118 153,153 C142,157 128,160 116,161 C124,132 128,104 124,78 Z" fill="#5D4E32" opacity="0.28"/>
+  <path d="M134,149 C140,134 150,118 162,107 C154,122 146,136 140,151 Z" fill="#5A422B"/>
+  <path d="M141,142 C137,129 138,117 145,109 C145,120 145,131 146,140 Z M146,135 C148,121 155,110 166,104 C160,116 154,126 150,137 Z M148,144 C155,133 165,126 175,124 C166,134 157,141 149,148 Z" fill="url(#pine)"/>
+  <path d="M144,137 C142,126 144,117 149,112 C148,121 147,129 147,137 Z M150,133 C154,123 160,115 168,111 C162,120 156,128 152,136 Z" fill="#9AC278" opacity="0.65"/>
+  <path d="M44,142 C72,154 128,154 156,142 L157,158 C128,170 72,170 43,158 Z" fill="url(#band)"/>
+  <path d="M44,142 C72,154 128,154 156,142 L156,146 C128,158 72,158 44,146 Z" fill="#8B6349" opacity="0.45"/>
+  <path d="M42,163 C72,174 128,174 158,163 C140,174 60,174 42,163 Z" fill="#5B4D31" opacity="0.3"/>
+</svg>
