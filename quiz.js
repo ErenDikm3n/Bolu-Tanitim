@@ -37,7 +37,7 @@
       baslik: "Bolulu musun,<br>yoldan geçen misin?",
       giris: "On kısa soru, iki dakika. Bolu’yu ne kadar tanıdığını birlikte görelim.",
       hosgeldin: "Ben Ayvaz!<br>Çay hazır.",
-      basla: "Hadi başlayalım", devam: "Devam", bitir: "Sonucu gör", cevapla: "Cevapla",
+      basla: "Hadi başlayalım", bekle: "Sorular geliyor…", devam: "Devam", bitir: "Sonucu gör", cevapla: "Cevapla",
       dogruMu: "Sence bu bilgi doğru mu?", dogru: "Doğru", yanlis: "Yanlış",
       sen: "Sen: ", temsili: "Temsili", surgu: "Tahminini seç",
       gonder: "Arkadaşına gönder", kopyalandi: "Bağlantı kopyalandı", kopyalanmadi: "Kopyalanamadı", tekrar: "Tekrar oyna",
@@ -79,7 +79,7 @@
       baslik: "Are you a local,<br>or just passing through?",
       giris: "Ten short questions, two minutes. Let’s see how well you know Bolu.",
       hosgeldin: "I’m Ayvaz!<br>Tea is ready.",
-      basla: "Let’s start", devam: "Continue", bitir: "See my result", cevapla: "Answer",
+      basla: "Let’s start", bekle: "Getting the questions…", devam: "Continue", bitir: "See my result", cevapla: "Answer",
       dogruMu: "Do you think this is true?", dogru: "True", yanlis: "False",
       sen: "You: ", temsili: "Illustrative", surgu: "Pick your guess",
       gonder: "Send to a friend", kopyalandi: "Link copied", kopyalanmadi: "Couldn’t copy", tekrar: "Play again",
@@ -441,6 +441,7 @@
       sorularHazir = new Promise((tamam, hata) => {
         const e = document.createElement("script");
         e.src = "quiz-sorular.js";
+        e.fetchPriority = "high"; /* sayfadaki resimlerin arkasında beklemesin */
         e.onload = tamam;
         e.onerror = () => { sorularHazir = null; e.remove(); hata(); };
         document.head.appendChild(e);
@@ -475,8 +476,15 @@
     if (e) e.focus({ preventScroll: true });
   }
 
+  let basliyor = false;
   async function basla() {
-    try { await sorulariYukle(); } catch {
+    if (basliyor) return;
+    basliyor = true;
+    const dugme = kok.querySelector('[data-q="basla"]');
+    if (dugme && !window.BOLU_QUIZ) dugme.textContent = T().bekle;
+    try { await sorulariYukle(); basliyor = false; } catch {
+      basliyor = false;
+      ciz();
       const p = kok.querySelector(".q-bas p");
       if (p) p.textContent = T().hata;
       return;
@@ -594,9 +602,10 @@
     ciz();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
-  if (meydan) {
-    ciz();
-    sorulariYukle().then(() => { if (ekran === "giris") ciz(); }).catch(() => {});
+  /* Doğrudan quize gelenlere sorular hemen iner */
+  if (meydan || location.hash === "#quiz") {
+    if (meydan) ciz();
+    sorulariYukle().then(() => { if (meydan && ekran === "giris" && !basliyor) ciz(); }).catch(() => {});
   }
 
   if ("IntersectionObserver" in window) {
