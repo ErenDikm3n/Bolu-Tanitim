@@ -550,8 +550,9 @@
     const { n, r } = sonucBilgi();
     const t = T();
     const metin = rakip === null ? t.paylas(n, t.rutbe[r]) : t.kapisma.paylas[kazanan(n, rakip)](n, rakip);
-    const site = location.protocol === "file:" ? "https://erendikm3n.github.io/Bolu-Tanitim/" : location.origin + location.pathname;
-    const adres = `${site}?meydan=${n.toString(36)}${im}${takimKodu()}#quiz`;
+    /* Ara sayfa: mesajda Ayvaz'ın davet resmi görünsün diye */
+    const site = location.protocol === "file:" ? "https://erendikm3n.github.io/Bolu-Tanitim/" : location.href;
+    const adres = new URL(`${dil() === "en" ? "challenge" : "kapisma"}.html?meydan=${n.toString(36)}${im}${takimKodu()}`, site).href;
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
       try { await navigator.share({ title: "Bolu Quizi", text: metin, url: adres }); return; } catch (e) {
         if (e && e.name === "AbortError") return;

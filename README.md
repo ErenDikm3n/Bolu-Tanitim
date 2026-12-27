@@ -58,6 +58,7 @@ Bolu/
 ├── asistan-sohbet.js   # Asistanın günlük sohbeti (örnek sözler ve cevaplar)
 ├── asistan-hafiza.js   # Asistanın hafızası ve gezi planı
 ├── quiz.js         # Bolu Quizi oyun motoru
+├── kapisma.html   # Quizden gönderilen bağlantının önizlemesi (İngilizcesi challenge.html)
 ├── quiz.css        # Bolu Quizi stilleri
 ├── quiz-sorular.js # 60 soru (Türkçe ve İngilizce)
 ├── assets/
